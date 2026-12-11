@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bd4bb6eb3f1fcaece8cd7e89f16a2715",
+    "content-hash": "cfddbd911b6efd68199f7ddc974482cf",
     "packages": [
         {
             "name": "aegis/container",
