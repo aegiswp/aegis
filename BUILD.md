@@ -53,10 +53,10 @@ cd wp-content/plugins/aegis-dash
 npm run build
 ```
 
-See [`wp-content/plugins/aegis-dash/BUILD.md`](../../plugins/aegis-dash/BUILD.md).
+See [`wp-content/plugins/aegis-dash/BUILD.md`](https://github.com/aegiswp/aegis-dash/blob/main/BUILD.md).
 
 ## Documentation
 
-- [Theme docs](docs/home.md)
-- [Plugin docs](../../plugins/aegis-dash/docs/home.md)
-- [Pro docs](../../plugins/aegis-pro/docs/home.md)
+- [Theme docs](https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/)
+- [Plugin docs](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/)
+- [Pro docs](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/)

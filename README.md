@@ -382,8 +382,8 @@ Aegis extends the following WordPress core blocks with additional functionality,
 | Toggle | `aegis/toggle` | Theme |
 | Toggle Content | `aegis/toggle-content` | Theme |
 | Related Posts | `aegis/related-posts` | Theme |
-| Map | `aegis/map` | [Aegis Plugin](../../plugins/aegis-dash/docs/blocks/custom-blocks.md) |
-| Modal | `aegis/modal` | [Aegis Plugin](../../plugins/aegis-dash/docs/blocks/modals.md) |
+| Map | `aegis/map` | [Aegis Plugin](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/) |
+| Modal | `aegis/modal` | [Aegis Plugin](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/) |
 
 Documentation: [Theme docs](https://www.atmostfear-entertainment.com/docs/aegis/theme/aegis-theme/) · [Aegis Dash docs](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/)
 
@@ -403,7 +403,7 @@ Aegis includes the following custom block variations that extend WordPress core 
 
 ### Plugin Integrations
 
-Framework styling applies when integrations are enabled in the **Aegis plugin** dashboard. Full toggle list and SEO delegation: [Integrations Dashboard](../../plugins/aegis-dash/docs/features/integrations-dashboard.md). Theme framework CSS covers WooCommerce, Fluent Forms, Fluent Booking, Gravity Forms, Ninja Forms, LearnDash, LifterLMS, Sensei, EDD, AffiliateWP, bbPress, Meta Box, Syntax Highlighting Code Block, and Code Block Pro when toggled on.
+Framework styling applies when integrations are enabled in the **Aegis plugin** dashboard. Full toggle list and SEO delegation: [Integrations Dashboard](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/). Theme framework CSS covers WooCommerce, Fluent Forms, Fluent Booking, Gravity Forms, Ninja Forms, LearnDash, LifterLMS, Sensei, EDD, AffiliateWP, bbPress, Meta Box, Syntax Highlighting Code Block, and Code Block Pro when toggled on.
 
 | Plugin | Category | Notes |
 |--------|----------|-------|
@@ -434,7 +434,7 @@ Framework styling applies when integrations are enabled in the **Aegis plugin** 
 
 ### User Experience
 
-**Intelligent Dark Mode**: Dark mode uses the `is-style-dark` class and theme tokens. See [theme dark mode docs](docs/using-the-theme/dark-mode.md).
+**Intelligent Dark Mode**: Dark mode uses the `is-style-dark` class and theme tokens. See [theme dark mode docs](https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/).
 
 **Accessibility-ready foundation**: Semantic landmarks (`header` / `main` / `aside` / `footer`), skip-to-content (auto-injected before the header; explicit pattern on the Blank template), visible `:focus` / `:focus-visible` styles, labeled demo forms, reduced-motion hooks (including document fade-in and slider autoplay), and keyboard support for Slider, Toggle, Accordion List, and the search dialog. Stock patterns avoid placeholder-only inputs and multiple page-level `<h1>`s in carousels. Targets **WCAG 2.2 AA** as infrastructure; site-wide conformance remains content- and plugin-dependent. See [docs/features/accessibility.md](docs/features/accessibility.md). CI runs pa11y-ci (WCAG2AA, threshold 0) via [`.github/workflows/accessibility.yml`](.github/workflows/accessibility.yml).
 
@@ -442,13 +442,13 @@ Framework styling applies when integrations are enabled in the **Aegis plugin** 
 
 ### Developer Tools & Framework
 
-**Custom Block Collection**: The theme registers six custom blocks — Countdown, Slider, Slide, Toggle, Toggle Content, and Related Posts. Video uses enhanced **`core/video`**. Map and Modal require the [Aegis companion plugin](../../plugins/aegis-dash/docs/blocks/custom-blocks.md), which requires the Aegis theme.
+**Custom Block Collection**: The theme registers six custom blocks — Countdown, Slider, Slide, Toggle, Toggle Content, and Related Posts. Video uses enhanced **`core/video`**. Map and Modal require the [Aegis companion plugin](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/), which requires the Aegis theme.
 
-**Analytics**: Configured in the companion plugin at **Aegis → Connectors** (one tab per provider). See [plugin analytics docs](../../plugins/aegis-dash/docs/features/analytics.md) · [Aegis Dash docs](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/).
+**Analytics**: Configured in the companion plugin at **Aegis → Connectors** (one tab per provider). See [plugin analytics docs](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/) · [Aegis Dash docs](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/).
 
-**Hook Patterns**: Framework fires injection hooks on template parts and content. Hook pattern CPT management requires [Aegis Pro](../../plugins/aegis-pro/docs/features/hook-patterns-pro.md).
+**Hook Patterns**: Framework fires injection hooks on template parts and content. Hook pattern CPT management requires [Aegis Pro](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/).
 
-**Conditional Logic**: Block visibility and admin settings are in the [Aegis plugin](../../plugins/aegis-dash/docs/features/conditional-logic.md) · [Aegis Dash docs](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/).
+**Conditional Logic**: Block visibility and admin settings are in the [Aegis plugin](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/) · [Aegis Dash docs](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/).
 
 **Framework Architecture**: Built on the Aegis Framework (`vendor/aegis/framework`) with ServiceProvider pattern. Provides a robust foundation for theme development and extensibility.
 

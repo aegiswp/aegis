@@ -127,7 +127,7 @@ Map, Modal, admin, and editor assets are built in the companion plugin:
 cd wp-content/plugins/aegis-dash && npm run build
 ```
 
-See [BUILD.md](BUILD.md) and [plugin BUILD.md](../../plugins/aegis-dash/BUILD.md).
+See [BUILD.md](BUILD.md) and [plugin BUILD.md](https://github.com/aegiswp/aegis-dash/blob/main/BUILD.md).
 
 ### Development Build
 ```bash

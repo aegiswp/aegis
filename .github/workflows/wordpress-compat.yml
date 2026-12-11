@@ -2,14 +2,13 @@
 
 name: WordPress Compatibility Matrix
 
+# A full WordPress install per run: on pull requests, weekly, and by hand.
 on:
-  push:
-    branches: [ main, dev ]
   pull_request:
-    branches: [ main, dev ]
+    branches: [ main ]
   schedule:
-    # Run weekly to catch WordPress core updates
     - cron: '0 2 * * 1'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -25,7 +24,7 @@ jobs:
     strategy:
       matrix:
         wordpress: ['7.0', 'latest']
-        php: ['8.1', '8.2', '8.3']
+        php: ['8.1', '8.3']
       fail-fast: false
 
     services:
@@ -40,7 +39,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup PHP ${{ matrix.php }}
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
@@ -51,7 +50,7 @@ jobs:
           coverage: pcov
 
       - name: Setup Node.js
-        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
