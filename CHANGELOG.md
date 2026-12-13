@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- **Embeds:** the click-to-load player address is rebuilt on the listed YouTube or Vimeo host before it loads.
+- **Embeds:** the click-to-load player loads the parsed address once its YouTube or Vimeo host is confirmed.
 
 ## [1.1.0] - 2026-11-20
 
