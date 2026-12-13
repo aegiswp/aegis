@@ -10,13 +10,14 @@
 		'player.vimeo.com',
 	];
 
-	function isPlayerUrl( src ) {
+	// Returns the parsed address, so the page's own text never reaches the iframe.
+	function getPlayerUrl( src ) {
 		try {
 			const url = new URL( src, window.location.href );
 
-			return url.protocol === 'https:' && PLAYER_HOSTS.includes( url.hostname );
+			return url.protocol === 'https:' && PLAYER_HOSTS.includes( url.hostname ) ? url.href : '';
 		} catch ( e ) {
-			return false;
+			return '';
 		}
 	}
 
@@ -27,9 +28,9 @@
 			return;
 		}
 
-		const src = button.getAttribute( 'data-embed-src' );
+		const src = getPlayerUrl( button.getAttribute( 'data-embed-src' ) || '' );
 
-		if ( ! src || ! isPlayerUrl( src ) ) {
+		if ( ! src ) {
 			return;
 		}
 
