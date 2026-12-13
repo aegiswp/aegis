@@ -106,33 +106,33 @@ jobs:
 
           if [ -f "./.lighthouseci/manifest.json" ]; then
             node << 'EOF' >> $GITHUB_STEP_SUMMARY
-            const fs = require('fs');
-            const manifest = JSON.parse(fs.readFileSync('./.lighthouseci/manifest.json', 'utf8'));
-            const runs = Array.isArray(manifest) ? manifest : (manifest.results || []);
-            const latest = runs.find((run) => run.isRepresentativeRun) || runs[0];
+          const fs = require('fs');
+          const manifest = JSON.parse(fs.readFileSync('./.lighthouseci/manifest.json', 'utf8'));
+          const runs = Array.isArray(manifest) ? manifest : (manifest.results || []);
+          const latest = runs.find((run) => run.isRepresentativeRun) || runs[0];
 
-            if (latest && latest.summary) {
-              const scores = latest.summary;
+          if (latest && latest.summary) {
+            const scores = latest.summary;
 
-              console.log("| Metric | Score |");
-              console.log("|--------|-------|");
-              console.log("| Performance | " + Math.round(scores.performance * 100) + "% |");
-              console.log("| Accessibility | " + Math.round(scores.accessibility * 100) + "% |");
-              console.log("| Best Practices | " + Math.round(scores['best-practices'] * 100) + "% |");
-              console.log("| SEO | " + Math.round(scores.seo * 100) + "% |");
+            console.log("| Metric | Score |");
+            console.log("|--------|-------|");
+            console.log("| Performance | " + Math.round(scores.performance * 100) + "% |");
+            console.log("| Accessibility | " + Math.round(scores.accessibility * 100) + "% |");
+            console.log("| Best Practices | " + Math.round(scores['best-practices'] * 100) + "% |");
+            console.log("| SEO | " + Math.round(scores.seo * 100) + "% |");
 
-              // Check thresholds
-              const perf = Math.round(scores.performance * 100);
-              const access = Math.round(scores.accessibility * 100);
+            // Check thresholds
+            const perf = Math.round(scores.performance * 100);
+            const access = Math.round(scores.accessibility * 100);
 
-              console.log("");
-              if (perf >= 80) console.log("✓ Performance score: " + perf + "/100");
-              else console.log("⚠ Performance score: " + perf + "/100 (target: 80+)");
+            console.log("");
+            if (perf >= 80) console.log("✓ Performance score: " + perf + "/100");
+            else console.log("⚠ Performance score: " + perf + "/100 (target: 80+)");
 
-              if (access >= 90) console.log("✓ Accessibility score: " + access + "/100");
-              else console.log("⚠ Accessibility score: " + access + "/100 (target: 90+)");
-            }
-            EOF
+            if (access >= 90) console.log("✓ Accessibility score: " + access + "/100");
+            else console.log("⚠ Accessibility score: " + access + "/100 (target: 90+)");
+          }
+          EOF
           else
             echo "⚠ Lighthouse results not available"
           fi
