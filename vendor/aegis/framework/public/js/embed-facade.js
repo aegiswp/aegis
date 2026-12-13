@@ -10,13 +10,19 @@
 		'player.vimeo.com',
 	];
 
-	function isPlayerUrl( src ) {
+	// The address comes from the page's markup, so it is rebuilt on a listed host.
+	function getPlayerUrl( src ) {
 		try {
 			const url = new URL( src, window.location.href );
+			const host = PLAYER_HOSTS.find( ( name ) => name === url.hostname );
 
-			return url.protocol === 'https:' && PLAYER_HOSTS.includes( url.hostname );
+			if ( url.protocol !== 'https:' || ! host ) {
+				return '';
+			}
+
+			return 'https://' + host + url.pathname + url.search + url.hash;
 		} catch ( e ) {
-			return false;
+			return '';
 		}
 	}
 
@@ -27,9 +33,9 @@
 			return;
 		}
 
-		const src = button.getAttribute( 'data-embed-src' );
+		const src = getPlayerUrl( button.getAttribute( 'data-embed-src' ) || '' );
 
-		if ( ! src || ! isPlayerUrl( src ) ) {
+		if ( ! src ) {
 			return;
 		}
 
