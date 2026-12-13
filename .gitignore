@@ -138,3 +138,6 @@ _tmp_*
 
 # Documentation stays on disk only, never in the repository
 /docs/
+
+# Design notes stay on the maintainer's machine.
+DESIGN.md
