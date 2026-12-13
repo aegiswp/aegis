@@ -130,7 +130,7 @@ jobs:
 
       - name: Test core block rendering
         run: |
-          wp eval 'echo "✓ WordPress CLI working correctly"; wp_die();' --path=wp-test
+          wp eval 'echo "✓ WordPress CLI working correctly";' --path=wp-test
 
       - name: Check theme.json validity in context
         run: |

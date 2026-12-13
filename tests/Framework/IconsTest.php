@@ -206,7 +206,7 @@ final class IconsTest extends TestCase {
 		);
 	}
 
-	public function test_heading_icon_map_canonicalises_icon_ids_and_maps_unparseable_ids_to_the_wordpress_set(): void {
+	public function test_heading_icon_map_canonicalises_icon_ids_and_maps_unparsable_ids_to_the_wordpress_set(): void {
 		$this->put(
 			'patterns/a.php',
 			'<!-- wp:icon {"icon":"foo"} /--><h3>One</h3>'
