@@ -1,38 +1,23 @@
 ( function () {
 	'use strict';
 
-	/*
-	 * Post markup can add facade buttons too, so the address is rebuilt after a
-	 * written-out host. Keep these in step with Embed::get_player_url().
-	 */
-	function getPlayerUrl( src ) {
-		let url;
+	// Same provider hosts as Embed::get_player_url(); post markup can add facade buttons too.
+	const PLAYER_HOSTS = [
+		'www.youtube.com',
+		'youtube.com',
+		'www.youtube-nocookie.com',
+		'youtube-nocookie.com',
+		'player.vimeo.com',
+	];
 
+	// Returns the parsed address, so the page's own text never reaches the iframe.
+	function getPlayerUrl( src ) {
 		try {
-			url = new URL( src, window.location.href );
+			const url = new URL( src, window.location.href );
+
+			return url.protocol === 'https:' && PLAYER_HOSTS.includes( url.hostname ) ? url.href : '';
 		} catch ( e ) {
 			return '';
-		}
-
-		if ( url.protocol !== 'https:' ) {
-			return '';
-		}
-
-		const path = url.pathname.slice( 1 ) + url.search + url.hash;
-
-		switch ( url.hostname ) {
-			case 'www.youtube.com':
-				return 'https://www.youtube.com/' + path;
-			case 'youtube.com':
-				return 'https://youtube.com/' + path;
-			case 'www.youtube-nocookie.com':
-				return 'https://www.youtube-nocookie.com/' + path;
-			case 'youtube-nocookie.com':
-				return 'https://youtube-nocookie.com/' + path;
-			case 'player.vimeo.com':
-				return 'https://player.vimeo.com/' + path;
-			default:
-				return '';
 		}
 	}
 
