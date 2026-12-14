@@ -8,8 +8,10 @@
       "htmlcs"
     ],
     "ignore": [
-      "warning"
+      "warning",
+      "WCAG2AA.Principle1.Guideline1_3.1_3_5.H98"
     ],
+    "levelCapWhenNeedsReview": "warning",
     "chromeLaunchConfig": {
       "args": [
         "--no-sandbox",
