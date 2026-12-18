@@ -17,14 +17,15 @@ if ( ! function_exists( 'add_action' ) ) {
 
 use Aegis\Admin\CompanionNotice;
 use Aegis\Admin\GitHubUpdater;
-use Aegis\Blocks\BlockRegistrar;
 use Aegis\NavigationFallback;
 use Aegis\PatternDependencies;
 
 ( new CompanionNotice() )->init();
-( new GitHubUpdater() )->init();
+// The WordPress.org package ships without the updater.
+if ( class_exists( GitHubUpdater::class ) ) {
+	( new GitHubUpdater() )->init();
+}
 
-BlockRegistrar::init();
 NavigationFallback::init();
 PatternDependencies::init();
 

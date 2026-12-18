@@ -5,9 +5,9 @@
 !/.gitignore
 !/README.md
 !/audit-patterns.php
+!/build-zips.php
 !/clean-build.js
 !/finish-translate.js
-!/generate-blocks-manifest.php
 !/prepare-translate.js
 !/translate-vendor-files.js
 !/wpaudit/

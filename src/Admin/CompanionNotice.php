@@ -8,8 +8,8 @@
  *
  * Supports install/activate actions, dismiss persistence (user meta + AJAX),
  * and passes a welcome flag through install/activate URLs for dashboard redirect.
- * The plugin is installed from the latest GitHub release zip (it is not hosted
- * on WordPress.org); the releases page is offered as a manual fallback.
+ * Installing from GitHub is left to CompanionGitHubInstaller, which only the
+ * GitHub package ships.
  *
  * @package Aegis
  * @since   1.0.0
@@ -24,27 +24,24 @@ use function add_action;
 use function add_filter;
 use function add_query_arg;
 use function admin_url;
-use function check_admin_referer;
 use function check_ajax_referer;
 use function current_user_can;
 use function esc_attr;
 use function esc_html;
-use function esc_html__;
 use function esc_url;
 use function get_current_screen;
 use function get_current_user_id;
 use function get_template;
 use function get_user_meta;
+use function class_exists;
 use function in_array;
 use function is_admin;
-use function is_wp_error;
 use function sanitize_text_field;
 use function self_admin_url;
 use function sprintf;
 use function update_user_meta;
 use function wp_add_inline_script;
 use function wp_create_nonce;
-use function wp_die;
 use function wp_enqueue_script;
 use function wp_nonce_url;
 use function wp_safe_redirect;
@@ -57,27 +54,6 @@ use function wp_verify_nonce;
  * Prompts administrators to install or activate the Aegis Dash plugin.
  */
 class CompanionNotice {
-
-	/**
-	 * GitHub releases page, offered as the manual download fallback.
-	 *
-	 * @var string
-	 */
-	public const RELEASES_URL = 'https://github.com/aegiswp/aegis-dash/releases';
-
-	/**
-	 * Package URL of the latest release asset; GitHub redirects it to the newest tag.
-	 *
-	 * @var string
-	 */
-	public const PACKAGE_URL = 'https://github.com/aegiswp/aegis-dash/releases/latest/download/aegis-dash.zip';
-
-	/**
-	 * Custom update.php action that installs the plugin from {@see self::PACKAGE_URL}.
-	 *
-	 * @var string
-	 */
-	public const INSTALL_ACTION = 'aegis-install-companion';
 
 	/**
 	 * User meta key that stores whether the notice was dismissed.
@@ -102,7 +78,14 @@ class CompanionNotice {
 	public const WELCOME_ARG = 'aegis_welcome';
 
 	/**
-	 * Hooks the notices, the dismiss handlers and the GitHub install action, in the admin only.
+	 * GitHub installer, or null in the WordPress.org package, which omits it.
+	 *
+	 * @var CompanionGitHubInstaller|null
+	 */
+	private $installer = null;
+
+	/**
+	 * Hooks the notices and the dismiss handlers, in the admin only.
 	 */
 	public function init(): void {
 		if ( ! is_admin() ) {
@@ -115,64 +98,11 @@ class CompanionNotice {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_dismiss_script' ) );
 		add_action( 'wp_ajax_aegis_dismiss_companion_notice', array( $this, 'ajax_dismiss' ) );
 		add_filter( 'install_plugin_complete_actions', array( $this, 'append_welcome_to_install_activate' ), 10, 3 );
-		add_action( 'update-custom_' . self::INSTALL_ACTION, array( $this, 'install_from_github' ) );
-	}
 
-	/**
-	 * Install the companion plugin from the latest GitHub release zip.
-	 *
-	 * Runs on wp-admin/update.php?action=aegis-install-companion, mirroring core's
-	 * install-plugin screen. On failure, links to the releases page for a manual
-	 * download and upload.
-	 *
-	 * @return void
-	 */
-	public function install_from_github(): void {
-		if ( ! current_user_can( 'install_plugins' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to install plugins on this site.', 'aegis' ) );
+		if ( class_exists( CompanionGitHubInstaller::class ) ) {
+			$this->installer = new CompanionGitHubInstaller();
+			$this->installer->init();
 		}
-
-		check_admin_referer( 'install-plugin_' . Companion::PLUGIN_SLUG );
-
-		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-
-		// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited -- Globals read by admin-header.php.
-		global $title, $parent_file, $submenu_file;
-		$title        = __( 'Install Aegis Dash', 'aegis' );
-		$parent_file  = 'plugins.php';
-		$submenu_file = 'plugin-install.php';
-		// phpcs:enable
-
-		require_once ABSPATH . 'wp-admin/admin-header.php';
-
-		$upgrader = new \Plugin_Upgrader(
-			new \Plugin_Installer_Skin(
-				array(
-					'type'  => 'web',
-					'title' => $title,
-					'url'   => $this->get_action_url(),
-				)
-			)
-		);
-
-		$result = $upgrader->install( self::PACKAGE_URL );
-
-		if ( ! $result || is_wp_error( $result ) ) {
-			?>
-			<div class="wrap">
-				<p>
-					<?php esc_html_e( 'Aegis Dash could not be installed automatically. Download aegis-dash.zip from the latest release and upload it under Plugins → Add New Plugin → Upload Plugin.', 'aegis' ); ?>
-				</p>
-				<p>
-					<a href="<?php echo esc_url( self::RELEASES_URL ); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( 'Download from GitHub', 'aegis' ); ?>
-					</a>
-				</p>
-			</div>
-			<?php
-		}
-
-		require_once ABSPATH . 'wp-admin/admin-footer.php';
 	}
 
 	/**
@@ -181,7 +111,7 @@ class CompanionNotice {
 	 * @return bool
 	 */
 	private function should_show(): bool {
-		if ( get_template() !== GitHubUpdater::THEME_SLUG ) {
+		if ( get_template() !== Companion::THEME_SLUG ) {
 			return false;
 		}
 
@@ -286,9 +216,11 @@ class CompanionNotice {
 						<?php echo esc_html( $action_label ); ?>
 					</a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( self::RELEASES_URL ); ?>" class="button button-secondary" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Download from GitHub', 'aegis' ); ?>
-				</a>
+				<?php if ( null !== $this->installer ) : ?>
+					<a href="<?php echo esc_url( CompanionGitHubInstaller::RELEASES_URL ); ?>" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'Download from GitHub', 'aegis' ); ?>
+					</a>
+				<?php endif; ?>
 				<a href="<?php echo esc_url( $dismiss_url ); ?>" class="button-link aegis-companion-notice-dismiss-link">
 					<?php esc_html_e( 'Dismiss', 'aegis' ); ?>
 				</a>
@@ -318,7 +250,7 @@ class CompanionNotice {
 	 * @return void
 	 */
 	public function render_blocks_notice(): void {
-		if ( get_template() !== GitHubUpdater::THEME_SLUG || ! Companion::is_active() ) {
+		if ( get_template() !== Companion::THEME_SLUG || ! Companion::is_active() ) {
 			return;
 		}
 
@@ -380,9 +312,9 @@ class CompanionNotice {
 	}
 
 	/**
-	 * Primary action URL — activate if installed, otherwise install from the latest GitHub release.
+	 * Primary action URL — activate if installed, otherwise install when an installer is present.
 	 *
-	 * @return string Empty string when the current user lacks the required capability.
+	 * @return string Empty string when there is nothing the current user can do.
 	 */
 	private function get_action_url(): string {
 		if ( Companion::is_installed() ) {
@@ -402,19 +334,7 @@ class CompanionNotice {
 			return wp_nonce_url( $url, 'activate-plugin_' . Companion::PLUGIN_FILE );
 		}
 
-		if ( ! current_user_can( 'install_plugins' ) ) {
-			return '';
-		}
-
-		$url = add_query_arg(
-			array(
-				'action'          => self::INSTALL_ACTION,
-				self::WELCOME_ARG => '1',
-			),
-			self_admin_url( 'update.php' )
-		);
-
-		return wp_nonce_url( $url, 'install-plugin_' . Companion::PLUGIN_SLUG );
+		return null === $this->installer ? '' : $this->installer->get_install_url();
 	}
 
 	/**

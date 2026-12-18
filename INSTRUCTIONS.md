@@ -53,45 +53,9 @@ composer install
 
 > **Note**: Run `composer update` only when you intend to change dependency versions. Use `composer install` for existing projects.
 
-### 3. Build Initial Assets
-
-```bash
-npm run build
-```
-
-This compiles all JavaScript, CSS, and block assets.
-
-## Development Environment
-
-### Using wp-env (Recommended)
-
-wp-env provides a local WordPress environment using Docker.
-
-#### Start the Environment
-```bash
-npm run env:start
-```
-
-#### Install WordPress
-```bash
-npm run env:install
-```
-
-This sets up WordPress with:
-- URL: http://localhost:8888
-- Admin username: `admin`
-- Admin password: `password`
-
-#### Access the Site
-- Frontend: http://localhost:8888
-- Admin: http://localhost:8888/wp-admin
-
 #### Development Workflow
 ```bash
-# Start asset watcher for development
-npm run dev
-
-# In another terminal, start wp-env if not already running
+# Start wp-env if not already running
 npm run env:start
 ```
 
@@ -109,19 +73,12 @@ npm run env:cli -- <command>  # Run WP-CLI commands
 If you prefer other local development tools:
 
 1. Place/symlink the theme in `wp-content/themes/aegis`
-2. Run `composer install` and `npm install && npm run build`
+2. Run `composer install` and `npm install`
 3. Activate the Aegis theme in WordPress admin
 
 ## Building Assets
 
-Theme-owned blocks (countdown, slider, slide, toggle, toggle-content, related-posts). Video uses **`core/video`** (framework + plugin editor):
-
-### Production Build
-```bash
-npm run build
-```
-
-Map, Modal, admin, and editor assets are built in the companion plugin:
+The theme has no build step. Block, Map, Modal, admin, and editor assets are built in the companion plugin:
 
 ```bash
 cd wp-content/plugins/aegis-dash && npm run build
@@ -129,31 +86,9 @@ cd wp-content/plugins/aegis-dash && npm run build
 
 See [BUILD.md](BUILD.md) and [plugin BUILD.md](https://github.com/aegiswp/aegis-dash/blob/main/BUILD.md).
 
-### Development Build
-```bash
-npm run build:dev  # Unminified output with readable source maps (--mode=development)
-```
-
-### Watch Mode
-```bash
-npm run dev
-```
-
-This watches for changes in `src/` and rebuilds automatically.
-
 ## Code Quality
 
 ### Linting
-
-#### JavaScript
-```bash
-npm run lint:js
-```
-
-#### CSS
-```bash
-npm run lint:css
-```
 
 #### Package.json
 ```bash
@@ -216,7 +151,6 @@ This runs the Aegis WPAudit PHPUnit suite in `tools/wpaudit` (same as CI).
 ### Code Standards
 
 - Follow WordPress Coding Standards (WPCS)
-- Use ESLint and stylelint configurations
 - Write tests for new features
 - Update documentation as needed
 
@@ -238,11 +172,6 @@ This runs the Aegis WPAudit PHPUnit suite in `tools/wpaudit` (same as CI).
 2. Update CHANGELOG.md
 
 3. Create release branch from `main`
-
-4. Build production assets:
-   ```bash
-   npm run build
-   ```
 
 5. Generate translations:
    ```bash
@@ -300,7 +229,6 @@ Set custom port in `.wp-env.json` or use `WP_ENV_PORT` environment variable.
 
 ### Performance Tips
 
-- Use `npm run build` for production assets
 - Enable caching in development environment
 - Monitor PHP error logs
 - Use browser dev tools for frontend debugging

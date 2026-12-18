@@ -26,16 +26,6 @@ npm run env:start
 npm run env:install
 ```
 
-5. Build theme assets:
-```bash
-npm run build
-```
-
-6. Start the file watcher for development:
-```bash
-npm run dev
-```
-
 ## Development Tooling
 
 ### Scratch and one-off scripts
@@ -83,12 +73,7 @@ composer run lint
 composer run test:wpaudit
 ```
 
-4. Build assets if you modified any block source files:
-```bash
-npm run build
-```
-
-5. Commit your changes with descriptive messages:
+4. Commit your changes with descriptive messages:
 ```bash
 git commit -m "feat: add new custom block for countdown timer"
 ```
@@ -124,24 +109,7 @@ git commit -m "feat: add new custom block for countdown timer"
 
 ### Block Development
 
-When creating custom blocks:
-
-1. Follow the Aegis block structure:
-   ```
-   src/Blocks/block-name/
-   ├── index.tsx
-   ├── edit.tsx
-   ├── save.tsx
-   ├── view.ts
-   ├── style.scss
-   └── block.json
-   ```
-
-2. Use the Aegis Framework patterns and utilities
-3. Include proper block.json metadata
-4. Add block patterns for common use cases
-5. Ensure accessibility compliance
-6. Test both frontend and editor experiences
+The theme registers no custom blocks. Add new blocks to [Aegis Dash](https://github.com/aegiswp/aegis-dash).
 
 ### Testing
 

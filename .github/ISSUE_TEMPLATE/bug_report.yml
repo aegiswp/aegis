@@ -36,7 +36,7 @@ body:
     id: affected-block
     attributes:
       label: Which block is affected? (if applicable)
-      description: Theme-registered blocks live in src/Blocks/. core/video is enhanced by the theme, not a custom block.
+      description: Aegis blocks come from the Aegis Dash plugin. core/video is enhanced by the theme, not a custom block.
       options:
         - "Not block-related"
         - Countdown

@@ -23,41 +23,8 @@ const rm = ( target ) => {
 	'build',
 	'dist',
 	'aegis',
-	'src/Blocks/editor',
 	'.eslintcache',
 	'.stylelintcache',
 ].forEach( rm );
-
-const blocksDir = path.join( root, 'src', 'Blocks' );
-
-if ( fs.existsSync( blocksDir ) ) {
-	const artifacts = [
-		'index.js',
-		'view.js',
-		'style.js',
-		'index.css',
-		'style.css',
-		'style-style.css',
-	];
-
-	for ( const entry of fs.readdirSync( blocksDir, { withFileTypes: true } ) ) {
-		if ( ! entry.isDirectory() ) {
-			continue;
-		}
-
-		const blockDir = path.join( blocksDir, entry.name );
-
-		for ( const file of fs.readdirSync( blockDir ) ) {
-			if (
-				artifacts.includes( file ) ||
-				file.endsWith( '.asset.php' ) ||
-				file.endsWith( '-rtl.css' ) ||
-				file.endsWith( '.map' )
-			) {
-				fs.rmSync( path.join( blockDir, file ), { force: true } );
-			}
-		}
-	}
-}
 
 console.log( 'Build artifacts cleaned.' );

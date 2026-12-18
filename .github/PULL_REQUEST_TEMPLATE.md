@@ -96,7 +96,7 @@ Include any setup required, and the steps to reproduce the behavior.
 
 ### Code Quality
 - [ ] My code follows the project's coding standards (WordPress & PSR-12)
-- [ ] I have run `npm run lint:js` and `npm run lint:css`
+- [ ] I have run `npm run lint`
 - [ ] I have run `composer lint` and fixed any PHPCS issues
 - [ ] My changes generate no new warnings or errors
 

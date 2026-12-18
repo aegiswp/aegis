@@ -27,6 +27,13 @@ final class Companion {
 	public const PLUGIN_FILE = 'aegis-dash/aegis-dash.php';
 
 	/**
+	 * Theme directory (stylesheet) name.
+	 *
+	 * @var string
+	 */
+	public const THEME_SLUG = 'aegis';
+
+	/**
 	 * Plugin directory slug (folder name inside the release zip).
 	 *
 	 * @var string

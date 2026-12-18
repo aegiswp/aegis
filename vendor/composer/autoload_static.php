@@ -73,11 +73,9 @@ class ComposerStaticInitbb2b041c8729e310010fb8540dd43d49
     public static $classMap = array (
         'Aegis' => __DIR__ . '/..' . '/aegis/framework/src/Aegis.php',
         'Aegis\\Admin\\Companion' => __DIR__ . '/../..' . '/src/Admin/Companion.php',
+        'Aegis\\Admin\\CompanionGitHubInstaller' => __DIR__ . '/../..' . '/src/Admin/CompanionGitHubInstaller.php',
         'Aegis\\Admin\\CompanionNotice' => __DIR__ . '/../..' . '/src/Admin/CompanionNotice.php',
         'Aegis\\Admin\\GitHubUpdater' => __DIR__ . '/../..' . '/src/Admin/GitHubUpdater.php',
-        'Aegis\\Blocks\\BlockRegistrar' => __DIR__ . '/../..' . '/src/Blocks/BlockRegistrar.php',
-        'Aegis\\Blocks\\RelatedPostsQuery' => __DIR__ . '/../..' . '/src/Blocks/RelatedPostsQuery.php',
-        'Aegis\\Blocks\\ToggleId' => __DIR__ . '/../..' . '/src/Blocks/ToggleId.php',
         'Aegis\\Container\\Container' => __DIR__ . '/..' . '/aegis/container/src/Container.php',
         'Aegis\\Container\\Exceptions\\ContainerException' => __DIR__ . '/..' . '/aegis/container/src/Exceptions/ContainerException.php',
         'Aegis\\Container\\Interfaces\\Conditional' => __DIR__ . '/..' . '/aegis/container/src/Interfaces/Conditional.php',

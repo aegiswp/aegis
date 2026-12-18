@@ -45,16 +45,8 @@ jobs:
         run: npm audit --audit-level=moderate
         continue-on-error: true
 
-      - name: Build theme
-        run: npm run build
-
-      # Linting ensures theme.json and JS follow standards
-      - name: Lint JS/TS & CSS
-        run: |
-          npm run lint:js
-          npm run lint:css
-          npm run lint:types
-          npm run lint:pkg-json
+      - name: Lint package.json
+        run: npm run lint:pkg-json
 
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
@@ -105,9 +97,6 @@ jobs:
 
       - name: Install Node.js dependencies
         run: npm ci
-
-      - name: Build theme
-        run: npm run build
 
       - name: Validate theme.json
         run: |

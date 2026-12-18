@@ -12,7 +12,6 @@ extend-exclude = [
     "docs/",
     "patterns/",
     "assets/",
-    "src/Blocks/editor/",
     "*.min.js",
     "*.min.css",
     "*.asset.php",

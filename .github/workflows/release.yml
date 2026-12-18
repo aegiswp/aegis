@@ -68,8 +68,7 @@ jobs:
       - name: Run Pre-Release Validation
         run: |
           echo "Running linting checks..."
-          npm run lint:js
-          npm run lint:css
+          npm run lint:pkg-json
 
           echo "Running PHPCS..."
           vendor/bin/phpcs
@@ -121,7 +120,6 @@ jobs:
           test -f "$THEME_SLUG/functions.php"
           test -f "$THEME_SLUG/vendor/autoload.php"
           test -f "$THEME_SLUG/screenshot.png"
-          test -d "$THEME_SLUG/src/Blocks"
           # The framework is required at runtime; a broad .distignore pattern must never drop it.
           test -f "$THEME_SLUG/vendor/aegis/framework/src/ServiceProvider.php"
           test -f "$THEME_SLUG/vendor/aegis/icons/src/Icon.php"
@@ -170,6 +168,14 @@ jobs:
           echo "versioned_zip_path=${VERSIONED_ZIP}" >> $GITHUB_OUTPUT
           echo "checksum_path=${THEME_SLUG}.zip.sha256" >> $GITHUB_OUTPUT
 
+      - name: Package WordPress.org build
+        run: |
+          php tools/build-zips.php dist
+          if unzip -l dist/aegis-org.zip | grep -E 'GitHubUpdater|CompanionGitHubInstaller'; then
+            echo "::error::aegis-org.zip must not contain the updater or the GitHub installer."
+            exit 1
+          fi
+
       - name: Create GitHub Release (Draft)
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
@@ -177,6 +183,7 @@ jobs:
           files: |
             aegis.zip
             aegis.zip.sha256
+            dist/aegis-org.zip
             aegis-${{ env.VERSION }}.zip
             aegis-${{ env.VERSION }}.zip.sha256
           draft: true

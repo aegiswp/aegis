@@ -7,10 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Security
-
-- **Embeds:** the click-to-load player loads the parsed address once its YouTube or Vimeo host is confirmed.
-
 ### Fixed
 
 - Site Editor: with a child theme active, templates and template parts show the child theme's own files, and customised templates keep their saved content. The editor used to replace them with the parent theme's file whenever that file used patterns, and saving would have stored the parent's content.
@@ -27,9 +23,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Code block: the copy and download buttons were covered by the header bar and could not be clicked; they now sit above it. The copy script falls back to the older copy method when the clipboard API is refused.
 - Code block: line numbers no longer drop bold, italic or links, and the highlighted line keeps its indent. Code blocks no longer show an empty horizontal scrollbar when nothing overflows (`pre` used `overflow-x: scroll`).
 
+### Removed
+
+- The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks. Aegis Dash 1.1.0 or newer provides them under the same names, so existing content is unchanged when it is active. **Sites that use these blocks need Aegis Dash before updating.**
+- The four Related Posts patterns. Aegis Dash provides them under the same slugs.
+
 ### Changed
 
 - The six Slider patterns (`slider-books`, `slider-features`, `slider-hero`, `slider-portfolio`, `slider-team`, `slider-testimonials`) are no longer shipped by the theme. The Aegis Dash plugin provides them under the same slugs, so nothing changes on sites where Dash is active.
+- The theme no longer has a build step: `npm run build`, `npm run dev` and the JavaScript, CSS and type linters are gone with the block sources.
 - The Separator block's border colour in `theme.json` no longer uses `!important`.
 - 57 patterns now declare `Viewport Width: 1280`, and those without a description have one, so the inserter previews render at the intended width.
 

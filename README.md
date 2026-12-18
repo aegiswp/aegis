@@ -326,7 +326,7 @@ Aegis is a comprehensive Full Site Editing (FSE) theme that extends the capabili
 
 **Advanced Text Formats**: Extended text formatting options including clear formatting, underline, gradient text, dynamic font sizes, and more. These formatting tools provide fine-grained control over typography and text presentation.
 
-**Pattern Library**: Comprehensive collection of 230 block patterns organized across 28 category folders including author pages, blog layouts, commerce templates, contact forms, CTAs, FAQs, features, footers, headers, heroes, page layouts, portfolios, pricing, testimonials, and utility patterns (Modal starters live in the companion plugin). All patterns are designed for performance and accessibility.
+**Pattern Library**: Comprehensive collection of 220 block patterns organized across 28 category folders including author pages, blog layouts, commerce templates, contact forms, CTAs, FAQs, features, footers, headers, heroes, page layouts, portfolios, pricing, testimonials, and utility patterns (Modal starters live in the companion plugin). All patterns are designed for performance and accessibility.
 
 ### Enhanced Core Blocks
 
@@ -376,12 +376,12 @@ Aegis extends the following WordPress core blocks with additional functionality,
 
 | Block | Block Name | Registered by |
 |-------|------------|---------------|
-| Countdown | `aegis/countdown` | Theme |
-| Slider | `aegis/slider` | Theme |
-| Slide | `aegis/slide` | Theme |
-| Toggle | `aegis/toggle` | Theme |
-| Toggle Content | `aegis/toggle-content` | Theme |
-| Related Posts | `aegis/related-posts` | Theme |
+| Countdown | `aegis/countdown` | Aegis Dash |
+| Slider | `aegis/slider` | Aegis Dash |
+| Slide | `aegis/slide` | Aegis Dash |
+| Toggle | `aegis/toggle` | Aegis Dash |
+| Toggle Content | `aegis/toggle-content` | Aegis Dash |
+| Related Posts | `aegis/related-posts` | Aegis Dash |
 | Map | `aegis/map` | [Aegis Plugin](../../plugins/aegis-dash/docs/blocks/custom-blocks.md) |
 | Modal | `aegis/modal` | [Aegis Plugin](../../plugins/aegis-dash/docs/blocks/modals.md) |
 
@@ -442,7 +442,7 @@ Framework styling applies when integrations are enabled in the **Aegis plugin** 
 
 ### Developer Tools & Framework
 
-**Custom Block Collection**: The theme registers six custom blocks — Countdown, Slider, Slide, Toggle, Toggle Content, and Related Posts. Video uses enhanced **`core/video`**. Map and Modal require the [Aegis companion plugin](../../plugins/aegis-dash/docs/blocks/custom-blocks.md), which requires the Aegis theme.
+**Custom Blocks**: The Countdown, Slider, Slide, Toggle, Toggle Content, Related Posts, Map and Modal blocks come from the [Aegis Dash](https://github.com/aegiswp/aegis-dash) companion plugin, which requires the Aegis theme. The theme itself registers no custom blocks. Video uses enhanced **`core/video`**.
 
 **Analytics**: Configured in the companion plugin at **Aegis → Connectors** (one tab per provider). See [plugin analytics docs](../../plugins/aegis-dash/docs/features/analytics.md) · [Aegis Dash docs](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/).
 
@@ -618,11 +618,9 @@ To optionally run tests locally, it will also be required:
 
 Install dev tooling from the theme directory: `npm install` and `composer install`. Use **Node.js 22.13+** (the version in `.nvmrc`, also used by CI; see `package.json` `engines`).
 
-**JavaScript / CSS (block source)**
+**package.json**
 
-- `npm run lint` — run all JS, CSS, and package.json linters
-- `npm run lint:js` — ESLint (via `wp-scripts`)
-- `npm run lint:css` — stylelint (via `wp-scripts`); can fix where configured
+- `npm run lint` — validates `package.json`
 
 **PHP (WordPress Coding Standards & tests)**
 
@@ -640,21 +638,19 @@ From your clone of this repository (theme root, where `package.json` lives):
 
 1. `npm install`
 2. `composer install`
-3. `npm run build` (or `npm run build:dev` for an unminified development build with source maps) to compile block assets
-4. `npm run env:start` — boots WordPress with this theme [mapped from `.wp-env.json`](https://github.com/WordPress/gutenberg/blob/trunk/packages/env/README.md#wp-envjson) as `wp-content/themes/aegis`
-5. `npm run env:install` — one-time: `wp core install` and `wp theme activate aegis` (safe to re-run; install step is ignored if the site already exists)
+3. `npm run env:start` — boots WordPress with this theme [mapped from `.wp-env.json`](https://github.com/WordPress/gutenberg/blob/trunk/packages/env/README.md#wp-envjson) as `wp-content/themes/aegis`
+4. `npm run env:install` — one-time: `wp core install` and `wp theme activate aegis` (safe to re-run; install step is ignored if the site already exists)
 
 Default site URL: **http://localhost:8888** (set `port` in `.wp-env.json` or `WP_ENV_PORT` if 8888 is in use). Local overrides: copy options into `.wp-env.override.json` (gitignored).
 
 **Ongoing work**
 
-- `npm run dev` — generates the blocks manifest, then runs the webpack watch for `src/Blocks` and related build entries
 - `npm run env:cli -- plugin list` — run [WP-CLI](https://developer.wordpress.org/cli/commands/) inside the container (prefix is `wp`; anything after `env:cli --` is passed to `wp`)
 - `npm run env:restart` — `wp-env stop` then `wp-env start` after you change environment config
 - `npm run env:stop` — stop containers
 - `npm run env:clean` — `wp-env clean all` to reset downloaded volumes (destructive; use when you need a clean WP core)
 
-**Other local stacks** — [Local](https://localwp.com/), [DevKinsta](https://kinsta.com/devkinsta/), Laragon, MAMP, etc. work the same as any WordPress site: place or symlink the theme in `wp-content/themes/aegis`, run `composer install` and `npm install && npm run build`, then activate **Aegis** in the admin.
+**Other local stacks** — [Local](https://localwp.com/), [DevKinsta](https://kinsta.com/devkinsta/), Laragon, MAMP, etc. work the same as any WordPress site: place or symlink the theme in `wp-content/themes/aegis`, run `composer install` and `npm install`, then activate **Aegis** in the admin.
 
 
 ## Default credentials (wp-env)
@@ -730,7 +726,7 @@ Aegis aims to minimize asset loading through a highly performant approach. The t
 
 Avoid building custom PHP or JavaScript workarounds for functionality already provided by Aegis or the Block Editor. Aegis is minimalistic, lightweight, and performant—designed with accessibility in mind, particularly for users with color vision deficiency. Keep the code simple.
 
-Theme-owned blocks require `npm run build` in the theme; Map, Modal, and admin assets are built in the companion plugin. See [BUILD.md](BUILD.md).
+The theme has no build step; block, Map, Modal, and admin assets are built in the companion plugin. See [BUILD.md](BUILD.md).
 
 If you have [contributed](CONTRIBUTORS.md) to Aegis, you will receive proper credit. We update [CONTRIBUTORS.md](CONTRIBUTORS.md) periodically. If we have missed anyone, please open a [pull request](https://github.com/aegiswp/aegis/pulls) or [issue](https://github.com/aegiswp/aegis/issues).
 

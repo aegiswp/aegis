@@ -8,11 +8,9 @@ $baseDir = dirname($vendorDir);
 return array(
     'Aegis' => $vendorDir . '/aegis/framework/src/Aegis.php',
     'Aegis\\Admin\\Companion' => $baseDir . '/src/Admin/Companion.php',
+    'Aegis\\Admin\\CompanionGitHubInstaller' => $baseDir . '/src/Admin/CompanionGitHubInstaller.php',
     'Aegis\\Admin\\CompanionNotice' => $baseDir . '/src/Admin/CompanionNotice.php',
     'Aegis\\Admin\\GitHubUpdater' => $baseDir . '/src/Admin/GitHubUpdater.php',
-    'Aegis\\Blocks\\BlockRegistrar' => $baseDir . '/src/Blocks/BlockRegistrar.php',
-    'Aegis\\Blocks\\RelatedPostsQuery' => $baseDir . '/src/Blocks/RelatedPostsQuery.php',
-    'Aegis\\Blocks\\ToggleId' => $baseDir . '/src/Blocks/ToggleId.php',
     'Aegis\\Container\\Container' => $vendorDir . '/aegis/container/src/Container.php',
     'Aegis\\Container\\Exceptions\\ContainerException' => $vendorDir . '/aegis/container/src/Exceptions/ContainerException.php',
     'Aegis\\Container\\Interfaces\\Conditional' => $vendorDir . '/aegis/container/src/Interfaces/Conditional.php',

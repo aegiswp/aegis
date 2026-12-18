@@ -6,9 +6,9 @@ Utility scripts for building, translating, and auditing the Aegis theme. Maintai
 
 | Path | GitHub | Why |
 |------|--------|-----|
-| `generate-blocks-manifest.php` | Yes | `npm run build` |
 | `clean-build.js` | Yes | `npm run clean` |
 | `prepare-translate.js` / `finish-translate.js` / `translate-vendor-files.js` | Yes | `npm run translate` (the last holds the shared vendor file list) |
+| `build-zips.php` | Yes | `php tools/build-zips.php [folder]` (builds `aegis.zip` and `aegis-org.zip`) |
 | `audit-patterns.php` | Yes | `npm run audit-patterns` |
 | `README.md`, `.gitignore` | Yes | Contributor docs / ignore rules |
 | `wpaudit/src/`, `wpaudit/tests/`, `wpaudit/composer.json`, `wpaudit/composer.lock` | Yes | CI PHPUnit suite |

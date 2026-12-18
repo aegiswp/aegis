@@ -1,9 +1,6 @@
 /**
  * Prepare vendored PHP/JS for `wp i18n make-pot`.
  *
- * WP-CLI scans JavaScript but not TypeScript. Theme block sources under
- * `src/Blocks` compile in place.
- *
  * `vendor/` is excluded from make-pot, so Icon library PHP/JS, Marquee
  * editor JS, Newsletter PHP/JS, Accordion PHP, SVG editor JS/PHP,
  * Visibility editor JS, Navigation PHP, and Query Loop PHP/JS are copied into
@@ -30,12 +27,6 @@ const scanCopies = vendorFiles.map( ( file ) => ( {
 	to: path.join( i18nScanDir, path.basename( file.path ) ),
 	label: file.label,
 } ) );
-
-if ( ! fs.existsSync( path.join( themeRoot, 'src', 'Blocks' ) ) ) {
-	console.warn(
-		'Warning: src/Blocks not found. Run `npm run build` before translate so block editor strings are included.'
-	);
-}
 
 if ( fs.existsSync( i18nScanDir ) ) {
 	fs.rmSync( i18nScanDir, { recursive: true, force: true } );

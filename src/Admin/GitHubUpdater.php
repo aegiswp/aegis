@@ -55,13 +55,6 @@ use function wpautop;
 class GitHubUpdater {
 
 	/**
-	 * Theme directory (stylesheet) handled by this updater.
-	 *
-	 * @var string
-	 */
-	public const THEME_SLUG = 'aegis';
-
-	/**
 	 * GitHub repository in owner/name form.
 	 *
 	 * @var string
@@ -204,7 +197,7 @@ class GitHubUpdater {
 	 * @return array<string, mixed>|false
 	 */
 	public function filter_update( $update, array $theme_data, string $theme_stylesheet ) {
-		if ( self::THEME_SLUG !== $theme_stylesheet ) {
+		if ( Companion::THEME_SLUG !== $theme_stylesheet ) {
 			return $update;
 		}
 
@@ -222,7 +215,7 @@ class GitHubUpdater {
 		}
 
 		return array(
-			'theme'   => self::THEME_SLUG,
+			'theme'   => Companion::THEME_SLUG,
 			'version' => $release['version'],
 			'url'     => admin_url( 'admin-ajax.php?action=' . self::NOTES_ACTION ),
 			'package' => $release['package'],

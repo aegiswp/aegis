@@ -9,14 +9,14 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-Aegis is a WordPress block theme and design-system framework built on systematic design tokens: structured colour scales, fluid typography, and constraint-based spacing for visual consistency across patterns and templates. It ships self-hosted Lexend and JetBrains Mono fonts, compiled custom blocks, 230 patterns for blog, commerce, events, portfolio, and contact, plus WooCommerce templates, dark/light mode, RTL support, and an accessibility-ready foundation aimed at WCAG 2.2 Level AA (full conformance still depends on site content).
+Aegis is a WordPress block theme and design-system framework built on systematic design tokens: structured colour scales, fluid typography, and constraint-based spacing for visual consistency across patterns and templates. It ships self-hosted Lexend and JetBrains Mono fonts, 220 patterns for blog, commerce, events, portfolio, and contact, plus WooCommerce templates, dark/light mode, RTL support, and an accessibility-ready foundation aimed at WCAG 2.2 Level AA (full conformance still depends on site content).
 
 == Installation ==
 
 1. Upload the theme folder to `/wp-content/themes/` or install the zip via **Appearance → Themes → Add New → Upload Theme**.
 2. Activate **Aegis** under **Appearance → Themes**.
 3. Open **Appearance → Editor** to customize templates, template parts, and global styles.
-4. Optional: install the free Aegis Dash plugin for the Aegis blocks (Slider, Toggle, Countdown, Related Posts, Map, Modal), the Integrations dashboard (including **Community → bbPress** and **SEO**), and admin settings. WooCommerce templates apply when WooCommerce is active.
+4. Optional: install the free Aegis Dash plugin (1.1.0 or newer) for the Aegis blocks (Slider, Toggle, Countdown, Related Posts, Map, Modal), the Integrations dashboard (including **Community → bbPress** and **SEO**), and admin settings. WooCommerce templates apply when WooCommerce is active.
 
 == Frequently Asked Questions ==
 
@@ -47,6 +47,11 @@ Yes. Templates with a header get an injected skip link. The Blank template has n
 == Screenshots ==
 
 1. Native Block Framework showcase with light/dark mode, Site Editor styles panel, and block patterns.
+
+== Upgrade Notice ==
+
+= 1.2.0 =
+The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks are no longer part of the theme. If your content uses them, install and activate Aegis Dash 1.1.0 or newer before updating.
 
 == Changelog ==
 

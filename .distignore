@@ -24,7 +24,6 @@ package.json
 package-lock.json
 webpack.config.js
 tsconfig.json
-eslint.config.cjs
 .nvmrc
 *.code-workspace
 
@@ -91,8 +90,6 @@ vendor/aegis/**/.phpunit.cache/
 .wp-env.override.json
 .editorconfig
 .prettierrc
-.stylelintignore
-.stylelintrc.json
 .typos.toml
 .pa11yci.json
 .pa11yci.ci.json
@@ -140,18 +137,8 @@ dist/
 # Release staging folder at the repo root only (anchored: an unanchored
 # "aegis/" would also exclude vendor/aegis/, the framework).
 /aegis/
-src/Blocks/*/*.js.map
-src/Blocks/*/*.css.map
-src/Blocks/editor/
-src/types/
 
-# Block source files (only compiled output needed)
 
-src/Blocks/*/index.tsx
-src/Blocks/*/edit.tsx
-src/Blocks/*/save.tsx
-src/Blocks/*/view.ts
-src/Blocks/*/style.scss
 
 # Docs
 

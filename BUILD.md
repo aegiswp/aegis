@@ -1,6 +1,6 @@
 # Aegis Theme Build
 
-The theme registers presentation assets and theme-owned custom blocks. Map, Modal, admin dashboard, and most settings live in the companion plugin.
+The theme registers presentation assets and theme-owned block styles. Custom blocks, Map, Modal, admin dashboard, and most settings live in the companion plugin.
 
 ## PHP Dependencies
 
@@ -18,30 +18,21 @@ composer install --no-dev   # Theme Directory / production ZIP
 - Back up `vendor/aegis/` before any Composer update. If `vendor/composer/installed.json` records an `aegis/*` package as anything other than a `path` install, Composer deletes that folder before "reinstalling" it from itself.
 - `enshrined/svg-sanitize` must stay on `^1.0`. `vendor/aegis/icons/composer.json` requires the same constraint.
 
-## Theme Block Build
+## Theme Tooling
 
-```bash
-cd wp-content/themes/aegis
-npm install
-npm run build             # Theme blocks → src/Blocks/
-npm run dev               # Watch mode
-```
-
-Builds six theme blocks: countdown, slider, slide, toggle, toggle-content, related-posts.
-
-Compiled block assets in `src/Blocks/` are gitignored; run `npm run build` after clone or when changing block sources.
+The theme has no build step. Its blocks live in Aegis Dash. `npm install` is only needed for linting, `wp-env` and accessibility checks.
 
 ### Node and npm Dependencies
 
 - Node 22.13 or later (`.nvmrc`: 22; CI reads the same file). `pa11y-ci` 5 requires it.
-- The `@wordpress/*` packages, `@types/react` (18, matching the React version WordPress loads), and `@wordpress/element` are dev dependencies for linting and type checking only. The build externalizes them, so WordPress provides them at runtime.
+- `@wordpress/scripts` (linting), `@wordpress/env` and `pa11y-ci` are the only dev dependencies.
 - `npm audit` reports advisories in `braces`, `sprintf-js`, `js-yaml` 3, `katex`, and `postcss-selector-parser` 6. They come from `@wordpress/scripts`, `@wordpress/env`, and `markdownlint`, have no patched release in those dependency ranges, and only affect local tooling — nothing from `node_modules` ships in the theme zip. Don't run `npm audit fix --force`: it downgrades `@wordpress/scripts`.
 - Patched transitive versions are pinned in `package.json` `overrides`.
 
 ## Clean
 
 ```bash
-npm run clean             # Remove compiled block assets
+npm run clean             # Remove temporary folders and lint caches
 ```
 
 ## Plugin Build

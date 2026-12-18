@@ -60,9 +60,6 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      - name: Build theme
-        run: npm run build
-
       - name: Set up WordPress
         run: |
           mkdir -p wp

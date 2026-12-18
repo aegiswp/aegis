@@ -21,14 +21,8 @@
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/build/*</exclude-pattern>
 	<exclude-pattern>*/tools/*</exclude-pattern>
-	<exclude-pattern>*/src/Blocks/*/index.js</exclude-pattern>
-	<exclude-pattern>*/src/Blocks/*/view.js</exclude-pattern>
-	<exclude-pattern>*/src/Blocks/*/style.js</exclude-pattern>
-	<exclude-pattern>*/src/Blocks/editor/*</exclude-pattern>
 
-	<!-- Generated files (webpack / tools/generate-blocks-manifest.php). -->
 	<exclude-pattern>*.asset.php</exclude-pattern>
-	<exclude-pattern>*/src/Blocks/blocks-manifest.php</exclude-pattern>
 
 	<!-- Gate CI on errors only; warnings stay visible in reports. -->
 	<config name="ignore_warnings_on_exit" value="1"/>
@@ -55,17 +49,15 @@
 	</rule>
 
 	<!--
-	Block render templates, patterns and theme templates are included by core
+	Patterns and theme templates are included by core
 	inside function scope, so their file-level variables are not globals.
 	-->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
 		<exclude-pattern>*/patterns/*</exclude-pattern>
-		<exclude-pattern>*/src/Blocks/*/render.php</exclude-pattern>
 		<exclude-pattern>embed-content.php</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
 		<exclude-pattern>*/patterns/*</exclude-pattern>
-		<exclude-pattern>*/src/Blocks/*/render.php</exclude-pattern>
 		<exclude-pattern>embed-content.php</exclude-pattern>
 	</rule>
 
