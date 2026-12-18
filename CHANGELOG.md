@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Block order set to 0 for Mobile or Desktop now applies on the live site, not only in the editor.
+- A reordered block inside another reordered block now keeps its own order.
+- Removed the Landscape and Tablet buttons beside the device switches. They did nothing.
 - A collapsed Code block now shows the number of lines you set when it has a header or footer, and the footer no longer sits over the code.
 - Icons: several icons used by patterns did not load in the WordPress 7.2 editor, because WordPress no longer offers them in its own icon library. The theme now provides them.
 - Icons: patterns no longer point at icons that are missing or only come with Aegis Pro (Funnel Sales, Funnel Thank You, Icon Boxes).

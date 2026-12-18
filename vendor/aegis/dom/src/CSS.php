@@ -235,7 +235,7 @@ class CSS {
 					$value = str_replace( 'xml$', 'xml;', $value );
 					$value = self::format_custom_property( (string) $value );
 
-					if ( $value ) {
+					if ( $value !== '' ) {
 						$array[ $property ] = $value;
 					}
 				}

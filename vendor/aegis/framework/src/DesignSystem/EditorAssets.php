@@ -164,9 +164,6 @@ class EditorAssets
 			$this->query_loop_features()
 		);
 
-		// Enqueue responsive breakpoints extension script.
-		$this->enqueue_responsive_breakpoints();
-
 		// Enqueue visibility toggles extension script.
 		$this->enqueue_visibility_toggles();
 
@@ -581,40 +578,6 @@ class EditorAssets
 		if (!empty($data)) {
 			wp_localize_script($handle, 'aegis', $data);
 		}
-
-		wp_set_script_translations(
-			$handle,
-			'aegis'
-		);
-	}
-
-	/**
-	 * Enqueue responsive breakpoints editor extension script.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return void
-	 */
-	private function enqueue_responsive_breakpoints(): void
-	{
-		$asset_file = $this->scripts->dir . 'responsive-breakpoints.asset.php';
-
-		if (!file_exists($asset_file)) {
-			return;
-		}
-
-		$asset = require $asset_file;
-		$handle = $this->scripts->handle . '-responsive-breakpoints';
-
-		wp_register_script(
-			$handle,
-			$this->scripts->url . 'responsive-breakpoints.js',
-			$asset['dependencies'] ?? [],
-			$asset['version'] ?? (Debug::is_enabled() ? (string) filemtime($this->scripts->dir . 'responsive-breakpoints.js') : '1.0.0'),
-			true
-		);
-
-		wp_enqueue_script($handle);
 
 		wp_set_script_translations(
 			$handle,

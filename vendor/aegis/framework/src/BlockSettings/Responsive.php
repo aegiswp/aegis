@@ -316,20 +316,19 @@ class Responsive implements Renderable, Scriptable, Styleable {
 
 			$styles   = CSS::string_to_array( $first->getAttribute( 'style' ) );
 			$property = _wp_to_kebab_case( $key );
-			$both     = $style[ $key ]['all'] ?? '';
-			$mobile   = $style[ $key ]['mobile'] ?? '';
-			$desktop  = $style[ $key ]['desktop'] ?? '';
+			$devices = [
+				''         => (string) ( $style[ $key ]['all'] ?? '' ),
+				'-mobile'  => (string) ( $style[ $key ]['mobile'] ?? '' ),
+				'-desktop' => (string) ( $style[ $key ]['desktop'] ?? '' ),
+			];
 
-			if ( $both ) {
-				$styles[ '--' . $property ] = $both;
-			}
-
-			if ( $mobile ) {
-				$styles[ '--' . $property . '-mobile' ] = $mobile;
-			}
-
-			if ( $desktop ) {
-				$styles[ '--' . $property . '-desktop' ] = $desktop;
+			foreach ( $devices as $suffix => $value ) {
+				if ( $value !== '' ) {
+					$styles[ '--' . $property . $suffix ] = $value;
+				} elseif ( 'order' === $key ) {
+					// Stops a reordered block taking the order of a reordered parent.
+					$styles[ '--' . $property . $suffix ] = 'initial';
+				}
 			}
 
 			$first->setAttribute( 'style', CSS::array_to_string( $styles ) );
