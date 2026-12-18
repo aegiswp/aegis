@@ -214,6 +214,9 @@
 		);
 	}
 
+	// Blocks seen with device switches on, so turning the last one off leaves the controls in place.
+	const screenSizeBlocks = new Set();
+
 	const withVisibilityToggles = createHigherOrderComponent( ( BlockEdit ) => {
 		return function ( props ) {
 			const { attributes, setAttributes } = props;
@@ -395,9 +398,11 @@
 			}
 
 			// Core hides blocks by device, so these stay only on blocks that already use them.
-			const usesScreenSize = visibility.hideOnMobile || visibility.hideOnTablet || visibility.hideOnDesktop;
+			if ( visibility.hideOnMobile || visibility.hideOnTablet || visibility.hideOnDesktop ) {
+				screenSizeBlocks.add( props.clientId );
+			}
 
-			if ( isEnabled( 'visibility', 'screen_size' ) && ( usesScreenSize || ! wp.blocks.hasBlockSupport( props.name, 'visibility', true ) ) ) {
+			if ( isEnabled( 'visibility', 'screen_size' ) && ( screenSizeBlocks.has( props.clientId ) || ! wp.blocks.hasBlockSupport( props.name, 'visibility', true ) ) ) {
 				sections.push(
 					el( ToggleControl, { key: 'hideMobile', label: __( 'Hide on Mobile', 'aegis' ), help: __( 'Below 480px.', 'aegis' ), checked: !! visibility.hideOnMobile, onChange: ( v ) => updateVisibility( 'hideOnMobile', v ) } ),
 					el( ToggleControl, { key: 'hideTablet', label: __( 'Hide on Tablet', 'aegis' ), help: __( '480px to 1023px.', 'aegis' ), checked: !! visibility.hideOnTablet, onChange: ( v ) => updateVisibility( 'hideOnTablet', v ) } ),
