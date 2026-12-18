@@ -662,7 +662,29 @@
       "contentSize": "min(calc(100% - var(--wp--preset--spacing--lg,3rem) * 2), 720px)",
       "wideSize": "min(calc(100% - var(--wp--preset--spacing--lg,3rem) * 2), 1200px)"
     },
+    "viewport": {
+      "mobile": "480px",
+      "tablet": "782px"
+    },
     "typography": {
+      "defaultTextShadowPresets": false,
+      "textShadowPresets": [
+        {
+          "name": "Small",
+          "slug": "sm",
+          "textShadow": "0 1px 2px rgba(0, 0, 0, 0.2)"
+        },
+        {
+          "name": "Medium",
+          "slug": "md",
+          "textShadow": "0 2px 4px rgba(0, 0, 0, 0.3)"
+        },
+        {
+          "name": "Large",
+          "slug": "lg",
+          "textShadow": "0 4px 12px rgba(0, 0, 0, 0.4)"
+        }
+      ],
       "customFontSize": true,
       "defaultFontSizes": false,
       "dropCap": true,

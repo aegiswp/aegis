@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Text shadow presets (Small, Medium, Large) on WordPress 7.2, in place of the two WordPress defaults, and fixed mobile (480px) and tablet (782px) widths for per-device styles.
+
 ### Fixed
 
 - Icons: several icons used by patterns did not load in the WordPress 7.2 editor, because WordPress no longer offers them in its own icon library. The theme now provides them.
