@@ -172,6 +172,15 @@ final class IconsTest extends TestCase {
 		$this->assertSame( [ 'coreManifestSlugs' => [] ], IconMigrationMapper::get_rules_for_editor() );
 	}
 
+	public function test_core_manifest_reader_skips_icons_outside_the_core_collection(): void {
+		$manifest = tempnam( sys_get_temp_dir(), 'icons' );
+		file_put_contents( $manifest, "<?php return [ 'a' => [ 'collections' => [ 'core' ] ], 'b' => [ 'collections' => [ 'core-admin' ] ], 'c' => [] ];" );
+
+		$this->assertSame( [ 'a' => true, 'c' => true ], IconSupport::read_manifest( $manifest ) );
+
+		unlink( $manifest );
+	}
+
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
 	public function test_migration_mapper_rewrites_wordpress_ids_by_the_manifest(): void {
@@ -203,6 +212,22 @@ final class IconsTest extends TestCase {
 		$this->assertSame(
 			'<!-- wp:icon {"icon":"social/x"} /-->',
 			IconMigrationMapper::migrate_block_comments( '<!-- wp:icon {"icon":"aegis/social/x"} /-->' )
+		);
+	}
+
+	public function test_migration_mapper_keeps_the_whole_style_beside_a_custom_colour(): void {
+		$mapped = IconMigrationMapper::map_image_icon_to_core_icon(
+			[
+				'iconSet'  => 'social',
+				'iconName' => 'x',
+				'iconSize' => '48px',
+				'style'    => [ 'color' => [ 'text' => '#000' ] ],
+			]
+		);
+
+		$this->assertSame(
+			[ 'color' => [ 'text' => '#000' ], 'dimensions' => [ 'width' => '48px' ] ],
+			$mapped['style']
 		);
 	}
 

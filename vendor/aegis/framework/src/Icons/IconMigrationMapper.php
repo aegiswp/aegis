@@ -102,10 +102,6 @@ class IconMigrationMapper {
 			$mapped['backgroundColor'] = $attrs['backgroundColor'];
 		}
 
-		if ( ! empty( $attrs['gradient'] ) && empty( $mapped['textColor'] ) ) {
-			// Preserve gradient-driven color behavior.
-		}
-
 		$aria = $attrs['alt'] ?? $attrs['title'] ?? '';
 		if ( $aria ) {
 			$mapped['ariaLabel'] = (string) $aria;
@@ -126,9 +122,7 @@ class IconMigrationMapper {
 			$style['dimensions']['width']   = (string) $attrs['iconSize'];
 		}
 
-		if ( ! empty( $style['color']['text'] ) && empty( $mapped['textColor'] ) ) {
-			$mapped['style'] = [ 'color' => [ 'text' => $style['color']['text'] ] ];
-		} elseif ( ! empty( $style ) ) {
+		if ( ! empty( $style ) ) {
 			$mapped['style'] = $style;
 		}
 

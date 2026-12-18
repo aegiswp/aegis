@@ -93,7 +93,13 @@ class Icon implements Renderable {
 	 */
 	public function normalize_saved_icon_ids( array $data ): array {
 		if ( ! empty( $data['post_content'] ) && is_string( $data['post_content'] ) ) {
-			$data['post_content'] = IconMigrationMapper::normalize_icon_ids_in_content( $data['post_content'] );
+			// WordPress passes this filter slashed data, which the mapper cannot match.
+			$content = wp_unslash( $data['post_content'] );
+			$updated = IconMigrationMapper::normalize_icon_ids_in_content( $content );
+
+			if ( $updated !== $content ) {
+				$data['post_content'] = wp_slash( $updated );
+			}
 		}
 
 		return $data;

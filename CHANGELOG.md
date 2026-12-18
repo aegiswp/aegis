@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Icons: several icons used by patterns did not load in the WordPress 7.2 editor, because WordPress no longer offers them in its own icon library. The theme now provides them.
+- Icons: patterns no longer point at icons that are missing or only come with Aegis Pro (Funnel Sales, Funnel Thank You, Icon Boxes).
+- Icons: the fix that keeps icon names valid when a template is saved had no effect, and converting an old image icon with a custom colour lost its size and spacing.
 - Site Editor: with a child theme active, templates and template parts show the child theme's own files, and customised templates keep their saved content. The editor used to replace them with the parent theme's file whenever that file used patterns, and saving would have stored the parent's content.
 - Code block: **line numbers** now show. The block only got a `show-line-numbers` class with no rule behind it, so nothing appeared; each line is now numbered.
 - Code block: syntax highlighting for PHP, JavaScript/TypeScript, JSON, HTML/XML, CSS, shell, SQL, Python/Ruby, YAML/INI, C-family and diff, done on the server with the theme's colour tokens (no script, saved markup unchanged). Also per-block starting line number, tab size, blurred lines, hover-only highlights, header styles, footer text and link, maximum height, custom copy and show-more text, and copy button position. Pro options apply only when the `aegis_code_block_pro_available` filter returns true (Aegis Dash returns true while Aegis Pro is active).

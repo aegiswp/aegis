@@ -175,7 +175,7 @@
 				<div class="wp-block-column is-style-surface">
 					<!-- wp:group {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|xxs"},"margin":{"bottom":"var:preset|spacing|xs"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 					<div class="wp-block-group" style="margin-bottom:var(--wp--preset--spacing--xs)">
-						<!-- wp:icon {"icon":"remixicon/map-marker","style":{"dimensions":{"width":"20px"}}} /-->
+						<!-- wp:icon {"icon":"wordpress/pin","style":{"dimensions":{"width":"20px"}}} /-->
 <!-- wp:paragraph {"align":"left","className":"is-style-sub-heading"} -->
 						<p class="alignleft has-text-align-left is-style-sub-heading alignleft"><?php echo esc_html__( 'Local', 'aegis' ); ?></p>
 						<!-- /wp:paragraph -->

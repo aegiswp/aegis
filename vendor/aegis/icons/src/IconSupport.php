@@ -107,7 +107,12 @@ final class IconSupport {
 		$collection = include $manifest;
 
 		if ( is_array( $collection ) ) {
-			foreach ( array_keys( $collection ) as $slug ) {
+			foreach ( $collection as $slug => $icon ) {
+				// WordPress 7.2 keeps icons listed only under `core-admin` out of `core/` and the REST API.
+				if ( isset( $icon['collections'] ) && ! in_array( 'core', (array) $icon['collections'], true ) ) {
+					continue;
+				}
+
 				$slugs[ (string) $slug ] = true;
 			}
 		}

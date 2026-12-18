@@ -20,7 +20,7 @@
 	<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--xxl);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)">
 		<!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 		<div class="wp-block-group">
-			<!-- wp:icon {"icon":"wordpress/yes","style":{"dimensions":{"width":"64px"}}} /-->
+			<!-- wp:icon {"icon":"core/check","style":{"dimensions":{"width":"64px"}}} /-->
 <!-- wp:heading {"textAlign":"center","level":1,"fontSize":"36"} -->
 			<h1 class="wp-block-heading has-text-align-center has-36-font-size"><?php echo esc_html__( 'Thank You for Your Purchase!', 'aegis' ); ?></h1>
 			<!-- /wp:heading -->

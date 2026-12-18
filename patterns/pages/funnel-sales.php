@@ -50,7 +50,7 @@
 		<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--md)">
 			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 			<div class="wp-block-group">
-				<!-- wp:icon {"icon":"core/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
+				<!-- wp:icon {"icon":"wordpress/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
 				<!-- wp:paragraph {"textColor":"neutral-700","fontSize":"16"} -->
 				<p class="has-neutral-700-color has-text-color has-16-font-size"><?php echo esc_html__( 'You\'ve tried multiple solutions but nothing seems to stick', 'aegis' ); ?></p>
 				<!-- /wp:paragraph -->
@@ -59,7 +59,7 @@
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 			<div class="wp-block-group">
-				<!-- wp:icon {"icon":"core/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
+				<!-- wp:icon {"icon":"wordpress/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
 				<!-- wp:paragraph {"textColor":"neutral-700","fontSize":"16"} -->
 				<p class="has-neutral-700-color has-text-color has-16-font-size"><?php echo esc_html__( 'You\'re overwhelmed by too many options and conflicting advice', 'aegis' ); ?></p>
 				<!-- /wp:paragraph -->
@@ -68,7 +68,7 @@
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 			<div class="wp-block-group">
-				<!-- wp:icon {"icon":"core/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
+				<!-- wp:icon {"icon":"wordpress/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
 				<!-- wp:paragraph {"textColor":"neutral-700","fontSize":"16"} -->
 				<p class="has-neutral-700-color has-text-color has-16-font-size"><?php echo esc_html__( 'You\'re spending more time researching than actually making progress', 'aegis' ); ?></p>
 				<!-- /wp:paragraph -->
@@ -77,7 +77,7 @@
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 			<div class="wp-block-group">
-				<!-- wp:icon {"icon":"core/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
+				<!-- wp:icon {"icon":"wordpress/close","textColor":"error-500","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m13 11.8 6.1-6.3-1-1-6.1 6.2-6.1-6.2-1 1 6.1 6.3-6.5 6.7 1 1 6.5-6.6 6.5 6.6 1-1z\"></path></svg>","style":{"dimensions":{"width":"20px"}}} /-->
 				<!-- wp:paragraph {"textColor":"neutral-700","fontSize":"16"} -->
 				<p class="has-neutral-700-color has-text-color has-16-font-size"><?php echo esc_html__( 'You feel like you\'re falling behind while others are getting ahead', 'aegis' ); ?></p>
 				<!-- /wp:paragraph -->
