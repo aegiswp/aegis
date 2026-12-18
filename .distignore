@@ -22,8 +22,6 @@
 node_modules/
 package.json
 package-lock.json
-webpack.config.js
-tsconfig.json
 .nvmrc
 *.code-workspace
 
@@ -120,6 +118,11 @@ coverage.xml
 .phpcs.cache
 *.log
 
+# Release archives built in the repository root must not end up inside another one.
+
+*.zip
+*.sha256
+
 # Stray vendor / build temp files
 
 *.tmp
@@ -130,8 +133,6 @@ coverage.xml
 # Build artifacts, source maps, and cache
 
 .cache/
-.eslintcache
-.stylelintcache
 build/
 dist/
 # Release staging folder at the repo root only (anchored: an unanchored

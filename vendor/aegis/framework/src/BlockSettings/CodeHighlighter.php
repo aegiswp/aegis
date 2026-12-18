@@ -15,9 +15,7 @@ declare( strict_types=1 );
 
 namespace Aegis\Framework\BlockSettings;
 
-use function array_key_exists;
 use function implode;
-use function in_array;
 use function mb_strlen;
 use function preg_match;
 use function preg_quote;

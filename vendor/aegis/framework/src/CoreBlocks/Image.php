@@ -24,11 +24,6 @@ use Aegis\Framework\BlockSettings\Responsive;
 use Aegis\Framework\Interfaces\Renderable;
 use DOMElement;
 use WP_Block;
-use function esc_attr;
-use function esc_html;
-use function esc_html__;
-use function explode;
-use function implode;
 use function in_array;
 use function str_contains;
 

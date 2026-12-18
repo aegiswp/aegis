@@ -121,11 +121,6 @@ class BaseCss implements Styleable
 			'search-toggle' => ['is-style-toggle'],
 			'square-list' => ['is-style-square'],
 			'sub-heading' => ['is-style-sub-heading'],
-			'bordered' => ['is-style-bordered'],
-			'callout' => ['is-style-callout'],
-			'card' => ['is-style-card'],
-			'highlight-block' => ['is-style-highlight'],
-			'pill' => ['is-style-pill', 'is-style-pills'],
 			'surface' => ['is-style-surface'],
 		];
 

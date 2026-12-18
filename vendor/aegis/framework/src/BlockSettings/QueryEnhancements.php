@@ -34,7 +34,6 @@ use function array_filter;
 use function array_map;
 use function array_merge;
 use function esc_html__;
-use function explode;
 use function get_option;
 use function get_post_types;
 use function get_taxonomy;
@@ -48,7 +47,6 @@ use function post_type_exists;
 use function sanitize_key;
 use function sanitize_text_field;
 use function taxonomy_exists;
-use function trim;
 
 /**
  * Query Loop enhancements.

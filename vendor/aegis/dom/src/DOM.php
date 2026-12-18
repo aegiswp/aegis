@@ -14,7 +14,6 @@ use DOMElement;
 use DOMXPath;
 use Exception;
 use WP_Error;
-use function addslashes;
 use function array_diff;
 use function array_filter;
 use function array_unique;

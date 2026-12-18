@@ -45,15 +45,6 @@ class ServiceProvider implements Registerable
 	private static ?array $global_settings = null;
 
 	/**
-	 * Cached global styles.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @var array|null
-	 */
-	private static ?array $global_styles = null;
-
-	/**
 	 * Get cached global settings.
 	 *
 	 * @since 1.0.0
@@ -72,27 +63,6 @@ class ServiceProvider implements Registerable
 		}
 
 		return self::$global_settings;
-	}
-
-	/**
-	 * Get cached global styles.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return array
-	 */
-	public static function get_global_styles(): array
-	{
-		if ( ! did_action( 'init' ) ) {
-			return [];
-		}
-
-		// Cache global styles after init.
-		if ( self::$global_styles === null ) {
-			self::$global_styles = wp_get_global_styles();
-		}
-
-		return self::$global_styles;
 	}
 
 	/**

@@ -23,8 +23,6 @@ const rm = ( target ) => {
 	'build',
 	'dist',
 	'aegis',
-	'.eslintcache',
-	'.stylelintcache',
 ].forEach( rm );
 
 console.log( 'Build artifacts cleaned.' );

@@ -19,8 +19,6 @@ use Aegis\Framework\InlineAssets\Styleable;
 use Aegis\Framework\InlineAssets\Styles;
 use Aegis\Framework\Integrations\Detect;
 use function __;
-use function esc_attr;
-use function esc_html__;
 use function remove_theme_support;
 use function str_contains;
 use function wp_dequeue_script;

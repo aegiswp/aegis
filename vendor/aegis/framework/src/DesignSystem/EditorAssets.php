@@ -17,7 +17,6 @@ declare( strict_types=1 );
 
 namespace Aegis\Framework\DesignSystem;
 
-use Aegis\Framework\BlockSettings\Responsive;
 use Aegis\Framework\Companion;
 use Aegis\Framework\Companions;
 use Aegis\Framework\InlineAssets\Scripts;
@@ -28,7 +27,6 @@ use Aegis\Utilities\Debug;
 use function apply_filters;
 use function array_merge;
 use function class_exists;
-use function defined;
 use function esc_url;
 use function file_exists;
 use function get_admin_url;
@@ -47,8 +45,6 @@ use function wp_register_style;
 use function wp_set_script_translations;
 use function wp_roles;
 use function translate_user_role;
-use function get_template_directory;
-use function get_template_directory_uri;
 
 class EditorAssets
 {
@@ -585,40 +581,6 @@ class EditorAssets
 		if (!empty($data)) {
 			wp_localize_script($handle, 'aegis', $data);
 		}
-
-		wp_set_script_translations(
-			$handle,
-			'aegis'
-		);
-	}
-
-	/**
-	 * Enqueue global classes editor extension script.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return void
-	 */
-	private function enqueue_global_classes(): void
-	{
-		$asset_file = $this->scripts->dir . 'global-classes-editor.asset.php';
-
-		if (!file_exists($asset_file)) {
-			return;
-		}
-
-		$asset = require $asset_file;
-		$handle = $this->scripts->handle . '-global-classes';
-
-		wp_register_script(
-			$handle,
-			$this->scripts->url . 'global-classes-editor.js',
-			$asset['dependencies'] ?? [],
-			$asset['version'] ?? (Debug::is_enabled() ? (string) filemtime($this->scripts->dir . 'global-classes-editor.js') : '1.0.0'),
-			true
-		);
-
-		wp_enqueue_script($handle);
 
 		wp_set_script_translations(
 			$handle,

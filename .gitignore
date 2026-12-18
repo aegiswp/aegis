@@ -110,8 +110,6 @@ auth.json
 
 # Cache
 .cache/
-.eslintcache
-.stylelintcache
 .pnpm-store/
 /.kiro
 SUBMISSION-NOTES.md

@@ -58,8 +58,6 @@ readme.txt text eol=crlf
 /build export-ignore
 /dist export-ignore
 /aegis export-ignore
-/.eslintcache export-ignore
-/.stylelintcache export-ignore
 /.phpcs.cache export-ignore
 .wp-env.json export-ignore
 .distignore export-ignore
@@ -70,8 +68,6 @@ readme.txt text eol=crlf
 .typos.toml export-ignore
 .pa11yci.json export-ignore
 .pa11yci.ci.json export-ignore
-tsconfig.json export-ignore
-webpack.config.js export-ignore
 phpcs.xml export-ignore
 phpcs.xml.dist export-ignore
 build/I18nScan/ export-ignore

@@ -27,7 +27,6 @@ use Aegis\Utilities\Str;
 use DOMElement;
 use WP_Block;
 use function array_merge;
-use function esc_attr;
 use function esc_url;
 use function explode;
 use function implode;

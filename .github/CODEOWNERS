@@ -22,7 +22,6 @@ vendor/ @aegiswp/core-team
 # NPM dependencies and JavaScript/CSS
 package.json @aegiswp/core-team
 package-lock.json @aegiswp/core-team
-webpack.config.js @aegiswp/core-team
 
 # Block patterns and templates
 patterns/ @aegiswp/core-team

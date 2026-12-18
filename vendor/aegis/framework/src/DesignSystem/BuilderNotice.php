@@ -200,22 +200,4 @@ class BuilderNotice
 
 		return array_unique($detected);
 	}
-
-	/**
-	 * Reset dismissed notice for a user.
-	 *
-	 * Removes the dismissal flag from user meta, allowing the notice
-	 * to be displayed again. Useful for debugging or when builder
-	 * status changes.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param int $user_id User ID to reset the notice for.
-	 *
-	 * @return void
-	 */
-	public static function reset_notice(int $user_id): void
-	{
-		delete_user_meta($user_id, self::META_KEY);
-	}
 }

@@ -122,14 +122,12 @@ Include any setup required, and the steps to reproduce the behavior.
 - [ ] I have checked that all automated tests pass
 - [ ] I have read the [CONTRIBUTING.md](https://github.com/aegiswp/aegis/blob/main/CONTRIBUTING.md) file
 - [ ] CI/CD workflows (ci.yml, accessibility.yml, wordpress-compat.yml, lighthouse-ci.yml, spelling.yml) are passing
-- [ ] If `theme.json` changed, theme-json-validation.yml is passing
 
 ## Automated Checks
 
 The following checks will run automatically on this PR:
 - ✓ **CI (ci.yml)**: Linting, tests, and dependency audits
 - ✓ **Accessibility (accessibility.yml)**: pa11y-ci WCAG2AA on URLs in `.pa11yci.json` (threshold 0)
-- ✓ **Theme.json Validation**: Runs only when `theme.json` changes
 - ✓ **WordPress Compatibility Matrix**: Tests against WP 7.0/latest + PHP 8.1/8.2/8.3 (6 jobs)
 - ✓ **Lighthouse CI**: Performance and accessibility metrics
 - ✓ **Spelling Check**: Catches typos
