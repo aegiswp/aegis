@@ -30,7 +30,6 @@ use function class_exists;
 use function did_action;
 use function is_object;
 use function wp_get_global_settings;
-use function wp_get_global_styles;
 
 class ServiceProvider implements Registerable
 {
