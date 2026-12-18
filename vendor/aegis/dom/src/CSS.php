@@ -235,7 +235,8 @@ class CSS {
 					$value = str_replace( 'xml$', 'xml;', $value );
 					$value = self::format_custom_property( (string) $value );
 
-					if ( $value !== '' ) {
+					// A zero block order is a real value; other zeros stay dropped, as published pages expect.
+					if ( $value || ( $value === '0' && str_starts_with( ltrim( $property ), '--order' ) ) ) {
 						$array[ $property ] = $value;
 					}
 				}
