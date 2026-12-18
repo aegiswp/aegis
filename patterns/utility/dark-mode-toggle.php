@@ -3,6 +3,8 @@
  * Title: Utility Dark Mode Toggle
  * Slug: dark-mode-toggle
  * Categories: utility
+ * Description: Utility Dark Mode Toggle pattern.
+ * Viewport Width: 1280
  */
 ?>
 

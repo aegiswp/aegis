@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: home
  * Inserter: false
+ * Description: Blog Home pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

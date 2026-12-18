@@ -4,6 +4,8 @@
  * Slug: default
  * Categories: footer
  * Block Types: core/template-part/footer
+ * Description: Footer Default pattern.
+ * Viewport Width: 1280
  */
 ?>
 

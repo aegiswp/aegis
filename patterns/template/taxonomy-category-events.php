@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: taxonomy-category-events
  * Inserter: false
+ * Description: Category Events pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

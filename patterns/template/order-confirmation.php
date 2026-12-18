@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: order-confirmation
  * Inserter: false
+ * Description: Order Confirmation pattern.
+ * Viewport Width: 1280
  */
 ?>
 

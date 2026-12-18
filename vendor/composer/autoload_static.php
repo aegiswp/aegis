@@ -90,6 +90,7 @@ class ComposerStaticInitbb2b041c8729e310010fb8540dd43d49
         'Aegis\\Framework\\BlockSettings\\BackdropBlur' => __DIR__ . '/..' . '/aegis/framework/src/BlockSettings/BackdropBlur.php',
         'Aegis\\Framework\\BlockSettings\\BoxShadow' => __DIR__ . '/..' . '/aegis/framework/src/BlockSettings/BoxShadow.php',
         'Aegis\\Framework\\BlockSettings\\CopyToClipboard' => __DIR__ . '/..' . '/aegis/framework/src/BlockSettings/CopyToClipboard.php',
+        'Aegis\\Framework\\BlockSettings\\CodeHighlighter' => __DIR__ . '/..' . '/aegis/framework/src/BlockSettings/CodeHighlighter.php',
         'Aegis\\Framework\\BlockSettings\\CssFilter' => __DIR__ . '/..' . '/aegis/framework/src/BlockSettings/CssFilter.php',
         'Aegis\\Framework\\BlockSettings\\Image' => __DIR__ . '/..' . '/aegis/framework/src/BlockSettings/Image.php',
         'Aegis\\Framework\\BlockSettings\\InlineColor' => __DIR__ . '/..' . '/aegis/framework/src/BlockSettings/InlineColor.php',

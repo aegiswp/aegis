@@ -1568,7 +1568,7 @@
       },
       "core/separator": {
         "border": {
-          "color": "currentColor !important"
+          "color": "currentColor"
         },
         "color": {
           "text": "var(--wp--preset--color--neutral-200)"

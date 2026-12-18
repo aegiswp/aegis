@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: single-full-width
  * Inserter: false
+ * Description: Single Full Width pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

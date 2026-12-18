@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: taxonomy-product_attribute
  * Inserter: false
+ * Description: Product Attribute pattern.
+ * Viewport Width: 1280
  */
 
 aegis_pattern_partial(

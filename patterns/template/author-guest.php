@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: author-guest
  * Inserter: false
+ * Description: Author Guest pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

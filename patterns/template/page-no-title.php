@@ -6,6 +6,7 @@
  * Template Types: page, page-no-title
  * Inserter: false
  * Description: Page template without an automatic title. Authors must supply exactly one h1 heading in the page content.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

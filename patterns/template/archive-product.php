@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: archive-product
  * Inserter: false
+ * Description: Archive Product pattern.
+ * Viewport Width: 1280
  */
 ?>
 

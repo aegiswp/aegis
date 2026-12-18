@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: single-no-featured-image
  * Inserter: false
+ * Description: Single No Featured Image pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

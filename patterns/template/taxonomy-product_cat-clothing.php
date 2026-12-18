@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: taxonomy-product_cat-clothing
  * Inserter: false
+ * Description: Product Category Clothing pattern.
+ * Viewport Width: 1280
  */
 
 aegis_pattern_partial(

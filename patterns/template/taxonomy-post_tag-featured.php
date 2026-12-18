@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: taxonomy-post_tag-featured
  * Inserter: false
+ * Description: Tag Featured pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

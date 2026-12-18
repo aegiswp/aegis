@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: maintenance
  * Inserter: false
+ * Description: Maintenance pattern.
+ * Viewport Width: 1280
  */
 ?>
 

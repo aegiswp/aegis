@@ -11,6 +11,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Embeds:** the click-to-load player loads the parsed address once its YouTube or Vimeo host is confirmed.
 
+### Fixed
+
+- Site Editor: with a child theme active, templates and template parts show the child theme's own files, and customised templates keep their saved content. The editor used to replace them with the parent theme's file whenever that file used patterns, and saving would have stored the parent's content.
+- Code block: **line numbers** now show. The block only got a `show-line-numbers` class with no rule behind it, so nothing appeared; each line is now numbered.
+- Code block: syntax highlighting for PHP, JavaScript/TypeScript, JSON, HTML/XML, CSS, shell, SQL, Python/Ruby, YAML/INI, C-family and diff, done on the server with the theme's colour tokens (no script, saved markup unchanged). Also per-block starting line number, tab size, blurred lines, hover-only highlights, header styles, footer text and link, maximum height, custom copy and show-more text, and copy button position. Pro options apply only when the `aegis_code_block_pro_available` filter returns true (Aegis Dash returns true while Aegis Pro is active).
+- Code block: the language label and file name are now a header bar across the top of the block (with a divider), and the copy and download buttons sit inside it.
+- Code block: 36 individual languages (PHP, JavaScript, TypeScript, JSX, TSX, JSON, HTML, XML, SVG, CSS, SCSS, Less, Bash, Shell, Zsh, Dash, Fish, Terminal, PowerShell, Batch, SQL, Python, Ruby, YAML, INI, TOML, Diff, Dockerfile, Java, C, C++, C#, Go, Rust, Kotlin and Swift) replace the grouped list, each with its own display name; Terminal, PowerShell, Batch and Dockerfile get command-line colouring.
+- Code block: CI/CD is available as a language (GitHub Actions, GitLab CI and similar pipeline files): pipeline keys such as `jobs`, `steps`, `uses` and `run`, `${{ expressions }}`, `$VARIABLES`, action references and comments.
+- Code block: syntax colouring now sees the start of every line, so line-anchored rules (YAML and INI keys, Diff lines, Markdown headings and lists, Dockerfile instructions, prompts) work on lines after the first; before, they could be skipped after a blank line or indentation.
+- Code block: Markdown and Directory tree (file listings such as `├── src/`) are available as languages. Markdown colours headings, bold, italic, inline code, links, lists, quotes and fences; Directory tree colours the tree lines, folder names, file extensions and `#` notes.
+- Code block: Git, npm, Nginx, Apache and GraphQL are available as languages. Git and npm colour commands, subcommands, flags and `$` prompts; Nginx and Apache colour directives, blocks and variables; GraphQL colours operations, types, variables and directives.
+- Code block: Mermaid and React are available as languages, the language list is alphabetical, the line-number column has a slightly darker background, and the copy and download buttons have a softer border with a hover state.
+- Code block: a header bar with no text of its own now shows the language, and a bar with text shows the language beside it, so the language label no longer disappears with the Dots, Pill or Plain styles. The Pill style now shows.
+- Code block: the copy and download buttons were covered by the header bar and could not be clicked; they now sit above it. The copy script falls back to the older copy method when the clipboard API is refused.
+- Code block: line numbers no longer drop bold, italic or links, and the highlighted line keeps its indent. Code blocks no longer show an empty horizontal scrollbar when nothing overflows (`pre` used `overflow-x: scroll`).
+
+### Changed
+
+- The six Slider patterns (`slider-books`, `slider-features`, `slider-hero`, `slider-portfolio`, `slider-team`, `slider-testimonials`) are no longer shipped by the theme. The Aegis Dash plugin provides them under the same slugs, so nothing changes on sites where Dash is active.
+- The Separator block's border colour in `theme.json` no longer uses `!important`.
+- 57 patterns now declare `Viewport Width: 1280`, and those without a description have one, so the inserter previews render at the intended width.
+
 ## [1.1.0] - 2026-11-20
 
 ### Added

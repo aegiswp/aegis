@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: single-product-landing
  * Inserter: false
+ * Description: Single Product Landing pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

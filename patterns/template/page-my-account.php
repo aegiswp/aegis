@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page-my-account
  * Inserter: false
+ * Description: Page My Account pattern.
+ * Viewport Width: 1280
  */
 ?>
 

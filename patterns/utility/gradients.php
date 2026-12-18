@@ -3,6 +3,8 @@
  * Title: Gradients
  * Slug: gradients
  * Categories: utility
+ * Description: Gradients pattern.
+ * Viewport Width: 1280
  */
 
 use Aegis\Utilities\Str;

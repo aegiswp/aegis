@@ -21,9 +21,22 @@ use Aegis\Framework\InlineAssets\Scriptable;
 use Aegis\Framework\InlineAssets\Scripts;
 use Aegis\Dom\DOM;
 use Aegis\Framework\Interfaces\Renderable;
+use DOMDocument;
+use DOMElement;
+use DOMNode;
 use WP_Block;
 use function esc_html__;
 use function esc_textarea;
+use function sanitize_text_field;
+use function esc_url;
+use function __;
+use function in_array;
+use function array_slice;
+use function is_numeric;
+use function is_string;
+use function iterator_to_array;
+use function array_pop;
+use function end;
 use function apply_filters;
 use function array_filter;
 use function array_shift;
@@ -83,49 +96,197 @@ class CopyToClipboard implements Renderable, Scriptable {
 
 		// Site-wide defaults come from Aegis Dash (Blocks → Code); a block's own setting always wins.
 		$attrs        = $block['attrs'] ?? [];
-		$copy         = (bool) ( $attrs['copyToClipboard'] ?? $this->site_default( 'copy_button', true ) );
+		$pro          = (bool) apply_filters( 'aegis_code_block_pro_available', false );
+		$copy         = (bool) ( $attrs['copyToClipboard'] ?? $this->site_default( 'copy_button', false ) );
 		$line_numbers = (bool) ( $attrs['showLineNumbers'] ?? $this->site_default( 'line_numbers', false ) );
-		$wrap         = (bool) $this->site_default( 'wrap_lines', false );
-		$download     = (bool) $this->site_default( 'download', false );
-		$collapse     = (bool) $this->site_default( 'collapse', false );
+		$wrap         = $this->flag( $attrs, 'wrapLines', 'wrap_lines', true );
+		$download     = $this->flag( $attrs, 'downloadButton', 'download', $pro );
+		$collapse     = $this->flag( $attrs, 'collapseLong', 'collapse', $pro );
+		$label_on     = $this->flag( $attrs, 'languageLabel', 'language_label', true );
+		$highlight_on = $this->flag( $attrs, 'syntaxHighlight', 'syntax_highlight', true );
 		$file_on      = (bool) $this->site_default( 'filename', false );
 		$lines_on     = (bool) $this->site_default( 'highlight_lines', false );
 		$position_on  = (bool) $this->site_default( 'copy_position', false );
-		$language     = ( $this->site_default( 'language_label', false ) || $download ) ? $this->language_of( $block, $block_content ) : '';
 		$class_name   = (string) ( $attrs['className'] ?? '' );
 
-		// The code as text. A first-line comment can name the file ("// file: functions.php") and
-		// mark lines to highlight ("// highlight: 3,7-9"); both are removed from what is shown.
-		$text     = trim( html_entity_decode( wp_strip_all_tags( $block['innerHTML'] ) ) );
-		$lines    = explode( "\n", str_replace( "\r\n", "\n", $text ) );
-		$filename = '';
-		$marked   = [];
-		$stripped = false;
+		$file_attr   = $pro ? $this->text( $attrs, 'fileName' ) : '';
+		$lines_attr  = $pro ? $this->text( $attrs, 'highlightLines' ) : '';
+		$blur_attr   = $pro ? $this->text( $attrs, 'blurLines' ) : '';
+		$footer_text = $pro ? $this->text( $attrs, 'footerText' ) : '';
+		$footer_link = $pro ? esc_url( $this->text( $attrs, 'footerLink' ), [ 'http', 'https' ] ) : '';
+		$header_type = $pro ? $this->text( $attrs, 'headerStyle' ) : '';
+		$header_text = $pro ? $this->text( $attrs, 'headerText' ) : '';
+		$max_height  = $pro ? $this->number( $attrs, 'maxHeight', 80, 2000 ) : 0;
+		$hover       = $pro && ! empty( $attrs['highlightHover'] );
+		$reveal      = $pro && ! empty( $attrs['blurReveal'] );
+		$start       = $this->number( $attrs, 'startingLine', 1, 99999 );
+		$tab_size    = $this->number( $attrs, 'tabSize', 1, 8 );
+		$no_padding  = ! empty( $attrs['disablePadding'] );
+		$position    = in_array( $attrs['copyPosition'] ?? '', [ 'left', 'bottom' ], true ) && $pro ? (string) $attrs['copyPosition'] : '';
 
-		if ( $file_on && $lines !== [] && preg_match( '/^(?:\/\/|#|\/\*|<!--)\s*file(?:name)?\s*:\s*(.+?)\s*(?:\*\/|-->)?\s*$/i', $lines[0], $matches ) ) {
-			$filename = trim( $matches[1] );
-			array_shift( $lines );
-			$stripped = true;
-		}
+		$dom     = DOM::create( $block_content );
+		$element = DOM::get_element( 'pre', $dom ) ?? DOM::get_element( 'code', $dom );
+		$code_el = DOM::get_element( 'code', $dom );
 
-		if ( $lines_on && $lines !== [] && preg_match( '/^(?:\/\/|#|\/\*|<!--)\s*(?:highlight|lines)\s*:\s*([0-9,\s-]+?)\s*(?:\*\/|-->)?\s*$/i', $lines[0], $matches ) ) {
-			$marked   = $this->line_set( $matches[1] );
-			$stripped = true;
-			array_shift( $lines );
-		}
-
-		$content     = implode( "\n", $lines );
-		$limit       = max( 3, (int) apply_filters( 'aegis_code_block_collapse_lines', 20 ) );
-		$collapsible = $collapse && count( $lines ) > $limit;
-
-		if ( ! $copy && ! $line_numbers && ! $wrap && ! $download && ! $collapsible && ! $stripped && $language === '' && $filename === '' ) {
+		if ( ! $element || ! $code_el ) {
 			return $block_content;
 		}
 
-		$label  = esc_html__( 'Copy to clipboard', 'aegis' );
-		$copied = esc_html__( 'Copied!', 'aegis' );
+		// The language: the block's own field, else a `language-xxx` class.
+		$language = strtolower( preg_replace( '/[^A-Za-z0-9+#-]/', '', $this->text( $attrs, 'codeLanguage' ) ) ?? '' );
+		$language = $language !== '' ? $language : $this->language_of( $block, $block_content );
+		$tokens   = null;
+
+		// Highlight plain code only: a block with bold, links or other inline formatting keeps it.
+		if ( $highlight_on && $language !== '' && ! $this->has_element_children( $code_el ) ) {
+			$tokens = CodeHighlighter::tokenize( (string) $code_el->textContent, $language );
+		}
+
+		$needs_lines = $line_numbers || $lines_attr !== '' || $blur_attr !== '';
+		$text_lines  = explode( "\n", str_replace( "\r\n", "\n", trim( (string) $code_el->textContent, "\n" ) ) );
+		$filename    = $file_attr;
+		$marked      = $lines_attr !== '' ? $this->line_set( $lines_attr ) : [];
+		$blurred     = $blur_attr !== '' ? $this->line_set( $blur_attr ) : [];
+		$skip        = 0;
+
+		// A first-line comment can name the file ("// file: functions.php") and mark lines to highlight
+		// ("// highlight: 3,7-9"); both are removed from what is shown.
+		if ( $file_on && $filename === '' && $text_lines !== [] && preg_match( '/^(?:\/\/|#|\/\*|<!--)\s*file(?:name)?\s*:\s*(.+?)\s*(?:\*\/|-->)?\s*$/i', $text_lines[0], $matches ) ) {
+			$filename = trim( $matches[1] );
+			$skip++;
+		}
+
+		if ( $lines_on && $marked === [] && isset( $text_lines[ $skip ] ) && preg_match( '/^(?:\/\/|#|\/\*|<!--)\s*(?:highlight|lines)\s*:\s*([0-9,\s-]+?)\s*(?:\*\/|-->)?\s*$/i', $text_lines[ $skip ], $matches ) ) {
+			$marked = $this->line_set( $matches[1] );
+			$skip++;
+		}
+
+		$content     = implode( "\n", array_slice( $text_lines, $skip ) );
+		$line_count  = count( $text_lines ) - $skip;
+		$limit       = $this->number( $attrs, 'collapseLines', 3, 500 );
+		$limit       = $limit > 0 ? $limit : max( 3, (int) apply_filters( 'aegis_code_block_collapse_lines', 20 ) );
+		$collapsible = $collapse && $line_count > $limit;
+		$lang_label  = ( $label_on || $download ) ? $language : '';
+		$lang_name   = $language !== '' ? CodeHighlighter::label( $language ) : '';
+
+		$no_header   = $header_type === 'none';
+		$header_types = [ 'plain', 'dots', 'pill' ];
+		$header_type  = in_array( $header_type, $header_types, true ) ? $header_type : '';
+		$bar_text     = $header_text !== '' ? $header_text : $filename;
+		$has_bar      = ! $no_header && ( $bar_text !== '' || $header_type !== '' );
+
+		// A header with no text of its own shows the language, so the label is never lost to the bar.
+		if ( $has_bar && $bar_text === '' && $label_on && $lang_name !== '' ) {
+			$bar_text = $lang_name;
+		}
+
+		$copy_text   = $this->text( $attrs, 'copyLabel' );
+		$copied_text = $this->text( $attrs, 'copiedLabel' );
+
+		if ( ! $copy && ! $line_numbers && ! $wrap && ! $download && ! $collapsible && $skip === 0 && $tokens === null
+			&& $lang_label === '' && ! $has_bar && $marked === [] && $blurred === [] && $footer_text === '' && $max_height === 0
+			&& $tab_size === 0 && ! $no_padding && $start <= 1 ) {
+			return $block_content;
+		}
+
+		// 1. Code: colour tokens, then one span per line when lines need to be addressed.
+		if ( $tokens !== null ) {
+			while ( $code_el->firstChild ) {
+				$code_el->removeChild( $code_el->firstChild );
+			}
+
+			$code_el->appendChild( $dom->createTextNode( "\n" === ( $text_lines[0] ?? '' ) ? '' : '' ) );
+
+			foreach ( $tokens as [ $type, $piece ] ) {
+				if ( $type === '' ) {
+					$code_el->appendChild( $dom->createTextNode( $piece ) );
+					continue;
+				}
+
+				$span = $dom->createElement( 'span' );
+				$span->setAttribute( 'class', 'aegis-tok-' . $type );
+				$span->appendChild( $dom->createTextNode( $piece ) );
+				$code_el->appendChild( $span );
+			}
+		}
+
+		if ( $needs_lines || $skip > 0 ) {
+			$lines = $this->split_lines( $code_el, $dom );
+
+			// Drop the directive lines (the first lines are plain text in their own spans).
+			$lines = array_slice( $lines, $skip );
+
+			while ( $code_el->firstChild ) {
+				$code_el->removeChild( $code_el->firstChild );
+			}
+
+			foreach ( $lines as $index => $line_el ) {
+				$number = $index + 1;
+				$class  = 'code-line';
+				$class .= isset( $marked[ $number ] ) ? ' is-highlighted' : '';
+				$class .= isset( $blurred[ $number ] ) ? ' is-blurred' : '';
+				$line_el->setAttribute( 'class', $class );
+				$code_el->appendChild( $line_el );
+			}
+		}
+
+		// 2. Block classes and inline style.
+		$classes = explode( ' ', $element->getAttribute( 'class' ) );
+		$styles  = [];
+
+		if ( $line_numbers ) {
+			$classes[] = 'show-line-numbers';
+
+			if ( $start > 1 ) {
+				$styles[] = '--aegis-code-start:' . ( $start - 1 );
+			}
+		}
+
+		$classes[] = $wrap ? 'wrap-lines' : 'nowrap-lines';
+
+		if ( $tokens !== null ) {
+			$classes[] = 'is-highlighted-code';
+		}
+
+		if ( $lang_label !== '' && $label_on ) {
+			$classes[] = 'has-language-label';
+			$element->setAttribute( 'data-language', $lang_name );
+		}
+
+		if ( $position !== '' || ( $position_on && preg_match( '/\bcopy-(left|bottom)\b/', $class_name ) ) ) {
+			$classes[] = 'has-copy-position';
+
+			if ( $position !== '' ) {
+				$classes[] = 'copy-' . $position;
+			}
+		}
+
+		if ( $hover ) {
+			$classes[] = 'highlight-hover';
+		}
+
+		if ( $reveal ) {
+			$classes[] = 'blur-reveal';
+		}
+
+		if ( $no_padding ) {
+			$classes[] = 'padding-disabled';
+		}
+
+		if ( $tab_size > 0 ) {
+			$styles[] = 'tab-size:' . $tab_size;
+		}
+
+		if ( $max_height > 0 ) {
+			$classes[] = 'has-max-height';
+			$styles[]  = 'max-height:' . $max_height . 'px';
+		}
+
+		// 3. Bars and buttons, inserted at the top of the block.
+		$label  = $copy_text !== '' ? esc_html( $copy_text ) : esc_html__( 'Copy to clipboard', 'aegis' );
+		$copied = $copied_text !== '' ? esc_html( $copied_text ) : esc_html__( 'Copied!', 'aegis' );
 		$svg    = <<<SVG
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" stroke="currentcolor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" stroke="currentcolor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" fill="none" aria-hidden="true">
   <path d="M12.9975 10.7499L11.7475 10.7499C10.6429 10.7499 9.74747 11.6453 9.74747 12.7499L9.74747 21.2499C9.74747 22.3544 10.6429 23.2499 11.7475 23.2499L20.2475 23.2499C21.352 23.2499 22.2475 22.3544 22.2475 21.2499L22.2475 12.7499C22.2475 11.6453 21.352 10.7499 20.2475 10.7499L18.9975 10.7499Z"></path>
   <path d="M17.9975 12.2499L13.9975 12.2499C13.4452 12.2499 12.9975 11.8022 12.9975 11.2499L12.9975 9.74988C12.9975 9.19759 13.4452 8.74988 13.9975 8.74988L17.9975 8.74988C18.5498 8.74988 18.9975 9.19759 18.9975 9.74988L18.9975 11.2499C18.9975 11.8022 18.5498 12.2499 17.9975 12.2499Z"></path>
   <path d="M13.7475 16.2499L18.2475 16.2499"></path>
@@ -133,60 +294,39 @@ class CopyToClipboard implements Renderable, Scriptable {
 </svg>
 SVG;
 		// The decoded code is text again, so escape it before it goes back into markup.
-		$escaped                = esc_textarea( $content );
-		$copy_to_clipboard_html = $copy ? "<div class='copy-to-clipboard'><span >$copied</span><button class='click-to-copy-button' title='$label'>$svg</button><textarea>$escaped</textarea></div>" : '';
+		$escaped = esc_textarea( $content );
 
-		$dom     = DOM::create( $block_content );
-		$element = DOM::get_element( 'pre', $dom ) ?? DOM::get_element( 'code', $dom );
-
-		if ( ! $element ) {
-			return $block_content;
-		}
-
-		$classes = explode( ' ', $element->getAttribute( 'class' ) );
-
-		if ( $line_numbers ) {
-			$classes[] = 'show-line-numbers';
-		}
-
-		if ( $wrap ) {
-			$classes[] = 'wrap-lines';
-		}
-
-		if ( $language !== '' && $this->site_default( 'language_label', false ) ) {
-			$classes[] = 'has-language-label';
-			$element->setAttribute( 'data-language', $language );
-		}
-
-		if ( $position_on && preg_match( '/\bcopy-(left|bottom)\b/', $class_name ) ) {
-			$classes[] = 'has-copy-position';
-		}
-
-		// Show the code without the directive lines, and wrap highlighted lines.
-		$code_el = DOM::get_element( 'code', $dom );
-
-		if ( $code_el && ( $stripped || $marked !== [] ) ) {
-			while ( $code_el->firstChild ) {
-				$code_el->removeChild( $code_el->firstChild );
-			}
-
-			if ( $marked === [] ) {
-				$code_el->appendChild( $dom->createTextNode( $content ) );
-			} else {
-				foreach ( $lines as $index => $line ) {
-					$span = $dom->createElement( 'span' );
-					$span->setAttribute( 'class', 'code-line' . ( isset( $marked[ $index + 1 ] ) ? ' is-highlighted' : '' ) );
-					$span->appendChild( $dom->createTextNode( $line ) );
-					$code_el->appendChild( $span );
-				}
-			}
-		}
-
-		if ( $filename !== '' ) {
+		if ( $has_bar ) {
 			$classes[] = 'has-filename';
 			$bar       = $dom->createElement( 'div' );
-			$bar->setAttribute( 'class', 'code-filename' );
-			$bar->appendChild( $dom->createTextNode( $filename ) );
+			$bar->setAttribute( 'class', 'code-filename' . ( $header_type !== '' ? ' is-' . $header_type : '' ) );
+
+			if ( $header_type === 'dots' ) {
+				$dots = $dom->createElement( 'span' );
+				$dots->setAttribute( 'class', 'code-dots' );
+				$dots->setAttribute( 'aria-hidden', 'true' );
+
+				for ( $i = 0; $i < 3; $i++ ) {
+					$dots->appendChild( $dom->createElement( 'i' ) );
+				}
+
+				$bar->appendChild( $dots );
+			}
+
+			if ( $bar_text !== '' ) {
+				$name = $dom->createElement( 'span' );
+				$name->setAttribute( 'class', 'code-filename-text' );
+				$name->appendChild( $dom->createTextNode( $bar_text ) );
+				$bar->appendChild( $name );
+
+				if ( $label_on && $lang_name !== '' && $bar_text !== $lang_name ) {
+					$tag = $dom->createElement( 'span' );
+					$tag->setAttribute( 'class', 'code-language' );
+					$tag->appendChild( $dom->createTextNode( $lang_name ) );
+					$bar->appendChild( $tag );
+				}
+			}
+
 			$element->insertBefore( $bar, $element->firstChild );
 		}
 
@@ -194,9 +334,9 @@ SVG;
 			$name = $filename !== '' ? $filename : 'code.' . ( $language !== '' ? $language : 'txt' );
 			$name = trim( (string) preg_replace( '/[^A-Za-z0-9._-]+/', '-', $name ), '-' );
 			$tool = DOM::create(
-				"<div class='code-download'><button type='button' class='code-download-button' data-filename='" . esc_attr( $name ) . "' title='" . esc_attr__( 'Download', 'aegis' ) . "' aria-label='" . esc_attr__( 'Download code', 'aegis' ) . "'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke='currentcolor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' width='24' height='24' fill='none'><path d='M16 9v10M12 16l4 4 4-4M10 23h12'></path></svg></button><textarea>$escaped</textarea></div>"
+				"<div class='code-download'><button type='button' class='code-download-button' data-filename='" . esc_attr( $name ) . "' title='" . esc_attr__( 'Download', 'aegis' ) . "' aria-label='" . esc_attr__( 'Download code', 'aegis' ) . "'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke='currentcolor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' width='24' height='24' fill='none' aria-hidden='true'><path d='M16 9v10M12 16l4 4 4-4M10 23h12'></path></svg></button><textarea>$escaped</textarea></div>"
 			);
-			$div = DOM::get_element( 'div', $tool );
+			$div  = DOM::get_element( 'div', $tool );
 
 			if ( $div ) {
 				$element->insertBefore( $element->ownerDocument->importNode( $div, true ), $element->firstChild );
@@ -205,10 +345,36 @@ SVG;
 
 		// Inject the copy button HTML into the code block element.
 		if ( $copy ) {
-			$copy_dom = DOM::create( $copy_to_clipboard_html );
+			$copy_dom = DOM::create( "<div class='copy-to-clipboard'><span >$copied</span><button type='button' class='click-to-copy-button' title='" . esc_attr( wp_strip_all_tags( $label ) ) . "' aria-label='" . esc_attr( wp_strip_all_tags( $label ) ) . "'>$svg</button><textarea>$escaped</textarea></div>" );
 			$div      = DOM::get_element( 'div', $copy_dom );
-			$imported = $element->ownerDocument->importNode( $div, true );
-			$element->insertBefore( $imported, $element->firstChild );
+
+			if ( $div ) {
+				$element->insertBefore( $element->ownerDocument->importNode( $div, true ), $element->firstChild );
+			}
+		}
+
+		// 4. Footer: text with an optional link, at the bottom of the block.
+		if ( $footer_text !== '' ) {
+			$classes[] = 'has-footer';
+			$footer    = $dom->createElement( 'div' );
+			$footer->setAttribute( 'class', 'code-footer' );
+
+			if ( $footer_link !== '' ) {
+				$anchor = $dom->createElement( 'a' );
+				$anchor->setAttribute( 'href', $footer_link );
+				$anchor->appendChild( $dom->createTextNode( $footer_text ) );
+
+				if ( ! empty( $attrs['footerLinkNewTab'] ) ) {
+					$anchor->setAttribute( 'target', '_blank' );
+				}
+
+				$anchor->setAttribute( 'rel', 'noopener noreferrer' );
+				$footer->appendChild( $anchor );
+			} else {
+				$footer->appendChild( $dom->createTextNode( $footer_text ) );
+			}
+
+			$element->appendChild( $footer );
 		}
 
 		$toggle = '';
@@ -216,9 +382,17 @@ SVG;
 		if ( $collapsible ) {
 			$classes[] = 'is-collapsible';
 			$classes[] = 'is-collapsed';
-			$style     = trim( $element->getAttribute( 'style' ), '; ' );
-			$element->setAttribute( 'style', ( $style !== '' ? $style . ';' : '' ) . '--aegis-code-lines:' . $limit );
-			$toggle = '<button type="button" class="code-toggle" aria-expanded="false" data-more="' . esc_attr__( 'Show more', 'aegis' ) . '" data-less="' . esc_attr__( 'Show less', 'aegis' ) . '">' . esc_html__( 'Show more', 'aegis' ) . '</button>';
+			$styles[]  = '--aegis-code-lines:' . $limit;
+			$more      = $this->text( $attrs, 'showMoreLabel' );
+			$less      = $this->text( $attrs, 'showLessLabel' );
+			$more      = $more !== '' ? $more : __( 'Show more', 'aegis' );
+			$less      = $less !== '' ? $less : __( 'Show less', 'aegis' );
+			$toggle    = '<button type="button" class="code-toggle" aria-expanded="false" data-more="' . esc_attr( $more ) . '" data-less="' . esc_attr( $less ) . '">' . esc_html( $more ) . '</button>';
+		}
+
+		if ( $styles !== [] ) {
+			$existing = trim( $element->getAttribute( 'style' ), '; ' );
+			$element->setAttribute( 'style', ( $existing !== '' ? $existing . ';' : '' ) . implode( ';', $styles ) );
 		}
 
 		$element->setAttribute( 'class', trim( implode( ' ', array_unique( array_filter( $classes ) ) ) ) );
@@ -227,9 +401,115 @@ SVG;
 	}
 
 	/**
+	 * Whether a node has element children (inline formatting).
+	 *
+	 * @param DOMNode $node Node.
+	 */
+	private function has_element_children( DOMNode $node ): bool {
+		foreach ( $node->childNodes as $child ) {
+			if ( $child->nodeType === XML_ELEMENT_NODE ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Splits a node's children into one `<span>` per line, keeping inline formatting
+	 * (a bold or linked run that spans a line break is closed and reopened on the next line).
+	 *
+	 * @param DOMElement  $source Element whose children are split.
+	 * @param DOMDocument $dom    Document.
+	 *
+	 * @return array<int, DOMElement>
+	 */
+	private function split_lines( DOMElement $source, DOMDocument $dom ): array {
+		$lines     = [];
+		$chain     = [];
+		$ancestors = [];
+
+		$start = static function () use ( &$lines, &$chain, &$ancestors, $dom ): void {
+			$span    = $dom->createElement( 'span' );
+			$lines[] = $span;
+			$chain   = [ $span ];
+
+			foreach ( $ancestors as $ancestor ) {
+				$clone = $ancestor->cloneNode( false );
+				end( $chain )->appendChild( $clone );
+				$chain[] = $clone;
+			}
+		};
+
+		$walk = static function ( DOMNode $node ) use ( &$walk, &$chain, &$ancestors, $start, $dom ): void {
+			foreach ( iterator_to_array( $node->childNodes ) as $child ) {
+				if ( $child->nodeType === XML_TEXT_NODE ) {
+					foreach ( explode( "\n", str_replace( "\r\n", "\n", (string) $child->nodeValue ) ) as $i => $part ) {
+						if ( $i > 0 ) {
+							$start();
+						}
+
+						if ( $part !== '' ) {
+							end( $chain )->appendChild( $dom->createTextNode( $part ) );
+						}
+					}
+				} elseif ( $child->nodeType === XML_ELEMENT_NODE && strtolower( $child->nodeName ) === 'br' ) {
+					$start();
+				} elseif ( $child->nodeType === XML_ELEMENT_NODE ) {
+					$clone = $child->cloneNode( false );
+					end( $chain )->appendChild( $clone );
+					$chain[]     = $clone;
+					$ancestors[] = $child;
+					$walk( $child );
+					array_pop( $chain );
+					array_pop( $ancestors );
+				}
+			}
+		};
+
+		$start();
+		$walk( $source );
+
+		// A trailing newline in the source makes an empty last line that should not be numbered.
+		$last = end( $lines );
+
+		if ( count( $lines ) > 1 && $last instanceof DOMElement && $last->textContent === '' && ! $last->hasChildNodes() ) {
+			array_pop( $lines );
+		}
+
+		return $lines;
+	}
+
+	/**
+	 * A sanitised text attribute.
+	 *
+	 * @param array<string, mixed> $attrs Block attributes.
+	 * @param string               $name  Attribute name.
+	 */
+	private function text( array $attrs, string $name ): string {
+		return isset( $attrs[ $name ] ) && is_string( $attrs[ $name ] ) ? trim( sanitize_text_field( $attrs[ $name ] ) ) : '';
+	}
+
+	/**
+	 * A numeric attribute clamped to a range; 0 when unset.
+	 *
+	 * @param array<string, mixed> $attrs Block attributes.
+	 * @param string               $name  Attribute name.
+	 * @param int                  $min   Minimum.
+	 * @param int                  $max   Maximum.
+	 */
+	private function number( array $attrs, string $name, int $min, int $max ): int {
+		if ( ! isset( $attrs[ $name ] ) || ! is_numeric( $attrs[ $name ] ) ) {
+			return 0;
+		}
+
+		return max( $min, min( $max, (int) $attrs[ $name ] ) );
+	}
+
+	/**
 	 * A site-wide Code block default. Aegis Dash supplies these from Blocks → Code.
 	 *
-	 * @param string $key      copy_button, line_numbers, wrap_lines, or language_label.
+	 * @param string $key      Setting key, such as copy_button or line_numbers.
 	 * @param bool   $fallback Value when no plugin answers.
 	 */
 	private function site_default( string $key, bool $fallback ): bool {
@@ -240,6 +520,23 @@ SVG;
 		 * @param string $key   Setting key.
 		 */
 		return (bool) apply_filters( 'aegis_code_block_default', $fallback, $key );
+	}
+
+	/**
+	 * A feature switch: the block's own setting if it has one, else the site default.
+	 * Pro features ignore a block's own setting unless Pro is available.
+	 *
+	 * @param array<string, mixed> $attrs   Block attributes.
+	 * @param string               $attr    Attribute name.
+	 * @param string               $key     Site default key.
+	 * @param bool                 $allowed Whether a block-level value may apply.
+	 */
+	private function flag( array $attrs, string $attr, string $key, bool $allowed ): bool {
+		if ( isset( $attrs[ $attr ] ) && $allowed ) {
+			return (bool) $attrs[ $attr ];
+		}
+
+		return $this->site_default( $key, false );
 	}
 
 	/**

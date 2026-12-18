@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page-cart
  * Inserter: false
+ * Description: Page Cart pattern.
+ * Viewport Width: 1280
  */
 ?>
 

@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page-checkout-multi-step
  * Inserter: false
+ * Description: Page Checkout Multi-Step pattern.
+ * Viewport Width: 1280
  */
 ?>
 

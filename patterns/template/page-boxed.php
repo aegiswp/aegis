@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page, page-boxed
  * Inserter: false
+ * Description: Page Boxed pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

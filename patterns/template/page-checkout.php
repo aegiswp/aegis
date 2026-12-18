@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page-checkout
  * Inserter: false
+ * Description: Page Checkout pattern.
+ * Viewport Width: 1280
  */
 ?>
 

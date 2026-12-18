@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page, page-hero-minimal
  * Inserter: false
+ * Description: Page Hero Minimal pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

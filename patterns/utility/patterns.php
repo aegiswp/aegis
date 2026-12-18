@@ -4,6 +4,8 @@
  * Slug: patterns
  * Categories: utility
  * Inserter: false
+ * Description: Patterns pattern.
+ * Viewport Width: 1280
  */
 
 declare(strict_types=1);

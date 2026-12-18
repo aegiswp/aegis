@@ -193,6 +193,11 @@ final class TemplatePatternExpander {
 			return $item;
 		}
 
+		// Customised (database) and plugin-provided templates keep their own content.
+		if ( in_array( (string) ( $item['source'] ?? 'theme' ), array( 'custom', 'plugin' ), true ) ) {
+			return $item;
+		}
+
 		$file = $this->read_theme_template_file( $slug, $type );
 		if ( $file === '' || ! str_contains( $file, 'wp:pattern' ) ) {
 			return $item;
@@ -275,13 +280,14 @@ final class TemplatePatternExpander {
 	/**
 	 * Read the on-disk template or template-part file for a slug.
 	 *
+	 * The child theme's file wins over the parent's, as it does in WordPress.
+	 *
 	 * @param string $slug Template slug.
 	 * @param string $type Template type.
 	 */
 	private function read_theme_template_file( string $slug, string $type ): string {
-		$base       = $type === 'wp_template_part'
-			? get_template_directory() . '/parts/'
-			: get_template_directory() . '/templates/';
+		$folder     = $type === 'wp_template_part' ? '/parts/' : '/templates/';
+		$themes     = array_unique( array( get_stylesheet_directory(), get_template_directory() ) );
 		$candidates = array( $slug );
 
 		// The slug can come from a request, so only plain template names may reach the file system.
@@ -293,14 +299,15 @@ final class TemplatePatternExpander {
 			$candidates[] = 'front-page';
 		}
 
-		$root = realpath( $base );
-
 		foreach ( $candidates as $candidate_slug ) {
-			$path = realpath( $base . $candidate_slug . '.html' );
+			foreach ( $themes as $theme ) {
+				$root = realpath( $theme . $folder );
+				$path = realpath( $theme . $folder . $candidate_slug . '.html' );
 
-			// Stay inside the theme's templates or parts folder.
-			if ( $path && $root && str_starts_with( $path, $root . DIRECTORY_SEPARATOR ) && is_readable( $path ) ) {
-				return (string) file_get_contents( $path );
+				// Stay inside the theme's templates or parts folder.
+				if ( $path && $root && str_starts_with( $path, $root . DIRECTORY_SEPARATOR ) && is_readable( $path ) ) {
+					return (string) file_get_contents( $path );
+				}
 			}
 		}
 

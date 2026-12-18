@@ -6,6 +6,7 @@
  * Template Types: page
  * Inserter: false
  * Description: Minimal page shell with skip link and main landmark. Authors should supply exactly one h1 in post content.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:pattern {"slug":"utility-skip-to-content"} /-->

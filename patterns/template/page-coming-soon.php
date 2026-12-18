@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page-coming-soon
  * Inserter: false
+ * Description: Page Coming Soon pattern.
+ * Viewport Width: 1280
  */
 ?>
 

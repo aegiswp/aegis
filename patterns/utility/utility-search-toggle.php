@@ -3,6 +3,8 @@
  * Title: Utility Search Toggle
  * Slug: utility-search-toggle
  * Categories: utility
+ * Description: Utility Search Toggle pattern.
+ * Viewport Width: 1280
  */
 ?>
 

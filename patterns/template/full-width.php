@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page, full-width
  * Inserter: false
+ * Description: Full Width pattern.
+ * Viewport Width: 1280
  */
 ?>
 

@@ -6,6 +6,8 @@
  * Block Types: core/post-content
  * Template Types: front-page, home
  * Inserter: false
+ * Description: Front Page pattern.
+ * Viewport Width: 1280
  */
 ?>
 

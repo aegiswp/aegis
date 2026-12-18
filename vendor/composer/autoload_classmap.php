@@ -25,6 +25,7 @@ return array(
     'Aegis\\Framework\\BlockSettings\\BackdropBlur' => $vendorDir . '/aegis/framework/src/BlockSettings/BackdropBlur.php',
     'Aegis\\Framework\\BlockSettings\\BoxShadow' => $vendorDir . '/aegis/framework/src/BlockSettings/BoxShadow.php',
     'Aegis\\Framework\\BlockSettings\\CopyToClipboard' => $vendorDir . '/aegis/framework/src/BlockSettings/CopyToClipboard.php',
+    'Aegis\\Framework\\BlockSettings\\CodeHighlighter' => $vendorDir . '/aegis/framework/src/BlockSettings/CodeHighlighter.php',
     'Aegis\\Framework\\BlockSettings\\CssFilter' => $vendorDir . '/aegis/framework/src/BlockSettings/CssFilter.php',
     'Aegis\\Framework\\BlockSettings\\Image' => $vendorDir . '/aegis/framework/src/BlockSettings/Image.php',
     'Aegis\\Framework\\BlockSettings\\InlineColor' => $vendorDir . '/aegis/framework/src/BlockSettings/InlineColor.php',

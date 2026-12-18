@@ -4,6 +4,8 @@
  * Slug: default
  * Categories: header
  * Block Types: core/template-part/header
+ * Description: Header Default pattern.
+ * Viewport Width: 1280
  */
 ?>
 

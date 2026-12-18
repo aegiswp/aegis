@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: archive
  * Inserter: false
+ * Description: Template Author pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

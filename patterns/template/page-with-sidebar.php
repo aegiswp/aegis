@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page-with-sidebar
  * Inserter: false
+ * Description: Page With Sidebar pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

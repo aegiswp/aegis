@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: template-single
  * Inserter: false
+ * Description: Template Single pattern.
+ * Viewport Width: 1280
  */
 ?>
 

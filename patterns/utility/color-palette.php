@@ -3,6 +3,8 @@
  * Title: Color Palette
  * Slug: color-palette
  * Categories: utility
+ * Description: Color Palette pattern.
+ * Viewport Width: 1280
  */
 
 use Aegis\Utilities\Color;

@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: template-404
  * Inserter: false
+ * Description: Template 404 pattern.
+ * Viewport Width: 1280
  */
 ?>
 

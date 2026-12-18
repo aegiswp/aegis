@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: archive
  * Inserter: false
+ * Description: Template Date pattern.
+ * Viewport Width: 1280
  */
 ?>
 

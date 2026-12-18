@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: page-wishlist
  * Inserter: false
+ * Description: Page Wishlist pattern.
+ * Viewport Width: 1280
  */
 $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop' );
 ?>

@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: taxonomy-category-portfolio
  * Inserter: false
+ * Description: Category Portfolio pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->

@@ -5,6 +5,8 @@
  * Categories: template
  * Template Types: template-search
  * Inserter: false
+ * Description: Template Search pattern.
+ * Viewport Width: 1280
  */
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
