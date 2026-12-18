@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A collapsed Code block now shows the number of lines you set when it has a header or footer, and the footer no longer sits over the code.
 - Icons: several icons used by patterns did not load in the WordPress 7.2 editor, because WordPress no longer offers them in its own icon library. The theme now provides them.
 - Icons: patterns no longer point at icons that are missing or only come with Aegis Pro (Funnel Sales, Funnel Thank You, Icon Boxes).
 - Icons: the fix that keeps icon names valid when a template is saved had no effect, and converting an old image icon with a custom colour lost its size and spacing.
