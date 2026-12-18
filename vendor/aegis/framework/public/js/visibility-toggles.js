@@ -394,7 +394,10 @@
 				);
 			}
 
-			if ( isEnabled( 'visibility', 'screen_size' ) ) {
+			// Core hides blocks by device, so these stay only on blocks that already use them.
+			const usesScreenSize = visibility.hideOnMobile || visibility.hideOnTablet || visibility.hideOnDesktop;
+
+			if ( isEnabled( 'visibility', 'screen_size' ) && ( usesScreenSize || ! wp.blocks.hasBlockSupport( props.name, 'visibility', true ) ) ) {
 				sections.push(
 					el( ToggleControl, { key: 'hideMobile', label: __( 'Hide on Mobile', 'aegis' ), help: __( 'Below 480px.', 'aegis' ), checked: !! visibility.hideOnMobile, onChange: ( v ) => updateVisibility( 'hideOnMobile', v ) } ),
 					el( ToggleControl, { key: 'hideTablet', label: __( 'Hide on Tablet', 'aegis' ), help: __( '480px to 1023px.', 'aegis' ), checked: !! visibility.hideOnTablet, onChange: ( v ) => updateVisibility( 'hideOnTablet', v ) } ),

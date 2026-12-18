@@ -19,5 +19,5 @@ return array(
 		'wp-i18n',
 		'wp-block-editor',
 	),
-	'version'      => '20260906100000',
+	'version'      => '20261218000000',
 );

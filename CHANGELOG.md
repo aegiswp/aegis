@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The **Text** shadow tab and the Hide on Mobile, Tablet and Desktop switches now show only on blocks that already use them, where WordPress has its own control for new ones. Saved settings keep working.
 - The six Slider patterns (`slider-books`, `slider-features`, `slider-hero`, `slider-portfolio`, `slider-team`, `slider-testimonials`) are no longer shipped by the theme. The Aegis Dash plugin provides them under the same slugs, so nothing changes on sites where Dash is active.
 - The theme no longer has a build step: `npm run build`, `npm run dev` and the JavaScript, CSS and type linters are gone with the block sources.
 - The Separator block's border colour in `theme.json` no longer uses `!important`.
