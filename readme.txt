@@ -3,7 +3,7 @@ Contributors: atmostfearentertainment
 Requires at least: 7.0
 Tested up to: 7.1.4
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
