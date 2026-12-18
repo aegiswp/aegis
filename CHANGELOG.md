@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Block order set to 0 for Mobile or Desktop now applies on the live site, not only in the editor.
 - A reordered block inside another reordered block now keeps its own order.
-- Removed the Landscape and Tablet buttons beside the device switches. They did nothing.
+- Removed Landscape and Tablet buttons that did nothing. A working Tablet value replaces them.
 - A collapsed Code block now shows the number of lines you set when it has a header or footer, and the footer no longer sits over the code.
 - Icons: several icons used by patterns did not load in the WordPress 7.2 editor, because WordPress no longer offers them in its own icon library. The theme now provides them.
 - Icons: patterns no longer point at icons that are missing or only come with Aegis Pro (Funnel Sales, Funnel Thank You, Icon Boxes).
@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Grid, Display, Image and Position settings now follow the preview menu in the editor's top bar, with a new Tablet value (481px to 781px). Tablets without one use the Mobile value, so existing pages look the same. A **Phone in landscape** switch in the Mobile preview sets values for phones held sideways.
 - The **Text** shadow tab and the Hide on Mobile, Tablet and Desktop switches now show only on blocks that already use them, where WordPress has its own control for new ones. Saved settings keep working.
 - The six Slider patterns (`slider-books`, `slider-features`, `slider-hero`, `slider-portfolio`, `slider-team`, `slider-testimonials`) are no longer shipped by the theme. The Aegis Dash plugin provides them under the same slugs, so nothing changes on sites where Dash is active.
 - The theme no longer has a build step: `npm run build`, `npm run dev` and the JavaScript, CSS and type linters are gone with the block sources.

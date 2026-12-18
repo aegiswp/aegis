@@ -254,6 +254,8 @@ class Responsive implements Renderable, Scriptable, Styleable {
 				$both    = $style[ $key ]['all'] ?? '';
 				$mobile  = $style[ $key ]['mobile'] ?? '';
 				$desktop = $style[ $key ]['desktop'] ?? '';
+				$tablet  = $style[ $key ]['tablet'] ?? '';
+				$landscape = $style[ $key ]['landscape'] ?? '';
 
 				if ( $both ) {
 					$classes[] = "has-{$property}-{$both}";
@@ -265,6 +267,14 @@ class Responsive implements Renderable, Scriptable, Styleable {
 
 				if ( $desktop ) {
 					$classes[] = "has-{$property}-{$desktop}-desktop";
+				}
+
+				if ( $tablet ) {
+					$classes[] = "has-{$property}-{$tablet}-tablet";
+				}
+
+				if ( $landscape ) {
+					$classes[] = "has-{$property}-{$landscape}-landscape";
 				}
 			} else {
 				$classes[] = "has-{$property}";
@@ -316,10 +326,18 @@ class Responsive implements Renderable, Scriptable, Styleable {
 
 			$styles   = CSS::string_to_array( $first->getAttribute( 'style' ) );
 			$property = _wp_to_kebab_case( $key );
+			// Only written when set: its CSS rule matches on the property being present.
+			$landscape = (string) ( $style[ $key ]['landscape'] ?? '' );
+
+			if ( $landscape !== '' ) {
+				$styles[ '--' . $property . '-landscape' ] = $landscape;
+			}
+
 			$devices = [
 				''         => (string) ( $style[ $key ]['all'] ?? '' ),
 				'-mobile'  => (string) ( $style[ $key ]['mobile'] ?? '' ),
 				'-desktop' => (string) ( $style[ $key ]['desktop'] ?? '' ),
+				'-tablet'  => (string) ( $style[ $key ]['tablet'] ?? '' ),
 			];
 
 			foreach ( $devices as $suffix => $value ) {
@@ -423,6 +441,8 @@ class Responsive implements Renderable, Scriptable, Styleable {
 		$both    = '';
 		$mobile  = '';
 		$desktop = '';
+		$tablet  = '';
+		$landscape = '';
 
 		foreach ( $options as $key => $args ) {
 			$property       = _wp_to_kebab_case( $key );
@@ -467,6 +487,24 @@ class Responsive implements Renderable, Scriptable, Styleable {
 						$formatted_value,
 					);
 				}
+
+				if ( $load_all || str_contains( $template_html, " has-{$property}-{$value}-tablet" ) ) {
+					$tablet .= sprintf(
+						'.has-%1$s-%3$s-tablet{%1$s:%2$s !important}',
+						$property,
+						$value,
+						$formatted_value,
+					);
+				}
+
+				if ( $load_all || str_contains( $template_html, " has-{$property}-{$value}-landscape" ) ) {
+					$landscape .= sprintf(
+						'.has-%1$s-%3$s-landscape{%1$s:%2$s !important}',
+						$property,
+						$value,
+						$formatted_value,
+					);
+				}
 			}
 
 			// Has custom value.
@@ -492,6 +530,21 @@ class Responsive implements Renderable, Scriptable, Styleable {
 						$property
 					);
 				}
+
+				if ( $load_all || str_contains( $template_html, "--$property-landscape" ) ) {
+					$landscape .= sprintf(
+						'.has-%1$s[style*="--%1$s-landscape:"]{%1$s:var(--%1$s-landscape)}',
+						$property
+					);
+				}
+
+				// Tablets without their own value keep following Mobile.
+				if ( $load_all || str_contains( $template_html, "--$property-tablet" ) ) {
+					$tablet .= sprintf(
+						'.has-%1$s{%1$s:var(--%1$s-tablet,var(--%1$s-mobile,var(--%1$s)))}',
+						$property
+					);
+				}
 			}
 		}
 
@@ -507,6 +560,16 @@ class Responsive implements Renderable, Scriptable, Styleable {
 
 		if ( $desktop ) {
 			$css .= sprintf( '@media(min-width:782px){%s}', $desktop );
+		}
+
+		// Comes after the mobile rules so a Tablet value wins inside this range.
+		if ( $tablet ) {
+			$css .= sprintf( '@media(min-width:481px) and (max-width:781px){%s}', $tablet );
+		}
+
+		// Last, so it wins on phones held sideways. The width limit leaves short desktop windows alone.
+		if ( $landscape ) {
+			$css .= sprintf( '@media(orientation:landscape) and (max-height:500px) and (max-width:1023px){%s}', $landscape );
 		}
 
 		// Editor-only mosaic grids. Prefer the same-element case
@@ -555,6 +618,13 @@ class Responsive implements Renderable, Scriptable, Styleable {
 			. $nested_host_inline . $nested_root
 			. '{grid-template-columns:var(--grid-template-columns-desktop,var(--grid-template-columns));'
 			. 'grid-template-rows:var(--grid-template-rows-desktop,var(--grid-template-rows))}'
+			. '}'
+			. '@media(min-width:481px) and (max-width:781px){'
+			. $same . ',' . $same_inline . ','
+			. $nested_host . $nested_root . ','
+			. $nested_host_inline . $nested_root
+			. '{grid-template-columns:var(--grid-template-columns-tablet,var(--grid-template-columns-mobile,var(--grid-template-columns)));'
+			. 'grid-template-rows:var(--grid-template-rows-tablet,var(--grid-template-rows-mobile,var(--grid-template-rows)))}'
 			. '}';
 
 		return $css;
