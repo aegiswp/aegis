@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Zero padding, margin and z-index set on blocks now apply on the live site, as they do in the editor.
+- The label in the two featured blog patterns no longer has a zero line height.
 - Block order set to 0 for Mobile or Desktop now applies on the live site, not only in the editor.
 - A reordered block inside another reordered block now keeps its own order.
 - Removed Landscape and Tablet buttons that did nothing. A working Tablet value replaces them.

@@ -12,8 +12,8 @@
 <!-- wp:group {"metadata":{"categories":["blog"],"patternName":"featured-blog-feed","name":"Blog Feed"},"align":"full","className":"is-style-surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xs"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-surface" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xs)"><!-- wp:group {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|lg"}}},"layout":{"type":"constrained","contentSize":"580px"}} -->
 	<div class="wp-block-group" style="margin-bottom:var(--wp--preset--spacing--lg)"><!-- wp:group {"align":"wide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
-		<div class="wp-block-group alignwide"><!-- wp:paragraph {"align":"left","className":"is-style-sub-heading","style":{"typography":{"lineHeight":"0"}}} -->
-			<p class="alignleft has-text-align-left is-style-sub-heading alignleft" style="line-height:0"><?php echo esc_html__( 'Blog', 'aegis' ); ?></p>
+		<div class="wp-block-group alignwide"><!-- wp:paragraph {"align":"left","className":"is-style-sub-heading"} -->
+			<p class="alignleft has-text-align-left is-style-sub-heading alignleft"><?php echo esc_html__( 'Blog', 'aegis' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"textAlign":"center"} -->
