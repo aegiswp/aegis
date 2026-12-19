@@ -1,6 +1,6 @@
 <?php
 /**
- * Per-device Filter and Transform values.
+ * Per-device Filter, Transform and Shadow values.
  *
  * @package Aegis\Framework
  * @since   1.2.0
@@ -18,7 +18,7 @@ use Aegis\Framework\Interfaces\Renderable;
 use WP_Block;
 
 /**
- * Renders `style.@mobile`, `style.@tablet` and `style.@landscape` filters and transforms.
+ * Renders `style.@mobile`, `style.@tablet` and `style.@landscape` filters, transforms and shadows.
  *
  * WordPress keeps unknown properties under these state keys but outputs nothing for them.
  *
@@ -91,6 +91,38 @@ class DeviceEffects implements Renderable, Styleable {
 			}
 		}
 
+		foreach ( self::DEVICES as $device ) {
+			if ( ! empty( $style[ "@{$device}" ]['boxShadow'] ) ) {
+				$values = self::merge( $style, 'boxShadow', $device );
+
+				$classes[]                       = "has-device-shadow-{$device}";
+				$vars[ "--box-shadow-{$device}" ] = self::box_shadow( $values );
+
+				// A hover preset keeps its own rule.
+				if ( empty( $block['attrs']['shadowPresetHover'] ) ) {
+					$hover = array_merge( $values, array_filter( (array) ( $style['boxShadow']['hover'] ?? [] ), 'strlen' ) );
+
+					$classes[]                             = "has-device-shadow-hover-{$device}";
+					$vars[ "--box-shadow-hover-{$device}" ] = self::box_shadow( $hover );
+				}
+			}
+
+			if ( ! empty( $style[ "@{$device}" ]['textShadow'] ) ) {
+				$values = self::merge( $style, 'textShadow', $device );
+
+				$classes[]                        = "has-device-text-shadow-{$device}";
+				$vars[ "--text-shadow-{$device}" ] = implode(
+					' ',
+					[
+						self::length( $values['x'] ?? '', '0px' ),
+						self::length( $values['y'] ?? '', '0px' ),
+						self::length( $values['blur'] ?? '', '0px' ),
+						self::color( $values['color'] ?? '', 'transparent' ),
+					]
+				);
+			}
+		}
+
 		if ( ! $classes ) {
 			return $block_content;
 		}
@@ -150,6 +182,22 @@ class DeviceEffects implements Renderable, Styleable {
 					. "@media(prefers-reduced-motion:no-preference){.has-transform.has-device-transform-{$device}:hover{transform:var(--transform-hover,var(--transform-{$device}))}}";
 			}
 
+			// Doubled classes outrank the normal shadow rules, which also use `!important`.
+			if ( $load_all || str_contains( $template_html, "has-device-shadow-{$device}" ) ) {
+				$class  = ".has-device-shadow-{$device}.has-device-shadow-{$device}";
+				$rules .= "{$class}:not(.wp-block-button),{$class}>.wp-block-button__link{box-shadow:var(--box-shadow-{$device})!important}";
+			}
+
+			if ( $load_all || str_contains( $template_html, "has-device-shadow-hover-{$device}" ) ) {
+				$class  = ".has-device-shadow-hover-{$device}.has-device-shadow-hover-{$device}";
+				$rules .= "{$class}:not(.wp-block-button):hover,{$class}>.wp-block-button__link:hover{box-shadow:var(--box-shadow-hover-{$device})!important}";
+			}
+
+			if ( $load_all || str_contains( $template_html, "has-device-text-shadow-{$device}" ) ) {
+				$class  = ".has-device-text-shadow-{$device}.has-device-text-shadow-{$device}";
+				$rules .= "{$class}{text-shadow:var(--text-shadow-{$device})!important}";
+			}
+
 			if ( $rules ) {
 				$css .= "{$queries[ $device ]}{{$rules}}";
 			}
@@ -180,13 +228,74 @@ class DeviceEffects implements Renderable, Styleable {
 
 		foreach ( $layers as $layer ) {
 			foreach ( is_array( $layer ) ? $layer : [] as $key => $value ) {
-				if ( '' !== $value && null !== $value ) {
+				// An empty `inset` is a choice (switched off), not a missing value.
+				if ( ( '' !== $value || 'inset' === $key ) && null !== $value ) {
 					$values[ $key ] = $value;
 				}
 			}
 		}
 
 		return $values;
+	}
+
+	/**
+	 * Builds a `box-shadow` value, using the theme's custom shadow defaults for empty fields.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array $values Shadow values.
+	 *
+	 * @return string
+	 */
+	private static function box_shadow( array $values ): string {
+		$inset = 'inset' === ( $values['inset'] ?? '' ) ? 'inset ' : '';
+
+		return $inset . implode(
+			' ',
+			[
+				self::length( $values['x'] ?? '', '0px' ),
+				self::length( $values['y'] ?? '', '4px' ),
+				self::length( $values['blur'] ?? '', '16px' ),
+				self::length( $values['spread'] ?? '', '0px' ),
+				self::color( $values['color'] ?? '', 'var(--wp--preset--color--shadow)' ),
+			]
+		);
+	}
+
+	/**
+	 * Returns a pixel length, or the fallback when the value is not a number.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param mixed  $value    Number without a unit.
+	 * @param string $fallback Fallback length.
+	 *
+	 * @return string
+	 */
+	private static function length( $value, string $fallback ): string {
+		return is_numeric( $value ) ? $value . 'px' : $fallback;
+	}
+
+	/**
+	 * Returns a safe colour, turning a theme palette colour into its CSS variable.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param mixed  $value    Colour value.
+	 * @param string $fallback Fallback colour.
+	 *
+	 * @return string
+	 */
+	private static function color( $value, string $fallback ): string {
+		$value = is_string( $value ) ? $value : '';
+
+		foreach ( wp_get_global_settings( [ 'color', 'palette', 'theme' ] ) as $color ) {
+			if ( $color['color'] === $value ) {
+				return "var(--wp--preset--color--{$color['slug']})";
+			}
+		}
+
+		return preg_match( '/^(var\(--wp--preset--color--[a-z0-9-]+\)|#[0-9a-fA-F]{3,8}|rgba?\([0-9.,%\s\/]+\)|transparent)$/', $value ) ? $value : $fallback;
 	}
 
 	/**

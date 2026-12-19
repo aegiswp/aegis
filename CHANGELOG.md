@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Filter and Transform can have their own values on Mobile, Tablet and phones in landscape. Choose the device in the preview menu in the top bar.
+- Filter, Transform and Shadow can have their own values on Mobile, Tablet and phones in landscape. Choose the device in the preview menu in the top bar.
 - Text shadow presets (Small, Medium, Large) on WordPress 7.2, in place of the two WordPress defaults, and fixed mobile (480px) and tablet (782px) widths for per-device styles.
 
 ### Fixed
