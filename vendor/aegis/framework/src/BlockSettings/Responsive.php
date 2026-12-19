@@ -549,8 +549,9 @@ class Responsive implements Renderable, Scriptable, Styleable {
 		}
 
 		// The widths WordPress uses for its Mobile and Tablet previews.
-		$phone = self::viewport_width( 'mobile', 480 );
-		$desk  = self::viewport_width( 'tablet', 782 );
+		$phone   = self::viewport_width( 'mobile', 480 );
+		$desk    = self::viewport_width( 'tablet', 782 );
+		$queries = self::media_queries();
 
 		$css = '';
 
@@ -559,7 +560,7 @@ class Responsive implements Renderable, Scriptable, Styleable {
 		}
 
 		if ( $mobile ) {
-			$css .= sprintf( '@media(max-width:%dpx){%s}', $desk - 1, $mobile );
+			$css .= sprintf( '%s{%s}', $queries['mobile'], $mobile );
 		}
 
 		if ( $desktop ) {
@@ -568,12 +569,12 @@ class Responsive implements Renderable, Scriptable, Styleable {
 
 		// Comes after the mobile rules so a Tablet value wins inside this range.
 		if ( $tablet ) {
-			$css .= sprintf( '@media(min-width:%dpx) and (max-width:%dpx){%s}', $phone + 1, $desk - 1, $tablet );
+			$css .= sprintf( '%s{%s}', $queries['tablet'], $tablet );
 		}
 
 		// Last, so it wins on phones held sideways. The width limit leaves short desktop windows alone.
 		if ( $landscape ) {
-			$css .= sprintf( '@media(orientation:landscape) and (max-height:500px) and (max-width:1023px){%s}', $landscape );
+			$css .= sprintf( '%s{%s}', $queries['landscape'], $landscape );
 		}
 
 		// Editor-only mosaic grids. Prefer the same-element case
@@ -632,6 +633,24 @@ class Responsive implements Renderable, Scriptable, Styleable {
 			. '}';
 
 		return $css;
+	}
+
+	/**
+	 * Returns the media query of each device.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array{mobile: string, tablet: string, landscape: string}
+	 */
+	public static function media_queries(): array {
+		$phone = self::viewport_width( 'mobile', 480 );
+		$desk  = self::viewport_width( 'tablet', 782 );
+
+		return [
+			'mobile'    => '@media(max-width:' . ( $desk - 1 ) . 'px)',
+			'tablet'    => '@media(min-width:' . ( $phone + 1 ) . 'px) and (max-width:' . ( $desk - 1 ) . 'px)',
+			'landscape' => '@media(orientation:landscape) and (max-height:500px) and (max-width:1023px)',
+		];
 	}
 
 	/**

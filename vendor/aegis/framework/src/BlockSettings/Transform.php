@@ -43,7 +43,7 @@ class Transform implements Renderable {
 	 * @var   array
 	 * @since 1.0.0
 	 */
-	private const UNITS = [
+	public const UNITS = [
 		'rotate'     => 'deg',
 		'rotateX'    => 'deg',
 		'rotateY'    => 'deg',

@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Filter and Transform can have their own values on Mobile, Tablet and phones in landscape. Choose the device in the preview menu in the top bar.
 - Text shadow presets (Small, Medium, Large) on WordPress 7.2, in place of the two WordPress defaults, and fixed mobile (480px) and tablet (782px) widths for per-device styles.
 
 ### Fixed
 
+- A block's hover filter now applies when the block also has a normal filter.
 - The Grid, Display, Image and Position panels no longer disappear when WordPress's Responsive styles editing is on.
 - Zero padding, margin and z-index set on blocks now apply on the live site, as they do in the editor.
 - The label in the two featured blog patterns no longer has a zero line height.

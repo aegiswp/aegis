@@ -78,6 +78,7 @@ class ServiceProvider implements Registerable
 		BlockSettings\BoxShadow::class,
 		BlockSettings\CopyToClipboard::class,
 		BlockSettings\CssFilter::class,
+		BlockSettings\DeviceEffects::class,
 		// @todo Uncomment for v1.0.0 release.
 		// BlockSettings\GlobalClasses::class,
 		BlockSettings\Image::class,

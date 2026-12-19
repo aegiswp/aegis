@@ -1,1 +1,1 @@
-[style*="--filter-hover"]{transition:var(--wp--custom--transition)}[style*="--filter-hover"]:hover,[style*="--filter-hover"]:focus{filter:var(--filter-hover)}
+[style*="--filter-hover"]{transition:var(--wp--custom--transition)}[style*="--filter-hover"]:hover,[style*="--filter-hover"]:focus{filter:var(--filter-hover)!important}
