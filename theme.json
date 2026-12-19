@@ -1074,7 +1074,7 @@
     }
   },
   "styles": {
-		"css": "main p a:not([class]),:is(.wp-block-post-content,.wp-block-comment-content,.wp-block-term-description) :is(p,li,td,dd,figcaption,cite,blockquote) a:not([class]){text-decoration:underline}",
+		"css": "main p a:not([class]),:is(.wp-block-post-content,.wp-block-comment-content,.wp-block-term-description) :is(p,li,td,dd,figcaption,cite,blockquote) a:not([class]){text-decoration:underline}main p a:not([class]):hover,:is(.wp-block-post-content,.wp-block-comment-content,.wp-block-term-description) :is(p,li,td,dd,figcaption,cite,blockquote) a:not([class]):hover{text-decoration:none}",
     "color": {
       "background": "var(--wp--preset--color--neutral-0)",
       "text": "var(--wp--preset--color--neutral-700)"

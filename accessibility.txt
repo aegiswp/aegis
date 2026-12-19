@@ -1,0 +1,31 @@
+=== Accessibility Statement ===
+
+Aegis is designed to be usable with a keyboard, with zoom and with assistive technology, following WCAG 2.2 and the WordPress.org accessibility-ready requirements. Editors remain responsible for their own content, such as alt text, heading order, link wording and custom colours.
+
+== Quick Information ==
+
+Accessibility audit completed: Yes
+Most recent audit date: 2026-12-19
+Tested to standard and conformance level: WCAG 2.2 AA (partially supports)
+Audited by: [Atmostfear Entertainment](https://www.atmostfear-entertainment.com/)
+
+== Testing Tools and Methodology ==
+
+Theme patterns and templates are checked with pa11y-ci against WCAG 2 AA in light and dark mode, together with manual checks of keyboard operation and reflow at 320px. No screen reader testing, testing by users with disabilities or third-party audit has been done yet.
+
+== Screen Reader Text Class ==
+
+.screen-reader-text
+
+== Accessibility Features ==
+
+* Light and dark colour modes with a front-end toggle.
+* Reduced motion support for animations.
+
+== Accessibility Help Contact ==
+
+https://github.com/aegiswp/aegis/issues
+
+== Where to Report Issues ==
+
+https://github.com/aegiswp/aegis/issues

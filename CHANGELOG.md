@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Underlined text links lose the underline on hover, so hovering is visible without colour.
+- Demo links in two contact patterns and one hero pattern no longer point to missing page sections.
 - Comment lists keep their structure on pages where a Group block surrounds them.
 - Only one skip link is printed, the one from WordPress.
 - Links inside post and comment text are underlined.
@@ -56,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- An `accessibility.txt` statement ships with the theme.
+- Header menus are named "Main" and footer menus "Footer", so screen readers no longer repeat "menu".
 - Embedded posts no longer print Article structured data unless the `aegis_embed_article_schema` filter turns it on.
 - The home page pattern uses a level 1 main heading, and theme links no longer open in a new tab.
 - The three FAQ patterns use the Accordion block. FAQs already added to a page stay as they are.

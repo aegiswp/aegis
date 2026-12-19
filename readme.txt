@@ -46,7 +46,7 @@ Yes. WordPress adds a skip link to every template with a main area, and the Blan
 
 == Accessibility ==
 
-Aegis aims at WCAG 2.2 Level AA and follows the WordPress.org accessibility-ready requirements: a skip link, labelled landmarks and form fields, keyboard operation, visible focus, underlined links in text, reflow down to 320px and respect for the reduced motion setting. Editors remain responsible for their own content, such as alt text, heading order, link wording and custom colours. Report an accessibility problem at https://github.com/aegiswp/aegis/issues.
+See accessibility.txt in the theme folder.
 
 == Screenshots ==
 

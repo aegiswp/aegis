@@ -64,7 +64,7 @@
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|primary-500"}}}},"textColor":"primary-500"} -->
-				<p class="has-primary-500-color has-text-color has-link-color"><a href="#map" data-type="internal" data-id="#map">Bogotá, Colombia</a></p>
+				<p class="has-primary-500-color has-text-color has-link-color">Bogotá, Colombia</p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:column -->
