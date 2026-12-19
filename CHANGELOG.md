@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Navigation widgets print as navigation landmarks.
 - Keyboard focus stays on the dark mode toggle after switching.
 - The stand-alone dark mode toggle buttons have accessible names.
+- Long category and tag lists wrap instead of widening the page.
 - Comment lists keep their structure on pages where a Group block surrounds them.
 - Only one skip link is printed, the one from WordPress.
 - Links inside post and comment text are underlined.
