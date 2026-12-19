@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The editor no longer logs a warning about the deprecated `ButtonGroup` component on WordPress 7.2.
 - A block's hover filter now applies when the block also has a normal filter.
 - The Grid, Display, Image and Position panels no longer disappear when WordPress's Responsive styles editing is on.
 - Zero padding, margin and z-index set on blocks now apply on the live site, as they do in the editor.
