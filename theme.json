@@ -1247,6 +1247,129 @@
       }
     },
     "blocks": {
+      "core/accordion-item": {
+      	"border": {
+      		"bottom": {
+      			"color": "var(--wp--custom--border--color)",
+      			"style": "var(--wp--custom--border--style)",
+      			"width": "var(--wp--custom--border--width)"
+      		}
+      	},
+      	"spacing": {
+      		"margin": {
+      			"top": "0",
+      			"bottom": "0"
+      		}
+      	}
+      },
+      "core/accordion-heading": {
+      	"typography": {
+      		"fontFamily": "inherit",
+      		"fontSize": "var(--wp--preset--font-size--16)",
+      		"fontWeight": "var(--wp--custom--font-weight--medium)",
+      		"lineHeight": "1.5"
+      	},
+      	"spacing": {
+      		"margin": {
+      			"top": "0",
+      			"bottom": "0"
+      		},
+      		"padding": {
+      			"top": "var(--wp--preset--spacing--xs)",
+      			"right": "0",
+      			"bottom": "var(--wp--preset--spacing--xs)",
+      			"left": "0"
+      		}
+      	},
+      	"css": "& .wp-block-accordion-heading__toggle{gap:var(--wp--preset--spacing--xs)}& .wp-block-accordion-heading__toggle:focus-visible{outline:2px solid var(--wp--preset--color--primary-500);outline-offset:2px}"
+      },
+      "core/accordion-panel": {
+      	"color": {
+      		"text": "var(--wp--preset--color--neutral-600)"
+      	},
+      	"typography": {
+      		"fontSize": "var(--wp--preset--font-size--16)"
+      	},
+      	"spacing": {
+      		"padding": {
+      			"bottom": "var(--wp--preset--spacing--xs)"
+      		}
+      	}
+      },
+      "core/tab-list": {
+      	"typography": {
+      		"fontWeight": "var(--wp--custom--font-weight--medium)",
+      		"fontSize": "var(--wp--preset--font-size--16)"
+      	},
+      	"spacing": {
+      		"padding": {
+      			"top": "var(--wp--preset--spacing--2-xs)",
+      			"right": "var(--wp--preset--spacing--xs)",
+      			"bottom": "var(--wp--preset--spacing--2-xs)",
+      			"left": "var(--wp--preset--spacing--xs)"
+      		}
+      	},
+      	"css": "border-bottom:var(--wp--custom--border--width) var(--wp--custom--border--style) var(--wp--custom--border--color);& button{color:var(--wp--preset--color--neutral-500)}& button[aria-selected=true]{color:var(--wp--preset--color--neutral-900)}& button:focus-visible{outline:2px solid var(--wp--preset--color--primary-500);outline-offset:-2px}"
+      },
+      "core/tab-panel": {
+      	"spacing": {
+      		"padding": {
+      			"top": "var(--wp--preset--spacing--xs)",
+      			"bottom": "var(--wp--preset--spacing--xs)"
+      		}
+      	}
+      },
+      "core/playlist": {
+      	"border": {
+      		"color": "var(--wp--custom--border--color)",
+      		"style": "var(--wp--custom--border--style)",
+      		"width": "var(--wp--custom--border--width)",
+      		"radius": "var(--wp--custom--border--radius)"
+      	},
+      	"spacing": {
+      		"padding": {
+      			"top": "var(--wp--preset--spacing--xs)",
+      			"right": "var(--wp--preset--spacing--xs)",
+      			"bottom": "var(--wp--preset--spacing--xs)",
+      			"left": "var(--wp--preset--spacing--xs)"
+      		}
+      	}
+      },
+      "core/math": {
+      	"spacing": {
+      		"padding": {
+      			"top": "var(--wp--preset--spacing--xxs)",
+      			"bottom": "var(--wp--preset--spacing--xxs)"
+      		}
+      	},
+      	"typography": {
+      		"fontSize": "var(--wp--preset--font-size--18)"
+      	}
+      },
+      "core/term-template": {
+      	"css": "& .wp-block-term-name a:focus-visible{outline:2px solid var(--wp--preset--color--primary-500);outline-offset:2px}"
+      },
+      "core/term-name": {
+      	"typography": {
+      		"fontWeight": "var(--wp--custom--font-weight--medium)"
+      	}
+      },
+      "core/term-count": {
+      	"color": {
+      		"text": "var(--wp--preset--color--neutral-500)"
+      	},
+      	"typography": {
+      		"fontSize": "var(--wp--preset--font-size--14)"
+      	}
+      },
+      "core/post-time-to-read": {
+      	"color": {
+      		"text": "var(--wp--preset--color--neutral-500)"
+      	},
+      	"typography": {
+      		"fontSize": "var(--wp--preset--font-size--14)"
+      	}
+      },
       "core/audio": {
         "border": {
           "radius": "var(--wp--custom--border--radius)"

@@ -18,6 +18,7 @@
 	<div class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--md)">
 		<!-- wp:post-author {"showAvatar":true,"avatarSize":32,"showBio":false,"fontSize":"14"} /-->
 		<!-- wp:post-date {"fontSize":"14"} /-->
+		<!-- wp:post-time-to-read /-->
 	</div>
 	<!-- /wp:group -->
 	<!-- wp:post-content /-->

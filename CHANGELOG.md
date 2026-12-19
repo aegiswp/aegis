@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Styles for the Accordion, Tabs, Playlist, Math, Terms Query and Time to Read blocks in light and dark mode, and a Surface style for accordion items.
+- Reading time next to the date in the single post templates.
 - Filter, Transform and Shadow can have their own values on Mobile, Tablet and phones in landscape. Choose the device in the preview menu in the top bar.
 - Text shadow presets (Small, Medium, Large) on WordPress 7.2, in place of the two WordPress defaults, and fixed mobile (480px) and tablet (782px) widths for per-device styles.
 
@@ -49,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The three FAQ patterns use the Accordion block. FAQs already added to a page stay as they are.
 - Grid, Display, Image and Position settings now follow the preview menu in the editor's top bar, with a new Tablet value (481px to 781px). Tablets without one use the Mobile value, so existing pages look the same. A **Phone in landscape** switch in the Mobile preview sets values for phones held sideways.
 - The **Text** shadow tab and the Hide on Mobile, Tablet and Desktop switches now show only on blocks that already use them, where WordPress has its own control for new ones. Saved settings keep working.
 - The six Slider patterns (`slider-books`, `slider-features`, `slider-hero`, `slider-portfolio`, `slider-team`, `slider-testimonials`) are no longer shipped by the theme. The Aegis Dash plugin provides them under the same slugs, so nothing changes on sites where Dash is active.

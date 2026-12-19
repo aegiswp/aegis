@@ -48,6 +48,7 @@ class BlockStyles implements Scriptable {
 	 */
 	private function get_data( array $global_settings ): array {
 		$register = [
+			'core/accordion-item'      => [ 'surface' ],
 			'core/archive-title'       => [ 'sub-heading' ],
 			'core/buttons'             => [ 'surface' ],
 			'core/button'              => [ 'ghost' ],
