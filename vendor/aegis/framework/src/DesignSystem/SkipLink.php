@@ -1,13 +1,9 @@
 <?php
 /**
- * Skip Link Component
+ * Search Modal Assets
  *
- * Provides accessible skip-to-content link functionality for the Aegis Framework.
- *
- * Responsibilities:
- * - Injects a skip link at the beginning of the page for keyboard navigation
- * - Allows users to bypass repetitive navigation and jump to main content
- * - Meets WCAG 2.4.1 Bypass Blocks requirement
+ * Loads the script and styles of the header search modal. WordPress prints the
+ * skip link itself.
  *
  * @package    Aegis\Framework\DesignSystem
  * @since      1.0.0
@@ -19,37 +15,18 @@ declare( strict_types=1 );
 
 namespace Aegis\Framework\DesignSystem;
 
-// Imports WordPress functions for escaping and translation.
 use Aegis\Framework\InlineAssets\Scriptable;
 use Aegis\Framework\InlineAssets\Scripts;
 use Aegis\Framework\InlineAssets\Styleable;
 use Aegis\Framework\InlineAssets\Styles;
-use function esc_attr;
-use function esc_html__;
-use function is_admin;
-
-// Implements the SkipLink class to provide accessible skip-to-content functionality.
 
 /**
- * Handles the skip link for keyboard accessibility.
- *
- * This class injects a skip-to-content link at the beginning of the header
- * template part, allowing keyboard users to bypass navigation and jump
- * directly to the main content area.
+ * Registers the search modal assets.
  *
  * @package Aegis\Framework\DesignSystem
  * @since   1.0.0
  */
 class SkipLink implements Scriptable, Styleable {
-
-	/**
-	 * The target ID for the skip link.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @var string
-	 */
-	private string $target = 'main';
 
 	/**
 	 * Register the search modal accessibility script.
@@ -71,43 +48,5 @@ class SkipLink implements Scriptable, Styleable {
 	 */
 	public function styles( Styles $styles ): void {
 		$styles->add_file( 'core-blocks/search-modal.css', [ 'search-modal' ] );
-	}
-
-	/**
-	 * Inject skip link before the header template part.
-	 *
-	 * Runs after TemplatePart so the skip link is not parsed as the header root.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string $block_content Block HTML.
-	 * @param array  $block         Block data.
-	 *
-	 * @hook  render_block_core/template-part 11
-	 *
-	 * @return string
-	 */
-	public function add_skip_link( string $block_content, array $block ): string {
-		if ( is_admin() ) {
-			return $block_content;
-		}
-
-		$slug = $block['attrs']['slug'] ?? '';
-
-		// Only add skip link to header template part.
-		if ( 'header' !== $slug ) {
-			return $block_content;
-		}
-
-		$target = esc_attr( $this->target );
-		$text   = esc_html__( 'Skip to content', 'aegis' );
-
-		$skip_link = sprintf(
-			'<a class="skip-link screen-reader-text" href="#%s">%s</a>',
-			$target,
-			$text
-		);
-
-		return $skip_link . $block_content;
 	}
 }

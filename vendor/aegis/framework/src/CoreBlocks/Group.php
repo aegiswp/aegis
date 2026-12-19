@@ -18,11 +18,10 @@ declare( strict_types=1 );
 namespace Aegis\Framework\CoreBlocks;
 
 use Aegis\Dom\CSS;
-use Aegis\Dom\DOM;
 use Aegis\Framework\Interfaces\Renderable;
 use WP_Block;
+use WP_HTML_Tag_Processor;
 use function array_diff;
-use function esc_attr;
 use function explode;
 use function implode;
 use function in_array;
@@ -58,55 +57,46 @@ class Group implements Renderable {
 	 * @return string The modified block content.
 	 */
 	public function render( string $block_content, array $block, WP_Block $instance ): string {
-		$dom   = DOM::create( $block_content );
-		$first = DOM::get_element( '*', $dom );
+		// Edit only the wrapper tag. Re-serializing the inner content through DOMDocument breaks some HTML, such as comment lists.
+		$processor = new WP_HTML_Tag_Processor( $block_content );
 
-		// If the main wrapper element is not found, return the original content.
-		if ( ! $first ) {
+		if ( ! $processor->next_tag() ) {
 			return $block_content;
 		}
 
 		$attrs = $block['attrs'] ?? [];
+		$style = (string) $processor->get_attribute( 'style' );
 
 		// Apply minHeight from block attributes as an inline style.
 		if ( $min_height = $attrs['minHeight'] ?? null ) {
-			$first->setAttribute(
-				'style',
-				$first->getAttribute( 'style' ) . ';min-height:' . $min_height
-			);
+			$style .= ';min-height:' . $min_height;
 		}
 
 		$margin  = $attrs['style']['spacing']['margin'] ?? [];
 		$padding = $attrs['style']['spacing']['padding'] ?? [];
 
-		$div_styles = CSS::string_to_array( $first->getAttribute( 'style' ) );
+		$div_styles = CSS::string_to_array( $style );
 		$div_styles = CSS::add_shorthand_property( $div_styles, 'margin', $margin );
 		$div_styles = CSS::add_shorthand_property( $div_styles, 'padding', $padding );
 
 		if ( $div_styles ) {
-			$first->setAttribute( 'style', CSS::array_to_string( $div_styles ) );
+			$processor->set_attribute( 'style', CSS::array_to_string( $div_styles ) );
 		}
 
 		// Special handling when the group block's tag is set to <main>.
-		$tag = esc_attr( $attrs['tagName'] ?? 'div' );
-		if ( 'main' === $tag ) {
+		if ( 'main' === ( $attrs['tagName'] ?? 'div' ) ) {
 			// Add role="main" for better accessibility.
-			$first->setAttribute( 'role', $tag );
+			$processor->set_attribute( 'role', 'main' );
 
-			$classes = explode( ' ', $first->getAttribute( 'class' ) );
+			$classes = explode( ' ', (string) $processor->get_attribute( 'class' ) );
 
 			// If the `site-main` class exists, ensure it is the first class in the list.
 			// This can be important for CSS specificity.
 			if ( in_array( 'site-main', $classes, true ) ) {
-				$classes = [
-					'site-main',
-					...( array_diff( $classes, [ 'site-main' ] ) ),
-				];
+				$processor->set_attribute( 'class', implode( ' ', [ 'site-main', ...array_diff( $classes, [ 'site-main' ] ) ] ) );
 			}
-
-			$first->setAttribute( 'class', implode( ' ', $classes ) );
 		}
 
-		return $dom->saveHTML();
+		return $processor->get_updated_html();
 	}
 }

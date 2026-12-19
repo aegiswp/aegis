@@ -63,7 +63,7 @@ Conventions in Aegis
   keep slider autoplay off in stock patterns unless a pause control is clear.
 • Template patterns that omit an automatic title (Blank, Page No Title) should
   document that authors must supply exactly one `<h1>` in content. Blank must
-  include skip-to-content + `<main id="main">` because it has no header.
+  keep `<main id="main">`, which is where WordPress points its skip link.
 
 Export / translation
 ----------------------

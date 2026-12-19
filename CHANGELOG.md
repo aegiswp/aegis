@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Comment lists keep their structure on pages where a Group block surrounds them.
+- Only one skip link is printed, the one from WordPress.
+- Links inside post and comment text are underlined.
+- The boxed contact form has a real Send button that works from the keyboard.
+- Higher contrast for the quote mark in the large quote pattern, and a label on the hidden field of the copy button.
 - Saved icons that WordPress 7.2 renamed, such as the close icon, show in the editor again instead of a placeholder box.
 - Eleven payment icons keep all their parts when printed with `wp_get_icon()`.
 - The editor no longer logs a warning about the deprecated `ButtonGroup` component on WordPress 7.2.
@@ -51,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Embedded posts no longer print Article structured data unless the `aegis_embed_article_schema` filter turns it on.
+- The home page pattern uses a level 1 main heading, and theme links no longer open in a new tab.
 - The three FAQ patterns use the Accordion block. FAQs already added to a page stay as they are.
 - Grid, Display, Image and Position settings now follow the preview menu in the editor's top bar, with a new Tablet value (481px to 781px). Tablets without one use the Mobile value, so existing pages look the same. A **Phone in landscape** switch in the Mobile preview sets values for phones held sideways.
 - The **Text** shadow tab and the Hide on Mobile, Tablet and Desktop switches now show only on blocks that already use them, where WordPress has its own control for new ones. Saved settings keep working.

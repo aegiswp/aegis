@@ -332,7 +332,7 @@ SVG;
 			$name = $filename !== '' ? $filename : 'code.' . ( $language !== '' ? $language : 'txt' );
 			$name = trim( (string) preg_replace( '/[^A-Za-z0-9._-]+/', '-', $name ), '-' );
 			$tool = DOM::create(
-				"<div class='code-download'><button type='button' class='code-download-button' data-filename='" . esc_attr( $name ) . "' title='" . esc_attr__( 'Download', 'aegis' ) . "' aria-label='" . esc_attr__( 'Download code', 'aegis' ) . "'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke='currentcolor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' width='24' height='24' fill='none' aria-hidden='true'><path d='M16 9v10M12 16l4 4 4-4M10 23h12'></path></svg></button><textarea>$escaped</textarea></div>"
+				"<div class='code-download'><button type='button' class='code-download-button' data-filename='" . esc_attr( $name ) . "' title='" . esc_attr__( 'Download', 'aegis' ) . "' aria-label='" . esc_attr__( 'Download code', 'aegis' ) . "'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke='currentcolor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' width='24' height='24' fill='none' aria-hidden='true'><path d='M16 9v10M12 16l4 4 4-4M10 23h12'></path></svg></button><textarea hidden aria-label='" . esc_attr__( 'Code to copy', 'aegis' ) . "'>$escaped</textarea></div>"
 			);
 			$div  = DOM::get_element( 'div', $tool );
 
@@ -343,7 +343,7 @@ SVG;
 
 		// Inject the copy button HTML into the code block element.
 		if ( $copy ) {
-			$copy_dom = DOM::create( "<div class='copy-to-clipboard'><span >$copied</span><button type='button' class='click-to-copy-button' title='" . esc_attr( wp_strip_all_tags( $label ) ) . "' aria-label='" . esc_attr( wp_strip_all_tags( $label ) ) . "'>$svg</button><textarea>$escaped</textarea></div>" );
+			$copy_dom = DOM::create( "<div class='copy-to-clipboard'><span >$copied</span><button type='button' class='click-to-copy-button' title='" . esc_attr( wp_strip_all_tags( $label ) ) . "' aria-label='" . esc_attr( wp_strip_all_tags( $label ) ) . "'>$svg</button><textarea hidden aria-label='" . esc_attr__( 'Code to copy', 'aegis' ) . "'>$escaped</textarea></div>" );
 			$div      = DOM::get_element( 'div', $copy_dom );
 
 			if ( $div ) {

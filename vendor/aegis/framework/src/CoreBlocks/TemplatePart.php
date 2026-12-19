@@ -49,12 +49,6 @@ class TemplatePart implements Renderable {
 		$found     = false;
 
 		while ( $processor->next_tag() ) {
-			$class = (string) $processor->get_attribute( 'class' );
-
-			if ( str_contains( $class, 'skip-link' ) ) {
-				continue;
-			}
-
 			$found = true;
 			break;
 		}

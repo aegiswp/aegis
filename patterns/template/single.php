@@ -19,7 +19,7 @@
 	<div class="wp-block-group"
 		style="padding-top:var(--wp--preset--spacing--xxs);padding-bottom:var(--wp--preset--spacing--xs);text-decoration:none">
 		<!-- wp:avatar {"size":32,"isLink":true,"style":{"border":{"radius":"99px"}}} /-->
-		<!-- wp:post-author {"showAvatar":false,"showBio":false,"byline":"","isLink":true,"linkTarget":"_blank"} /-->
+		<!-- wp:post-author {"showAvatar":false,"showBio":false,"byline":"","isLink":true} /-->
 		<!-- wp:paragraph -->
 		<p>·</p>
 		<!-- /wp:paragraph -->

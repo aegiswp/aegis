@@ -5,12 +5,10 @@
  * Categories: template
  * Template Types: page
  * Inserter: false
- * Description: Minimal page shell with skip link and main landmark. Authors should supply exactly one h1 in post content.
+ * Description: Minimal page shell with a main landmark. Authors should supply exactly one h1 in post content.
  * Viewport Width: 1280
  */
 ?>
-<!-- wp:pattern {"slug":"utility-skip-to-content"} /-->
-
 <!-- wp:group {"tagName":"main","anchor":"main","align":"full","className":"site-main","layout":{"type":"default"},"metadata":{"name":"Main"}} -->
 <main id="main" class="wp-block-group alignfull site-main">
 	<!-- wp:post-content {"layout":{"type":"default"}} /-->

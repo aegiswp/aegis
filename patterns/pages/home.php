@@ -21,10 +21,10 @@
  <div class="wp-block-group">
  <!-- wp:icon {"icon":"social/aegis","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-1.5 -1.5 27 27\" fill=\"currentColor\" role=\"img\" aria-labelledby=\"icon-hero-aegis\" data-icon=\"social-aegis\" style=\"min-width:120px;height:120px\"><title id=\"icon-hero-aegis\">Aegis Icon</title><path d=\"M10.06 7.75 L12.02 3.87 L13.95 7.72 L16.65 9.29 L12.03 0 L7.34 9.3 L10.06 7.75 Z M18.37 12.72 L18.2 12.36 L15.5 10.79 L17.02 13.68 L20.05 18.61 L12.02 15.17 L3.98 18.62 L6.96 13.68 L8.39 10.81 L5.67 12.39 L5.5 12.71 L0 22.87 L12.01 16.87 L24 22.94 L18.37 12.72 Z\" fill=\"currentColor\" stroke=\"none\" fill-rule=\"evenodd\"></path></svg>","style":{"dimensions":{"width":"120px"}}} /-->
 
- <!-- wp:heading {"textAlign":"center","style":{"spacing":{"padding":{"top":"var:preset|spacing|xs"}}},"fontSize":"44"} -->
- <h2 class="wp-block-heading has-text-align-center has-44-font-size"
+ <!-- wp:heading {"textAlign":"center","level":1,"style":{"spacing":{"padding":{"top":"var:preset|spacing|xs"}}},"fontSize":"44"} -->
+ <h1 class="wp-block-heading has-text-align-center has-44-font-size"
  style="padding-top:var(--wp--preset--spacing--xs)"><?php echo esc_html__( 'Native Block Framework', 'aegis' ); ?>
- </h2>
+ </h1>
  <!-- /wp:heading -->
 
  <!-- wp:paragraph {"align":"center","fontSize":"18"} -->
@@ -41,7 +41,7 @@
 
  <!-- wp:button {"backgroundColor":"neutral-800","onclick":"","size":"large","iconSet":"wordpress","iconName":"pages","iconSize":"15px","iconPosition":"end","iconSvgString":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" role=\"img\" aria-labelledby=\"icon-696222c2e1e7c\" data-icon=\"wordpress-pages\" width=\"24\" height=\"24\" fill=\"currentColor\"><title id=\"icon-696222c2e1e7c\">Pages Icon</title><path d=\"M7 13.8h6v-1.5H7v1.5zM18 16V4c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2zM5.5 16V4c0-.3.2-.5.5-.5h10c.3 0 .5.2.5.5v12c0 .3-.2.5-.5.5H6c-.3 0-.5-.2-.5-.5zM7 10.5h8V9H7v1.5zm0-3.3h8V5.8H7v1.4zM20.2 6v13c0 .7-.6 1.2-1.2 1.2H8v1.5h11c1.5 0 2.7-1.2 2.7-2.8V6h-1.5z\"></path></svg>"} -->
  <div class="wp-block-button"><a class="wp-block-button__link has-neutral-800-background-color has-background wp-element-button"
- href="https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/" target="_blank"
+ href="https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/"
  rel="noreferrer noopener nofollow"><?php echo esc_html__( 'Read Docs', 'aegis' ); ?></a></div>
  <!-- /wp:button -->
  </div>
@@ -1686,7 +1686,7 @@
  <p class="has-text-align-center has-14-font-size"
  style="margin-top:var(--wp--preset--spacing--lg);text-decoration:none"><?php echo esc_html__( 'Question not answered above?', 'aegis' ); ?> <a
  href="https://www.atmostfear-entertainment.com/contact/" data-type="link"
- data-id="https://www.atmostfear-entertainment.com/contact/" target="_blank"
+ data-id="https://www.atmostfear-entertainment.com/contact/"
  rel="noreferrer noopener nofollow"><?php echo esc_html__( 'Contact us →', 'aegis' ); ?></a></p>
  <!-- /wp:paragraph -->
  </div>

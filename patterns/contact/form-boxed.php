@@ -28,7 +28,7 @@
 			<label for="contact-form-boxed-message"><?php echo esc_html__( 'Message', 'aegis' ); ?></label>
 			<textarea id="contact-form-boxed-message" name="message" rows="6" required></textarea>
 			<div class="wp-block-buttons is-layout-flex">
-				<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html__( 'Send', 'aegis' ); ?></a></div>
+				<div class="wp-block-button has-custom-width wp-block-button__width-100"><button type="submit" class="wp-block-button__link wp-element-button"><?php echo esc_html__( 'Send', 'aegis' ); ?></button></div>
 			</div>
 		</form>
 		<!-- /wp:html -->

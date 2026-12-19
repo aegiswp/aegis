@@ -8,7 +8,7 @@
  *
  * Enhancements over the default:
  * - Always renders featured image in rectangular (above-title) layout
- * - Adds Article schema.org structured data
+ * - Can add Article schema.org structured data (off by default)
  * - Reorders content: image → title → date → excerpt → terms → footer
  * - Cleaner footer with site icon + name (no WP logo fallback)
  *
@@ -119,47 +119,65 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 
 	<?php
-	$aegis_embed_schema = array(
-		'@context'      => 'https://schema.org',
-		'@type'         => 'Article',
-		'headline'      => get_the_title(),
-		'url'           => get_permalink(),
-		'datePublished' => get_the_date( DATE_W3C ),
-		'dateModified'  => get_the_modified_date( DATE_W3C ),
-		'author'        => array(
-			'@type' => 'Person',
-			'name'  => get_the_author(),
-		),
-		'publisher'     => array(
-			'@type' => 'Organization',
-			'name'  => get_bloginfo( 'name' ),
-		),
-	);
+	/**
+	 * Filters whether the embed view prints Article structured data.
+	 *
+	 * Off by default, because SEO plugins describe the post already. It stays off
+	 * while Yoast SEO, Rank Math or SEOPress is active.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param bool $print Whether to print the data. Default false.
+	 * @return bool
+	 */
+	$aegis_embed_print_schema = apply_filters( 'aegis_embed_article_schema', false )
+		&& ! defined( 'WPSEO_VERSION' )
+		&& ! defined( 'RANK_MATH_VERSION' )
+		&& ! defined( 'SEOPRESS_VERSION' );
 
-	if ( $thumbnail_id ) {
-		$aegis_embed_thumb_url = wp_get_attachment_image_url( $thumbnail_id, 'full' );
-
-		if ( $aegis_embed_thumb_url ) {
-			$aegis_embed_schema['image'] = $aegis_embed_thumb_url;
-		}
-	}
-
-	$aegis_embed_excerpt = get_the_excerpt();
-
-	if ( $aegis_embed_excerpt ) {
-		$aegis_embed_schema['description'] = wp_strip_all_tags( $aegis_embed_excerpt );
-	}
-
-	$site_icon = get_site_icon_url( 512 );
-
-	if ( $site_icon ) {
-		$aegis_embed_schema['publisher']['logo'] = array(
-			'@type' => 'ImageObject',
-			'url'   => $site_icon,
+	if ( $aegis_embed_print_schema ) :
+		$aegis_embed_schema = array(
+			'@context'      => 'https://schema.org',
+			'@type'         => 'Article',
+			'headline'      => get_the_title(),
+			'url'           => get_permalink(),
+			'datePublished' => get_the_date( DATE_W3C ),
+			'dateModified'  => get_the_modified_date( DATE_W3C ),
+			'author'        => array(
+				'@type' => 'Person',
+				'name'  => get_the_author(),
+			),
+			'publisher'     => array(
+				'@type' => 'Organization',
+				'name'  => get_bloginfo( 'name' ),
+			),
 		);
-	}
-	?>
-	<script type="application/ld+json"><?php echo wp_json_encode( $aegis_embed_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
+
+		if ( $thumbnail_id ) {
+			$aegis_embed_thumb_url = wp_get_attachment_image_url( $thumbnail_id, 'full' );
+
+			if ( $aegis_embed_thumb_url ) {
+				$aegis_embed_schema['image'] = $aegis_embed_thumb_url;
+			}
+		}
+
+		$aegis_embed_excerpt = get_the_excerpt();
+
+		if ( $aegis_embed_excerpt ) {
+			$aegis_embed_schema['description'] = wp_strip_all_tags( $aegis_embed_excerpt );
+		}
+
+		$site_icon = get_site_icon_url( 512 );
+
+		if ( $site_icon ) {
+			$aegis_embed_schema['publisher']['logo'] = array(
+				'@type' => 'ImageObject',
+				'url'   => $site_icon,
+			);
+		}
+		?>
+		<script type="application/ld+json"><?php echo wp_json_encode( $aegis_embed_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
+	<?php endif; ?>
 
 </div>
 <?php

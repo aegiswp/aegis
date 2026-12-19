@@ -10,8 +10,8 @@
 ?>
 
 <!-- wp:group {"metadata":{"categories":["testimonial"],"patternName":"testimonial-quote-large","name":"Testimonial Quote Large"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"backgroundColor":"neutral-50","layout":{"type":"constrained","contentSize":"800px"}} -->
-<div class="wp-block-group alignfull has-neutral-50-background-color has-background" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)"><!-- wp:paragraph {"align":"center","className":"is-style-heading","textColor":"primary-300","fontSize":"60"} -->
-	<p class="aligncenter has-text-align-center is-style-heading has-primary-300-color has-text-color has-60-font-size aligncenter"><?php echo esc_html__( "\u{201C}", 'aegis' ); ?></p>
+<div class="wp-block-group alignfull has-neutral-50-background-color has-background" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)"><!-- wp:paragraph {"align":"center","className":"is-style-heading","textColor":"primary-500","fontSize":"60"} -->
+	<p class="aligncenter has-text-align-center is-style-heading has-primary-500-color has-text-color has-60-font-size aligncenter"><?php echo esc_html__( "\u{201C}", 'aegis' ); ?></p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph {"align":"center","style":{"typography":{"lineHeight":"1.6"}},"fontSize":"28"} -->

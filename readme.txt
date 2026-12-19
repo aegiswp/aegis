@@ -42,7 +42,11 @@ No. Aegis provides accessibility-ready infrastructure (skip links, landmarks, fo
 
 = Does the Blank template include a skip link? =
 
-Yes. Templates with a header get an injected skip link. The Blank template has no header, so it includes the Skip to Content pattern and a `<main id="main">` landmark around post content. Authors should supply exactly one `<h1>` in the page content on Blank and Page No Title templates.
+Yes. WordPress adds a skip link to every template with a main area, and the Blank template has a `<main id="main">` landmark around post content. Authors should supply exactly one `<h1>` in the page content on Blank and Page No Title templates.
+
+== Accessibility ==
+
+Aegis aims at WCAG 2.2 Level AA and follows the WordPress.org accessibility-ready requirements: a skip link, labelled landmarks and form fields, keyboard operation, visible focus, underlined links in text, reflow down to 320px and respect for the reduced motion setting. Editors remain responsible for their own content, such as alt text, heading order, link wording and custom colours. Report an accessibility problem at https://github.com/aegiswp/aegis/issues.
 
 == Screenshots ==
 
