@@ -318,7 +318,7 @@ Aegis is a comprehensive Full Site Editing (FSE) theme that extends the capabili
 
 ### Content & Design Tools
 
-**SVG Icon System**: Use the WordPress **Icon** block (`core/icon`). Aegis registers custom collections with the Core Icon library (WordPress 7.1+) and does not duplicate Core glyphs. There is no Image Icon variation. Migrate leftover Image icons with `wp aegis migrate-icons` (Studio: `studio wp aegis migrate-icons`).
+**SVG Icon System**: Use the WordPress **Icon** block (`core/icon`). Aegis registers custom collections with the Core Icon library (WordPress 7.1+) and does not duplicate Core glyphs. There is no Image Icon variation. Image icons from earlier versions still display.
 
 **Variable Font Library**: Access a curated collection of popular variable Google Fonts, with fonts conditionally loaded based on selections made in Site Editor > Styles. This ensures optimal typography without unnecessary asset bloat.
 

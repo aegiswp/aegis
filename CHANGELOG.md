@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- The `wp aegis migrate-icons` command. Old Image icons and `aegis/{set}/{name}` icon names still display without it.
 - The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks. Aegis Dash 1.1.0 or newer provides them under the same names, so existing content is unchanged when it is active. **Sites that use these blocks need Aegis Dash before updating.**
 - The four Related Posts patterns. Aegis Dash provides them under the same slugs.
 

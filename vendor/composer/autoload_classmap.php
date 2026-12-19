@@ -115,7 +115,6 @@ return array(
     'Aegis\\Framework\\DesignSystem\\SystemFonts' => $vendorDir . '/aegis/framework/src/DesignSystem/SystemFonts.php',
     'Aegis\\Framework\\DesignSystem\\TemplatePatternExpander' => $vendorDir . '/aegis/framework/src/DesignSystem/TemplatePatternExpander.php',
     'Aegis\\Framework\\DesignSystem\\Templates' => $vendorDir . '/aegis/framework/src/DesignSystem/Templates.php',
-    'Aegis\\Framework\\Icons\\IconCli' => $vendorDir . '/aegis/framework/src/Icons/IconCli.php',
     'Aegis\\Framework\\Icons\\IconFeatures' => $vendorDir . '/aegis/framework/src/Icons/IconFeatures.php',
     'Aegis\\Framework\\Icons\\IconMigrationMapper' => $vendorDir . '/aegis/framework/src/Icons/IconMigrationMapper.php',
     'Aegis\\Framework\\Icons\\Library' => $vendorDir . '/aegis/framework/src/Icons/Library.php',

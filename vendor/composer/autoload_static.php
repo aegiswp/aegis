@@ -180,7 +180,6 @@ class ComposerStaticInitbb2b041c8729e310010fb8540dd43d49
         'Aegis\\Framework\\DesignSystem\\SystemFonts' => __DIR__ . '/..' . '/aegis/framework/src/DesignSystem/SystemFonts.php',
         'Aegis\\Framework\\DesignSystem\\TemplatePatternExpander' => __DIR__ . '/..' . '/aegis/framework/src/DesignSystem/TemplatePatternExpander.php',
         'Aegis\\Framework\\DesignSystem\\Templates' => __DIR__ . '/..' . '/aegis/framework/src/DesignSystem/Templates.php',
-        'Aegis\\Framework\\Icons\\IconCli' => __DIR__ . '/..' . '/aegis/framework/src/Icons/IconCli.php',
         'Aegis\\Framework\\Icons\\IconFeatures' => __DIR__ . '/..' . '/aegis/framework/src/Icons/IconFeatures.php',
         'Aegis\\Framework\\Icons\\IconMigrationMapper' => __DIR__ . '/..' . '/aegis/framework/src/Icons/IconMigrationMapper.php',
         'Aegis\\Framework\\Icons\\Library' => __DIR__ . '/..' . '/aegis/framework/src/Icons/Library.php',

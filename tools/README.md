@@ -26,7 +26,6 @@ Utility scripts for building, translating, and auditing the Aegis theme. Maintai
 npm run audit-patterns
 npm run audit-patterns:studio   # WordPress Studio sites
 npm run translate               # Regenerate theme languages/aegis.pot (not the plugin catalog)
-studio wp aegis migrate-icons   # Legacy Image Icon / aegis/{set}/{name} → core/icon
 composer test:wpaudit           # Run WPAudit unit tests
 ```
 

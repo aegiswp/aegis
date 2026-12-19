@@ -117,7 +117,6 @@ class ServiceProvider implements Registerable
 		Icons\RestIconsMerge::class,
 		Icons\RestIconsList::class,
 		Icons\Library::class,
-		Icons\IconCli::class,
 		CoreBlocks\Image::class,
 		CoreBlocks\ImageLightbox::class,
 		CoreBlocks\ListBlock::class,

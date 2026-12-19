@@ -11,34 +11,25 @@ declare( strict_types=1 );
 namespace Aegis\Framework\Icons;
 
 use Aegis\Icons\Icon;
-use Aegis\Icons\IconRegistryId;
 use Aegis\Icons\IconSets;
 use Aegis\Icons\IconSupport;
 use function array_filter;
 use function explode;
-use function file_get_contents;
 use function implode;
 use function in_array;
 use function is_array;
-use function is_dir;
 use function is_string;
-use function json_decode;
 use function preg_match;
 use function preg_replace_callback;
 use function str_contains;
-use function str_ends_with;
 use function strlen;
-use function strpos;
 use function strtolower;
-use function strip_tags;
-use function stripslashes;
 use function substr;
-use function substr_replace;
 use function trim;
 use function usort;
 
 /**
- * Single source of truth for icon block migration (PHP CLI + editor transform rules).
+ * Single source of truth for icon block migration (render filters + editor transform rules).
  */
 class IconMigrationMapper {
 
@@ -167,118 +158,6 @@ class IconMigrationMapper {
 	}
 
 	/**
-	 * Restores truncated `wordpress/` icon ids using the following heading label.
-	 *
-	 * @param array<string, array{icon: string, width?: string}> $heading_map Lowercased heading => icon data.
-	 */
-	public static function restore_empty_icon_ids( string $content, array $heading_map ): string {
-		$search = '<!-- wp:icon {"icon":"wordpress/"} /-->';
-
-		if ( ! str_contains( $content, $search ) || $heading_map === [] ) {
-			return $content;
-		}
-
-		$offset = 0;
-
-		while ( ( $pos = strpos( $content, $search, $offset ) ) !== false ) {
-			$after   = substr( $content, $pos + strlen( $search ), 2000 );
-			$label   = self::extract_following_label( $after );
-			$key     = strtolower( $label );
-			$icon_id = $heading_map[ $key ]['icon'] ?? '';
-			$width   = $heading_map[ $key ]['width'] ?? '';
-
-			if ( $icon_id === '' || str_ends_with( $icon_id, '/' ) ) {
-				$offset = $pos + strlen( $search );
-				continue;
-			}
-
-			$attrs = [ 'icon' => $icon_id ];
-
-			if ( $width !== '' ) {
-				$attrs['style'] = [ 'dimensions' => [ 'width' => $width ] ];
-			}
-
-			$encoded = wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ?: '{"icon":"' . $icon_id . '"}';
-			$open    = '<!-- wp:icon ' . $encoded . ' /-->';
-			$content = substr_replace( $content, $open, $pos, strlen( $search ) );
-			$offset  = $pos + strlen( $open );
-		}
-
-		return $content;
-	}
-
-	/**
-	 * Builds heading-label => icon id map from pattern PHP sources.
-	 *
-	 * @return array<string, array{icon: string, width?: string}>
-	 */
-	public static function heading_icon_map_from_patterns( string $patterns_dir ): array {
-		$map = [];
-
-		if ( ! is_dir( $patterns_dir ) ) {
-			return $map;
-		}
-
-		$iterator = new \RecursiveIteratorIterator(
-			new \RecursiveDirectoryIterator( $patterns_dir, \FilesystemIterator::SKIP_DOTS )
-		);
-
-		foreach ( $iterator as $file ) {
-			if ( ! $file instanceof \SplFileInfo || strtolower( $file->getExtension() ) !== 'php' ) {
-				continue;
-			}
-
-			$source = (string) file_get_contents( $file->getPathname() );
-			$search = '<!-- wp:icon ';
-			$offset = 0;
-
-			while ( ( $pos = strpos( $source, $search, $offset ) ) !== false ) {
-				$json_start = strpos( $source, '{', $pos + strlen( $search ) );
-
-				if ( $json_start === false ) {
-					break;
-				}
-
-				$end = self::find_json_object_end( $source, $json_start );
-
-				if ( $end === null ) {
-					break;
-				}
-
-				$attrs = json_decode( substr( $source, $json_start, $end - $json_start + 1 ), true );
-				$icon  = is_array( $attrs ) ? (string) ( $attrs['icon'] ?? '' ) : '';
-				$width = is_array( $attrs ) ? (string) ( $attrs['style']['dimensions']['width'] ?? '' ) : '';
-
-				$tag_end = $end + 1;
-				$tail    = substr( $source, $tag_end );
-
-				if ( preg_match( '/^\s*\/-->/', $tail, $self_closing ) === 1 ) {
-					$tag_end += strlen( $self_closing[0] );
-				} elseif ( preg_match( '/^\s*-->/', $tail, $open_match ) === 1 ) {
-					$tag_end += strlen( $open_match[0] );
-				}
-
-				$label = self::extract_following_label( substr( $source, $tag_end, 2000 ) );
-				$key   = strtolower( $label );
-
-				if ( $icon !== '' && ! str_ends_with( $icon, '/' ) && $key !== '' && ! isset( $map[ $key ] ) ) {
-					$entry = [ 'icon' => IconRegistryId::canonical( $icon ) ];
-
-					if ( $width !== '' ) {
-						$entry['width'] = $width;
-					}
-
-					$map[ $key ] = $entry;
-				}
-
-				$offset = $tag_end;
-			}
-		}
-
-		return $map;
-	}
-
-	/**
 	 * Export mapping rules for the block editor (JSON-friendly).
 	 *
 	 * @return array<string, mixed>
@@ -287,81 +166,6 @@ class IconMigrationMapper {
 		return [
 			'coreManifestSlugs' => array_keys( IconSupport::core_slugs() ),
 		];
-	}
-
-	/**
-	 * Migrates block comments in post content or pattern source.
-	 */
-	public static function migrate_block_comments( string $content ): string {
-		$content = self::migrate_icon_attribute_ids( $content );
-
-		$search  = '<!-- wp:image ';
-		$offset  = 0;
-		$length  = strlen( $search );
-
-		while ( ( $pos = strpos( $content, $search, $offset ) ) !== false ) {
-			$json_start = strpos( $content, '{', $pos + $length );
-
-			if ( $json_start === false ) {
-				break;
-			}
-
-			$end = self::find_json_object_end( $content, $json_start );
-
-			if ( $end === null ) {
-				break;
-			}
-
-			$json  = substr( $content, $json_start, $end - $json_start + 1 );
-			$attrs = json_decode( $json, true );
-
-			if ( is_array( $attrs ) && self::is_legacy_image_icon( $attrs ) ) {
-				$mapped  = self::map_image_icon_to_core_icon( $attrs );
-				$encoded = wp_json_encode( $mapped, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ?: '{}';
-				$open    = '<!-- wp:icon ' . $encoded . ' /-->';
-				$tag_end = $end + 1;
-				$tail    = substr( $content, $tag_end );
-
-				if ( preg_match( '/^\s*\/-->/', $tail, $self_closing_match ) === 1 ) {
-					$tag_end += strlen( $self_closing_match[0] );
-				} elseif ( preg_match( '/^\s*-->/', $tail, $open_match ) === 1 ) {
-					$tag_end += strlen( $open_match[0] );
-					$close_pos = strpos( $content, '<!-- /wp:image -->', $tag_end );
-
-					if ( $close_pos !== false ) {
-						$tag_end = $close_pos + strlen( '<!-- /wp:image -->' );
-					}
-				}
-
-				$content = substr_replace( $content, $open, $pos, $tag_end - $pos );
-				$offset  = $pos + strlen( $open );
-
-				continue;
-			}
-
-			$offset = $end + 1;
-		}
-
-		return self::normalize_icon_ids_in_content( $content );
-	}
-
-	/**
-	 * Rewrites legacy `aegis/{set}/{name}` core/icon ids to library ids.
-	 */
-	private static function migrate_icon_attribute_ids( string $content ): string {
-		if ( ! str_contains( $content, '"icon":"aegis/' ) && ! str_contains( $content, '"icon": "aegis/' ) ) {
-			return $content;
-		}
-
-		$updated = preg_replace_callback(
-			'/"icon"\s*:\s*"aegis\/([a-z0-9_-]+)\/([a-z0-9_-]+)"/',
-			static function ( array $matches ): string {
-				return '"icon":"' . Icon::to_registry_id( $matches[1], $matches[2] ) . '"';
-			},
-			$content
-		);
-
-		return is_string( $updated ) ? $updated : $content;
 	}
 
 	private static function strip_icon_variation_classes( string $class_name ): string {
@@ -444,73 +248,5 @@ class IconMigrationMapper {
 		}
 
 		return [ 'set' => IconSets::WORDPRESS, 'name' => $data_icon ];
-	}
-
-	private static function extract_following_label( string $after ): string {
-		$after = preg_replace( '/^\s*(?:<!-- wp:icon \{[^}]*\} \/?-->\s*)+/', '', $after ) ?? $after;
-
-		if ( preg_match( "/esc_html__\(\s*'((?:\\\\'|[^'])*)'/", $after, $matches ) === 1 ) {
-			return trim( stripslashes( $matches[1] ) );
-		}
-
-		if ( preg_match( '/<h[1-6][^>]*>(.*?)<\/h[1-6]>/is', $after, $matches ) === 1 ) {
-			$label = self::plain_text( $matches[1] );
-
-			if ( $label !== '' ) {
-				return $label;
-			}
-		}
-
-		if ( preg_match( '/<p[^>]*>(.*?)<\/p>/is', $after, $matches ) === 1 ) {
-			return self::plain_text( $matches[1] );
-		}
-
-		return '';
-	}
-
-	private static function plain_text( string $html ): string {
-		$text = html_entity_decode( strip_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-
-		return trim( preg_replace( '/\s+/', ' ', $text ) ?? $text );
-	}
-
-	private static function find_json_object_end( string $content, int $json_start ): ?int {
-		$depth  = 0;
-		$in_str = false;
-		$escape = false;
-		$max    = strlen( $content );
-
-		for ( $i = $json_start; $i < $max; $i++ ) {
-			$char = $content[ $i ];
-
-			if ( $in_str ) {
-				if ( $escape ) {
-					$escape = false;
-				} elseif ( $char === '\\' ) {
-					$escape = true;
-				} elseif ( $char === '"' ) {
-					$in_str = false;
-				}
-
-				continue;
-			}
-
-			if ( $char === '"' ) {
-				$in_str = true;
-				continue;
-			}
-
-			if ( $char === '{' ) {
-				++$depth;
-			} elseif ( $char === '}' ) {
-				--$depth;
-
-				if ( $depth === 0 ) {
-					return $i;
-				}
-			}
-		}
-
-		return null;
 	}
 }

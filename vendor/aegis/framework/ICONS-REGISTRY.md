@@ -60,13 +60,8 @@ Pro directories are merged via `Aegis\Icons\Icon::FILTER` in `plugins/aegis-pro/
 - `RestIconsMerge::merge_aegis_icons` is skipped on WP 7.1+ (`wp_register_icon` exists). On WP 7.0 it still appends Aegis sets to `GET /wp/v2/icons` via `?full=1`.
 - Editor extras: `public/js/icon-block-editor.js` (link, custom SVG, gallery, gradient). `mapToCoreIcon` emits `{set}/{name}`, not `aegis/{set}/{name}`.
 
-## Migration
+## Older content
 
-```text
-wp aegis migrate-icons
-studio wp aegis migrate-icons --dry-run
-```
-
-Converts leftover Image icons (`is-style-icon`) and legacy `aegis/{set}/{name}` ids across all post types and `widget_block`. Mapper + CLI + editor transform are import tools, not a second renderer.
+Image icons (`is-style-icon`) render as `core/icon` blocks, and `aegis/{set}/{name}` ids still resolve. `IconMigrationMapper` and the editor transform are not a second renderer.
 
 Button/tab `iconSet` / `iconName` attributes are unchanged.

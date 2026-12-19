@@ -192,10 +192,6 @@ final class IconsTest extends TestCase {
 			'<!-- wp:icon {"icon":"core/plus"} /--><!-- wp:icon {"icon":"wordpress/nope"} /--><!-- wp:icon {"icon":"wordpress/"} /-->',
 			IconMigrationMapper::normalize_icon_ids_in_content( $content )
 		);
-		$this->assertSame(
-			'<!-- wp:icon {"icon":"core/plus"} /-->',
-			IconMigrationMapper::migrate_block_comments( '<!-- wp:icon {"icon":"aegis/wordpress/plus"} /-->' )
-		);
 	}
 
 	public function test_migration_mapper_resolves_legacy_image_attributes(): void {
@@ -209,10 +205,6 @@ final class IconsTest extends TestCase {
 			IconMigrationMapper::map_image_icon_to_core_icon( [ 'iconName' => 'plus' ] )
 		);
 		$this->assertSame( [], IconMigrationMapper::map_image_icon_to_core_icon( [ 'iconSet' => 'social' ] ) );
-		$this->assertSame(
-			'<!-- wp:icon {"icon":"social/x"} /-->',
-			IconMigrationMapper::migrate_block_comments( '<!-- wp:icon {"icon":"aegis/social/x"} /-->' )
-		);
 	}
 
 	public function test_migration_mapper_keeps_the_whole_style_beside_a_custom_colour(): void {
@@ -228,28 +220,6 @@ final class IconsTest extends TestCase {
 		$this->assertSame(
 			[ 'color' => [ 'text' => '#000' ], 'dimensions' => [ 'width' => '48px' ] ],
 			$mapped['style']
-		);
-	}
-
-	public function test_heading_icon_map_canonicalises_icon_ids_and_maps_unparsable_ids_to_the_wordpress_set(): void {
-		$this->put(
-			'patterns/a.php',
-			'<!-- wp:icon {"icon":"foo"} /--><h3>One</h3>'
-			. '<!-- wp:icon {"icon":"aegis/social/x"} /--><h3>Two</h3>'
-			. '<!-- wp:icon {"icon":"core/plus","style":{"dimensions":{"width":"2em"}}} /--><h3>Three</h3>'
-			. '<!-- wp:icon {"icon":"wordpress/star"} /--><h3>Four</h3>'
-			. '<!-- wp:icon {"icon":"a/b/c/d"} /--><h3>Five</h3>'
-		);
-
-		$this->assertSame(
-			[
-				'one'   => [ 'icon' => 'wordpress/' ],
-				'two'   => [ 'icon' => 'social/x' ],
-				'three' => [ 'icon' => 'wordpress/plus', 'width' => '2em' ],
-				'four'  => [ 'icon' => 'wordpress/star' ],
-				'five'  => [ 'icon' => 'wordpress/' ],
-			],
-			IconMigrationMapper::heading_icon_map_from_patterns( $this->tmp . '/patterns' )
 		);
 	}
 
