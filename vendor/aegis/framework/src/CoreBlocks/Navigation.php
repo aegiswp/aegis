@@ -173,7 +173,7 @@ class Navigation implements Renderable, Scriptable, Styleable {
 	}
 
 	/**
-	 * Registers the slide-through submenu script for the overlay menu.
+	 * Registers the submenu scripts: the slide-through overlay menu and Escape dismissal.
 	 *
 	 * In the overlay (mobile) menu, submenus start closed. Tapping a parent
 	 * item slides in a panel with its sub-items and a Back button.
@@ -183,6 +183,7 @@ class Navigation implements Renderable, Scriptable, Styleable {
 	 * @param Scripts $scripts The Scripts service instance.
 	 */
 	public function scripts( Scripts $scripts ): void {
+		$scripts->add_file( 'navigation-dismiss.js', [ 'wp-block-navigation__submenu-container' ] );
 		$scripts->add_file( 'navigation-drilldown.js', [ 'wp-block-navigation__submenu-container' ] );
 		$scripts->add_data(
 			'navDrilldown',
