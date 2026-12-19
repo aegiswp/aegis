@@ -39,7 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Higher contrast for the quote mark in the large quote pattern, and a label on the hidden field of the copy button.
 - Saved icons that WordPress 7.2 renamed, such as the close icon, show in the editor again instead of a placeholder box.
 - Eleven payment icons keep all their parts when printed with `wp_get_icon()`.
-- The editor no longer logs a warning about the deprecated `ButtonGroup` component on WordPress 7.2.
+- The editor no longer logs a warning about the deprecated `ButtonGroup` component on WordPress 7.2, and selecting a Button block no longer logs one about toolbar controls.
 - A block's hover filter now applies when the block also has a normal filter.
 - The Grid, Display, Image and Position panels no longer disappear when WordPress's Responsive styles editing is on.
 - Zero padding, margin and z-index set on blocks now apply on the live site, as they do in the editor.
