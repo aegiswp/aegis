@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T09:32:22+00:00\n"
+"POT-Creation-Date: 2026-12-19T12:56:15+00:00\n"
 "Project-Id-Version: Aegis 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aegis\n"
 "X-Domain: aegis\n"
@@ -87,12 +87,12 @@ msgstr ""
 msgid "Aegis %s icons."
 msgstr ""
 
-#: vendor/aegis/framework/src/CoreBlocks/Navigation.php:190
+#: vendor/aegis/framework/src/CoreBlocks/Navigation.php:191
 msgid "Back"
 msgstr ""
 
 #. translators: %s: Parent menu item label.
-#: vendor/aegis/framework/src/CoreBlocks/Navigation.php:192
+#: vendor/aegis/framework/src/CoreBlocks/Navigation.php:193
 #, php-format
 msgid "Show %s submenu"
 msgstr ""
@@ -8668,7 +8668,7 @@ msgid "Sorry, you are not allowed to install plugins on this site."
 msgstr ""
 
 #: src/Admin/CompanionGitHubInstaller.php:113
-#: src/Admin/CompanionNotice.php:350
+#: src/Admin/CompanionNotice.php:374
 msgid "Install Aegis Dash"
 msgstr ""
 
@@ -8704,7 +8704,7 @@ msgstr ""
 msgid "Go to Plugins"
 msgstr ""
 
-#: src/Admin/CompanionNotice.php:347
+#: src/Admin/CompanionNotice.php:371
 msgid "Activate Aegis Dash"
 msgstr ""
 
