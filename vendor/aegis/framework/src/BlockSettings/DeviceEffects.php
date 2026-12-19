@@ -47,6 +47,11 @@ class DeviceEffects implements Renderable, Styleable {
 	 * @return string
 	 */
 	public function render( string $block_content, array $block, WP_Block $instance ): string {
+		// A filter or transform on the nav would trap its fixed overlay menu.
+		if ( 'core/navigation' === ( $block['blockName'] ?? '' ) ) {
+			return $block_content;
+		}
+
 		$style   = $block['attrs']['style'] ?? [];
 		$classes = [];
 		$vars    = [];
@@ -197,13 +202,16 @@ class DeviceEffects implements Renderable, Styleable {
 	private static function functions( array $values, array $units ): string {
 		$css = [];
 
-		foreach ( $values as $key => $value ) {
+		// Function order changes a transform, so follow the fixed order the editor uses.
+		foreach ( array_keys( $units ) as $key ) {
+			$value = $values[ $key ] ?? '';
+
 			// Translate comes from a unit control, so its value already ends in a unit.
 			$valid = str_starts_with( (string) $key, 'translate' )
 				? preg_match( '/^-?(\d+|\d*\.\d+)(px|em|rem|%|vw|vh)?$/', (string) $value )
 				: is_numeric( $value );
 
-			if ( ! isset( $units[ $key ] ) || ! $valid ) {
+			if ( ! $valid ) {
 				continue;
 			}
 
