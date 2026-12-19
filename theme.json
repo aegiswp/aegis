@@ -1333,7 +1333,8 @@
       			"bottom": "var(--wp--preset--spacing--xs)",
       			"left": "var(--wp--preset--spacing--xs)"
       		}
-      	}
+      	},
+      	"css": "& .waveform-player [class*=waveform-]{--wfp-text-color:currentColor;--wfp-text-secondary-color:color-mix(in srgb, currentColor 65%, transparent)}"
       },
       "core/math": {
       	"spacing": {
@@ -1345,9 +1346,6 @@
       	"typography": {
       		"fontSize": "var(--wp--preset--font-size--18)"
       	}
-      },
-      "core/term-template": {
-      	"css": "& .wp-block-term-name a:focus-visible{outline:2px solid var(--wp--preset--color--primary-500);outline-offset:2px}"
       },
       "core/term-name": {
       	"typography": {
