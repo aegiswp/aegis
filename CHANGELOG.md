@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- With WordPress's Hover state selected, the Filter, Transform and Shadow controls now change the hover values instead of the default ones, and panels without hover values are hidden.
+- The arrow after the Aegis Pro links in the Button settings no longer shows as garbled characters.
 - Underlined text links lose the underline on hover, so hovering is visible without colour.
 - Demo links in two contact patterns and one hero pattern no longer point to missing page sections.
 - Navigation widgets print as navigation landmarks.
