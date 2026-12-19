@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Underlined text links lose the underline on hover, so hovering is visible without colour.
 - Demo links in two contact patterns and one hero pattern no longer point to missing page sections.
+- Navigation widgets print as navigation landmarks.
+- Keyboard focus stays on the dark mode toggle after switching.
+- The stand-alone dark mode toggle buttons have accessible names.
 - Comment lists keep their structure on pages where a Group block surrounds them.
 - Only one skip link is printed, the one from WordPress.
 - Links inside post and comment text are underlined.

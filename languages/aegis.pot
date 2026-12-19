@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T12:38:31+00:00\n"
+"POT-Creation-Date: 2026-12-19T09:00:45+00:00\n"
 "Project-Id-Version: Aegis 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aegis\n"
 "X-Domain: aegis\n"
@@ -287,7 +287,7 @@ msgstr ""
 
 #: vendor/aegis/framework/src/BlockSettings/QueryNoResults.php:416
 #: vendor/aegis/framework/public/js/query-enhancements-editor.js:866
-#: vendor/aegis/framework/public/js/visibility-toggles.js:519
+#: vendor/aegis/framework/public/js/visibility-toggles.js:527
 msgid "None"
 msgstr ""
 
@@ -2882,132 +2882,132 @@ msgstr ""
 msgid "Get in touch →"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:40
-#: patterns/faq/accordion.php:29
-#: patterns/faq/default.php:28
+#: patterns/faq/accordion-sidebar.php:42
+#: patterns/faq/accordion.php:31
+#: patterns/faq/default.php:30
 #: patterns/pages/home.php:1494
 msgid "What version of PHP do I need?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:42
-#: patterns/faq/accordion.php:31
-#: patterns/faq/default.php:30
+#: patterns/faq/accordion-sidebar.php:47
+#: patterns/faq/accordion.php:36
+#: patterns/faq/default.php:35
 #: patterns/pages/home.php:1496
 msgid "The framework requires PHP 7.4 as a baseline. For optimal velocity and ecosystem stability, we recommend deploying on PHP 8.3. While the core architecture natively supports up to 8.5, version 8.3 currently offers the safest compatibility balance for third-party extensions."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:49
-#: patterns/faq/default.php:37
+#: patterns/faq/accordion-sidebar.php:54
+#: patterns/faq/default.php:42
 msgid "How do I replace this default Homepage?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:51
-#: patterns/faq/default.php:39
+#: patterns/faq/accordion-sidebar.php:59
+#: patterns/faq/default.php:47
 msgid "This layout is the default Home template. To replace it with your own content, simply create a new Page, publish it, and assign it as your \"Homepage\" under Settings → Reading. Once your new Homepage is set, you should delete the front-page.php template file from the theme to prevent it from overriding your chosen page."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:58
-#: patterns/faq/accordion.php:48
-#: patterns/faq/default.php:46
+#: patterns/faq/accordion-sidebar.php:66
+#: patterns/faq/accordion.php:55
+#: patterns/faq/default.php:54
 #: patterns/pages/home.php:1514
 msgid "Where is the classic Customizer?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:60
-#: patterns/faq/accordion.php:50
-#: patterns/faq/default.php:48
+#: patterns/faq/accordion-sidebar.php:71
+#: patterns/faq/accordion.php:60
+#: patterns/faq/default.php:59
 #: patterns/pages/home.php:1516
 msgid "The Customizer has been retired in favor of the Site Editor (Appearance → Editor). This gives you total control over headers, footers, and page templates visually, without relying on legacy options."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:67
-#: patterns/faq/accordion.php:57
-#: patterns/faq/default.php:55
+#: patterns/faq/accordion-sidebar.php:78
+#: patterns/faq/accordion.php:67
+#: patterns/faq/default.php:66
 #: patterns/pages/home.php:1524
 msgid "How to change the site logo?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:69
-#: patterns/faq/accordion.php:59
-#: patterns/faq/default.php:57
+#: patterns/faq/accordion-sidebar.php:83
+#: patterns/faq/accordion.php:72
+#: patterns/faq/default.php:71
 #: patterns/pages/home.php:1526
 msgid "Access the Header template part within the Site Editor. Select the existing placeholder and replace it with a Site Logo, Image, or Inline SVG block. We recommend utilizing raw SVG for infinite scalability and dynamic color adaptation across dark mode."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:76
-#: patterns/faq/accordion.php:66
-#: patterns/faq/default.php:64
+#: patterns/faq/accordion-sidebar.php:90
+#: patterns/faq/accordion.php:79
+#: patterns/faq/default.php:78
 #: patterns/pages/home.php:1534
 msgid "How do I edit the navigation menu?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:78
-#: patterns/faq/accordion.php:68
-#: patterns/faq/default.php:66
+#: patterns/faq/accordion-sidebar.php:95
+#: patterns/faq/accordion.php:84
+#: patterns/faq/default.php:83
 #: patterns/pages/home.php:1536
 msgid "Menus are now managed via the Navigation Block. Click on the header area inside the Site Editor to add, remove, or reorder links directly on the canvas without leaving the design view."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:85
-#: patterns/faq/accordion.php:97
-#: patterns/faq/default.php:73
+#: patterns/faq/accordion-sidebar.php:102
+#: patterns/faq/accordion.php:119
+#: patterns/faq/default.php:90
 #: patterns/pages/home.php:1568
 msgid "How can I add animations to blocks?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:87
-#: patterns/faq/accordion.php:99
-#: patterns/faq/default.php:75
+#: patterns/faq/accordion-sidebar.php:107
+#: patterns/faq/accordion.php:124
+#: patterns/faq/default.php:95
 #: patterns/pages/home.php:1570
 msgid "Motion parameters are integrated directly into the block's settings panel. Within the Animation control group, you can define kinetic properties including the triggering Event (such as \"Enter\"), the Effect style, Easing curve, and precise timing curves for Duration and Delay without writing any code."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:94
-#: patterns/faq/accordion.php:106
-#: patterns/faq/default.php:82
+#: patterns/faq/accordion-sidebar.php:114
+#: patterns/faq/accordion.php:131
+#: patterns/faq/default.php:102
 #: patterns/pages/home.php:1578
 msgid "How do I create an FAQ accordion?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:96
-#: patterns/faq/accordion.php:108
-#: patterns/faq/default.php:84
+#: patterns/faq/accordion-sidebar.php:119
+#: patterns/faq/accordion.php:136
+#: patterns/faq/default.php:107
 #: patterns/pages/home.php:1580
 msgid "Deploy a pre-configured accordion instantly from the Patterns library, or construct one manually using the native List Block variation. By relying on standard core architecture rather than proprietary blocks, your content retains absolute portability across any future environment."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:103
-#: patterns/faq/default.php:95
+#: patterns/faq/accordion-sidebar.php:126
+#: patterns/faq/default.php:122
 #: patterns/pages/home.php:1592
 msgid "How can I display blog posts on the home page?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:105
-#: patterns/faq/default.php:97
+#: patterns/faq/accordion-sidebar.php:131
+#: patterns/faq/default.php:127
 #: patterns/pages/home.php:1594
 msgid "Inject dynamic content instantly by dragging a layout from the Blog Patterns library onto your canvas. Control the data stream using the Query Loop block, allowing you to filter categories and define display parameters with granular precision."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:112
-#: patterns/faq/default.php:104
+#: patterns/faq/accordion-sidebar.php:138
+#: patterns/faq/default.php:134
 #: patterns/pages/home.php:1602
 msgid "What is the difference between Templates and Pages?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:114
-#: patterns/faq/default.php:106
+#: patterns/faq/accordion-sidebar.php:143
+#: patterns/faq/default.php:139
 #: patterns/pages/home.php:1604
 msgid "Pages hold your specific content (like \"About Us\"). Templates define the structure wrapping that content (like headers, sidebars, and footers). Editing a Template affects all Pages that use it."
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:121
-#: patterns/faq/default.php:167
+#: patterns/faq/accordion-sidebar.php:150
+#: patterns/faq/default.php:218
 #: patterns/pages/home.php:1672
 msgid "Does this theme require any plugins?"
 msgstr ""
 
-#: patterns/faq/accordion-sidebar.php:123
-#: patterns/faq/default.php:169
+#: patterns/faq/accordion-sidebar.php:155
+#: patterns/faq/default.php:223
 #: patterns/pages/home.php:1674
 msgid "No. We operate on a strict zero-dependency architecture. Every layout, pattern, and utility is native to the framework, ensuring you never rely on external software to achieve core functionality."
 msgstr ""
@@ -3029,36 +3029,36 @@ msgstr ""
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: patterns/faq/accordion.php:39
+#: patterns/faq/accordion.php:43
 #: patterns/pages/home.php:1504
 msgid "How do I replace this default Home screen?"
 msgstr ""
 
-#: patterns/faq/accordion.php:41
+#: patterns/faq/accordion.php:48
 #: patterns/pages/home.php:1506
 msgid "This layout is the default Home template. To replace it with your own content, simply create a new Page, publish it, and assign it as your \"Homepage\" under Settings → Reading."
 msgstr ""
 
-#: patterns/faq/accordion.php:75
+#: patterns/faq/accordion.php:91
 #: patterns/pages/home.php:1544
 msgid "How do I change fonts and colors globally?"
 msgstr ""
 
-#: patterns/faq/accordion.php:77
+#: patterns/faq/accordion.php:96
 #: patterns/pages/home.php:1546
 msgid "Open the Styles panel (the half-shaded circle icon) in the top-right of the Editor. Changes made here propagate instantly across the entire site architecture, updating all blocks simultaneously."
 msgstr ""
 
-#: patterns/faq/accordion.php:84
+#: patterns/faq/accordion.php:103
 #: patterns/pages/home.php:1554
 msgid "How do I add custom SVG images?"
 msgstr ""
 
-#: patterns/faq/accordion.php:86
+#: patterns/faq/accordion.php:108
 msgid "Use the Icon Block to manage curated sets or the Inline SVG variation to paste raw XML code directly onto the canvas."
 msgstr ""
 
-#: patterns/faq/accordion.php:90
+#: patterns/faq/accordion.php:112
 msgid "The theme allows secure SVG uploads to the Media Library by default, with built-in sanitization — no additional plugin required."
 msgstr ""
 
@@ -3072,62 +3072,62 @@ msgctxt "Pattern description"
 msgid "A frequently asked questions section."
 msgstr ""
 
-#: patterns/faq/default.php:113
+#: patterns/faq/default.php:146
 #: patterns/pages/home.php:1612
 msgid "How do I edit the Header or Footer?"
 msgstr ""
 
-#: patterns/faq/default.php:115
+#: patterns/faq/default.php:151
 #: patterns/pages/home.php:1614
 msgid "These are Template Parts. You can edit them contextually while viewing any template in the Editor, or manage them specifically under Appearance → Editor → Patterns."
 msgstr ""
 
-#: patterns/faq/default.php:122
+#: patterns/faq/default.php:158
 #: patterns/pages/home.php:1622
 msgid "Where do I find the pre-made layouts?"
 msgstr ""
 
-#: patterns/faq/default.php:124
+#: patterns/faq/default.php:163
 #: patterns/pages/home.php:1624
 msgid "Open the Block Inserter (+) and switch to the Patterns tab. Here you can browse categorized sections (Headers, Grids, Call to Actions) and drag them directly onto your canvas."
 msgstr ""
 
-#: patterns/faq/default.php:131
+#: patterns/faq/default.php:170
 #: patterns/pages/home.php:1632
 msgid "Where do I add custom CSS?"
 msgstr ""
 
-#: patterns/faq/default.php:133
+#: patterns/faq/default.php:175
 #: patterns/pages/home.php:1634
 msgid "Open the Styles panel, click the three dots menu, and select Additional CSS. This allows you to inject code that applies strictly to the framework's root without external plugins."
 msgstr ""
 
-#: patterns/faq/default.php:140
+#: patterns/faq/default.php:182
 #: patterns/pages/home.php:1642
 msgid "How do I set a different template for a specific page?"
 msgstr ""
 
-#: patterns/faq/default.php:142
+#: patterns/faq/default.php:187
 #: patterns/pages/home.php:1644
 msgid "Inside the page editor, look for the Template setting in the right sidebar (Page tab). Click the template name to swap it (e.g., from \"Default\" to \"Blank Canvas\") or create a new custom one."
 msgstr ""
 
-#: patterns/faq/default.php:149
+#: patterns/faq/default.php:194
 #: patterns/pages/home.php:1652
 msgid "How do I revert changes if I break a template?"
 msgstr ""
 
-#: patterns/faq/default.php:151
+#: patterns/faq/default.php:199
 #: patterns/pages/home.php:1654
 msgid "If a template is modified, a blue dot appears next to it in the Site Editor. Click the three dots next to the template name and select Clear Customizations to reset it to the theme's native default."
 msgstr ""
 
-#: patterns/faq/default.php:158
+#: patterns/faq/default.php:206
 #: patterns/pages/home.php:1662
 msgid "How can I save user dark mode preferences?"
 msgstr ""
 
-#: patterns/faq/default.php:160
+#: patterns/faq/default.php:211
 #: patterns/pages/home.php:1664
 msgid "The system defaults to the visitor's OS setting (prefers-color-scheme) automatically. However, if the manual toggle is engaged, a local cookie is initialized to persist the user's specific override across sessions."
 msgstr ""
@@ -3489,7 +3489,7 @@ msgid "A centered footer with logo and copyright."
 msgstr ""
 
 #: patterns/footer/centered.php:22
-msgid "Footer menu"
+msgid "Footer"
 msgstr ""
 
 #: patterns/footer/centered.php:23
@@ -3697,7 +3697,7 @@ msgctxt "Pattern description"
 msgid "A wide footer with multiple columns."
 msgstr ""
 
-#. translators: %d: footer menu number.
+#. translators: %d: footer column number.
 #: patterns/footer/wide.php:39
 #: patterns/footer/wide.php:49
 #: patterns/footer/wide.php:65
@@ -3705,7 +3705,7 @@ msgstr ""
 #: patterns/footer/wide.php:91
 #: patterns/footer/wide.php:101
 #, php-format
-msgid "Footer menu %d"
+msgid "Footer %d"
 msgstr ""
 
 #: patterns/header/center-logo.php:3
@@ -3723,7 +3723,7 @@ msgstr ""
 #: patterns/header/default.php:28
 #: patterns/header/menu-left.php:35
 #: patterns/header/store-default.php:25
-msgid "Main menu"
+msgid "Main"
 msgstr ""
 
 #: patterns/header/center-menu.php:3
@@ -7686,7 +7686,7 @@ msgstr ""
 
 #: patterns/template/blank.php:8
 msgctxt "Pattern description"
-msgid "Minimal page shell with skip link and main landmark. Authors should supply exactly one h1 in post content."
+msgid "Minimal page shell with a main landmark. Authors should supply exactly one h1 in post content."
 msgstr ""
 
 #: patterns/template/coming-soon.php:3
@@ -8603,6 +8603,14 @@ msgctxt "Pattern description"
 msgid "Utility Dark Mode Toggle pattern."
 msgstr ""
 
+#: patterns/utility/dark-mode-toggle.php:13
+msgid "Switch to dark mode"
+msgstr ""
+
+#: patterns/utility/dark-mode-toggle.php:14
+msgid "Switch to light mode"
+msgstr ""
+
 #: patterns/utility/gradients.php:3
 msgctxt "Pattern title"
 msgid "Gradients"
@@ -8991,7 +8999,7 @@ msgid "Compare"
 msgstr ""
 
 #: vendor/aegis/framework/public/js/query-enhancements-editor.js:673
-#: vendor/aegis/framework/public/js/visibility-toggles.js:485
+#: vendor/aegis/framework/public/js/visibility-toggles.js:493
 msgid "Value"
 msgstr ""
 
@@ -9274,8 +9282,8 @@ msgid "Saturday"
 msgstr ""
 
 #: vendor/aegis/framework/public/js/visibility-toggles.js:165
-#: vendor/aegis/framework/public/js/visibility-toggles.js:438
-#: vendor/aegis/framework/public/js/visibility-toggles.js:495
+#: vendor/aegis/framework/public/js/visibility-toggles.js:446
+#: vendor/aegis/framework/public/js/visibility-toggles.js:503
 msgid "Logic"
 msgstr ""
 
@@ -9287,193 +9295,193 @@ msgstr ""
 msgid "Add Rule"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:231
+#: vendor/aegis/framework/public/js/visibility-toggles.js:234
 msgid "Replace current visibility settings with this preset?"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:243
+#: vendor/aegis/framework/public/js/visibility-toggles.js:246
 msgid "Apply Preset"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:246
+#: vendor/aegis/framework/public/js/visibility-toggles.js:249
 msgid "Select preset…"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:259
+#: vendor/aegis/framework/public/js/visibility-toggles.js:262
 msgid "Lockdown (hide on frontend)"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:270
+#: vendor/aegis/framework/public/js/visibility-toggles.js:273
 msgid "User Status"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:273
+#: vendor/aegis/framework/public/js/visibility-toggles.js:276
 msgid "All Users"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:274
+#: vendor/aegis/framework/public/js/visibility-toggles.js:277
 msgid "Logged In"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:275
+#: vendor/aegis/framework/public/js/visibility-toggles.js:278
 msgid "Logged Out"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:284
+#: vendor/aegis/framework/public/js/visibility-toggles.js:287
 msgid "Any Role"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:289
+#: vendor/aegis/framework/public/js/visibility-toggles.js:292
 msgid "User Role Rules"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:298
+#: vendor/aegis/framework/public/js/visibility-toggles.js:301
 msgid "Role"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:299
-#: vendor/aegis/framework/public/js/visibility-toggles.js:328
-#: vendor/aegis/framework/public/js/visibility-toggles.js:462
-#: vendor/aegis/framework/public/js/visibility-toggles.js:484
+#: vendor/aegis/framework/public/js/visibility-toggles.js:302
+#: vendor/aegis/framework/public/js/visibility-toggles.js:331
+#: vendor/aegis/framework/public/js/visibility-toggles.js:470
+#: vendor/aegis/framework/public/js/visibility-toggles.js:492
 msgid "Operator"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:311
+#: vendor/aegis/framework/public/js/visibility-toggles.js:314
 msgid "User Capability Rules"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:323
+#: vendor/aegis/framework/public/js/visibility-toggles.js:326
 msgid "Capability"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:326
+#: vendor/aegis/framework/public/js/visibility-toggles.js:329
 msgid "Use a primitive capability slug such as edit_posts. Object caps like edit_post need a post ID and will not match."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:339
+#: vendor/aegis/framework/public/js/visibility-toggles.js:342
 msgid "Interpreted in the schedule timezone, or the site timezone if Timezone is empty."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:340
+#: vendor/aegis/framework/public/js/visibility-toggles.js:343
 msgid "Interpreted in the site timezone."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:342
+#: vendor/aegis/framework/public/js/visibility-toggles.js:345
 msgid "Schedule Start"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:343
+#: vendor/aegis/framework/public/js/visibility-toggles.js:346
 msgid "Schedule End"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:347
+#: vendor/aegis/framework/public/js/visibility-toggles.js:350
 msgid "If end is before start, the window wraps overnight."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:349
+#: vendor/aegis/framework/public/js/visibility-toggles.js:352
 msgid "Daily Start Time"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:350
+#: vendor/aegis/framework/public/js/visibility-toggles.js:353
 msgid "Daily End Time"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:357
+#: vendor/aegis/framework/public/js/visibility-toggles.js:360
 msgid "Timezone"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:375
+#: vendor/aegis/framework/public/js/visibility-toggles.js:378
 msgid "Active Weekdays"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:399
+#: vendor/aegis/framework/public/js/visibility-toggles.js:407
 msgid "Hide on Mobile"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:399
+#: vendor/aegis/framework/public/js/visibility-toggles.js:407
 msgid "Below 480px."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:400
+#: vendor/aegis/framework/public/js/visibility-toggles.js:408
 msgid "Hide on Tablet"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:400
+#: vendor/aegis/framework/public/js/visibility-toggles.js:408
 msgid "480px to 1023px."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:401
+#: vendor/aegis/framework/public/js/visibility-toggles.js:409
 msgid "Hide on Desktop"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:401
+#: vendor/aegis/framework/public/js/visibility-toggles.js:409
 msgid "1024px and up."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:409
+#: vendor/aegis/framework/public/js/visibility-toggles.js:417
 msgid "Hide below width (px)"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:417
+#: vendor/aegis/framework/public/js/visibility-toggles.js:425
 msgid "Hide above width (px)"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:430
+#: vendor/aegis/framework/public/js/visibility-toggles.js:438
 msgid "Page Type"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:452
+#: vendor/aegis/framework/public/js/visibility-toggles.js:460
 msgid "Browser & Device"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:461
+#: vendor/aegis/framework/public/js/visibility-toggles.js:469
 msgid "Device"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:474
+#: vendor/aegis/framework/public/js/visibility-toggles.js:482
 msgid "URL Query String"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:483
+#: vendor/aegis/framework/public/js/visibility-toggles.js:491
 msgid "Parameter"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:494
+#: vendor/aegis/framework/public/js/visibility-toggles.js:502
 msgid "User IDs (comma-separated)"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:501
+#: vendor/aegis/framework/public/js/visibility-toggles.js:509
 msgid "Screen reader only"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:507
+#: vendor/aegis/framework/public/js/visibility-toggles.js:515
 msgid "Hide when reduced motion preferred"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:515
+#: vendor/aegis/framework/public/js/visibility-toggles.js:523
 msgid "Hide for color scheme"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:516
+#: vendor/aegis/framework/public/js/visibility-toggles.js:524
 msgid "Hides the block when the Aegis dark/light toggle, the site default, or the operating system matches that scheme."
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:520
+#: vendor/aegis/framework/public/js/visibility-toggles.js:528
 msgid "Dark"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:521
+#: vendor/aegis/framework/public/js/visibility-toggles.js:529
 msgid "Light"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:531
+#: vendor/aegis/framework/public/js/visibility-toggles.js:539
 msgid "Hide when high contrast preferred"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:537
+#: vendor/aegis/framework/public/js/visibility-toggles.js:545
 msgid "Hide when forced colors active"
 msgstr ""
 
-#: vendor/aegis/framework/public/js/visibility-toggles.js:554
+#: vendor/aegis/framework/public/js/visibility-toggles.js:562
 msgid "Visibility"
 msgstr ""

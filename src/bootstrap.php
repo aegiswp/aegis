@@ -36,3 +36,15 @@ function aegis_add_editor_style(): void {
 	add_editor_style( 'style.css' );
 }
 add_action( 'after_setup_theme', 'aegis_add_editor_style' );
+
+/**
+ * Declare HTML5 markup for navigation widgets, so they print as landmarks.
+ *
+ * @since 1.2.0
+ *
+ * @return void
+ */
+function aegis_add_html5_support(): void {
+	add_theme_support( 'html5', array( 'navigation-widgets' ) );
+}
+add_action( 'after_setup_theme', 'aegis_add_html5_support' );
