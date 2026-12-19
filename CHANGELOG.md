@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Saved icons that WordPress 7.2 renamed, such as the close icon, show in the editor again instead of a placeholder box.
+- Eleven payment icons keep all their parts when printed with `wp_get_icon()`.
 - The editor no longer logs a warning about the deprecated `ButtonGroup` component on WordPress 7.2.
 - A block's hover filter now applies when the block also has a normal filter.
 - The Grid, Display, Image and Position panels no longer disappear when WordPress's Responsive styles editing is on.

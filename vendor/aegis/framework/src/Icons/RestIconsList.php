@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 namespace Aegis\Framework\Icons;
 
+use Aegis\Icons\IconSets;
 use Aegis\Icons\Icon;
 use Closure;
 use WP_Icon_Collections_Registry;
@@ -132,7 +133,18 @@ class RestIconsList {
 			return rest_ensure_response( [] );
 		}
 
-		$icon = $controller->get_icon( (string) $request['name'] );
+		$name = (string) $request['name'];
+		$icon = $controller->get_icon( $name );
+
+		// WordPress 7.2 dropped some `core/` names that saved content still uses; answer with the Aegis copy.
+		if ( is_wp_error( $icon ) && str_starts_with( $name, 'core/' ) ) {
+			$copy = $controller->get_icon( IconSets::WORDPRESS . '/' . substr( $name, 5 ) );
+
+			if ( ! is_wp_error( $copy ) ) {
+				$icon         = $copy;
+				$icon['name'] = $name;
+			}
+		}
 
 		if ( is_wp_error( $icon ) ) {
 			return $icon;
@@ -257,7 +269,7 @@ class RestIconsList {
 		}
 
 		// Bump cache when sanitizer strategy or payment SVG paints change.
-		$signature = md5( serialize( [ 'v7-aegis-svg', $files, $dirs, wp_get_theme( 'aegis' )->get( 'Version' ) ] ) );
+		$signature = md5( serialize( [ 'v9-aegis-svg', $files, $dirs, wp_get_theme( 'aegis' )->get( 'Version' ) ] ) );
 		$option    = self::CACHE_PREFIX . $collection;
 		$cached    = get_option( $option );
 
