@@ -128,9 +128,9 @@ class Placeholder implements Renderable, Styleable {
 			return $block_content;
 		}
 
-		// Remove any empty `<img>` tags.
-		if ( ( $img = DOM::get_element( 'img', $figure ) ) instanceof DOMElement ) {
-			$figure->removeChild( $img );
+		// A caption or link left in the figure belongs to the missing image and would sit beside the icon.
+		while ( $figure->firstChild ) {
+			$figure->removeChild( $figure->firstChild );
 		}
 
 		$classes     = explode( ' ', $figure->getAttribute( 'class' ) );
