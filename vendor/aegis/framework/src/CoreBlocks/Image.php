@@ -21,11 +21,23 @@ use Aegis\Dom\CSS;
 use Aegis\Dom\DOM;
 use Aegis\Framework\BlockSettings\Image as ImageSettings;
 use Aegis\Framework\BlockSettings\Responsive;
+use Aegis\Framework\InlineAssets\Styleable;
+use Aegis\Framework\InlineAssets\Styles;
 use Aegis\Framework\Interfaces\Renderable;
 use DOMElement;
 use WP_Block;
+use WP_HTML_Tag_Processor;
+use function dirname;
+use function esc_url;
 use function in_array;
+use function is_admin;
+use function is_feed;
+use function sprintf;
 use function str_contains;
+use function wp_basename;
+use function wp_doing_ajax;
+use function wp_get_attachment_metadata;
+use function wp_get_attachment_url;
 
 /**
  * Handles the rendering of the core/image and core/post-featured-image blocks.
@@ -37,7 +49,7 @@ use function str_contains;
  * @package Aegis\Framework\CoreBlocks
  * @since   1.0.0
  */
-class Image implements Renderable {
+class Image implements Renderable, Styleable {
 
 	/**
 	 * The Responsive settings handler.
@@ -234,6 +246,93 @@ class Image implements Renderable {
 		$wrap->appendChild( $button );
 
 		return $dom->saveHTML();
+	}
+
+	/**
+	 * Gives reduced-motion visitors a still picture in place of an animated GIF.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $html          Image HTML.
+	 * @param int    $attachment_id Attachment ID.
+	 *
+	 * @hook wp_get_attachment_image
+	 *
+	 * @return string
+	 */
+	public function still_attachment_image( string $html, int $attachment_id ): string {
+		return $this->add_still_source( $html, $attachment_id );
+	}
+
+	/**
+	 * Does the same for images saved in post content.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $html          Image HTML.
+	 * @param string $context       Filter context.
+	 * @param int    $attachment_id Attachment ID, or 0 when unknown.
+	 *
+	 * @hook wp_content_img_tag
+	 *
+	 * @return string
+	 */
+	public function still_content_image( string $html, string $context, int $attachment_id ): string {
+		return $this->add_still_source( $html, $attachment_id );
+	}
+
+	/**
+	 * Keeps the picture wrapper out of the layout.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param Styles $styles Inlinable service.
+	 *
+	 * @return void
+	 */
+	public function styles( Styles $styles ): void {
+		// The poster keeps the original ratio, so a cropped size has to crop it too.
+		$styles->add_string( 'picture.aegis-still{display:contents}@media (prefers-reduced-motion:reduce){picture.aegis-still>img{object-fit:cover}}' );
+	}
+
+	/**
+	 * Wraps an image in a picture element that offers the poster WordPress saves beside an animated GIF.
+	 *
+	 * Only GIFs uploaded through the browser have a poster; every other image is returned unchanged.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $html          Image HTML.
+	 * @param int    $attachment_id Attachment ID.
+	 *
+	 * @return string
+	 */
+	private function add_still_source( string $html, int $attachment_id ): string {
+		if ( ! $attachment_id || str_contains( $html, '<picture' ) || is_feed() || ( is_admin() && ! wp_doing_ajax() ) ) {
+			return $html;
+		}
+
+		$meta = wp_get_attachment_metadata( $attachment_id );
+		$url  = empty( $meta['animated_video_poster'] ) ? '' : (string) wp_get_attachment_url( $attachment_id );
+		$img  = new WP_HTML_Tag_Processor( $html );
+
+		if ( '' === $url || ! $img->next_tag( 'img' ) ) {
+			return $html;
+		}
+
+		// Without its own dimensions the source would take the poster's ratio and resize the box.
+		$size = '';
+		foreach ( array( 'width', 'height' ) as $name ) {
+			$value = (int) $img->get_attribute( $name );
+			$size .= $value ? sprintf( ' %s="%d"', $name, $value ) : '';
+		}
+
+		return sprintf(
+			'<picture class="aegis-still"><source media="(prefers-reduced-motion: reduce)" srcset="%s"%s>%s</picture>',
+			esc_url( dirname( $url ) . '/' . wp_basename( $meta['animated_video_poster'] ) ),
+			$size,
+			$html
+		);
 	}
 
 	private function lightbox_trigger_button( DOMElement $figure ): ?DOMElement {

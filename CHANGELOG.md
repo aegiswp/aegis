@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Theme links that open in a new tab say so, and the theme's admin links open in the same tab.
 - Escape closes a header submenu that is open because of hover or keyboard focus.
 - The WordPress.org package offers to install Aegis Dash from the WordPress.org plugin directory.
+- Visitors who ask for reduced motion see a still picture in place of an animated GIF uploaded through the browser.
 - Comment lists keep their structure on pages where a Group block surrounds them.
 - Only one skip link is printed, the one from WordPress.
 - Links inside post and comment text are underlined.

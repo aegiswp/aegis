@@ -28,7 +28,7 @@
 		<!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":"","offset":"","postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true,"parents":[],"taxQuery":null,"format":[]},"align":"wide","layout":{"inherit":false},"style":{"spacing":{"blockGap":"1.5em"}}} -->
 		<div class="wp-block-query alignwide">
 			<!-- wp:post-template {"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"160px"}} -->
-			<!-- wp:post-featured-image {"isLink":true,"style":{"aspectRatio":{"all":"2/3"},"objectFit":{"all":"cover"},"objectPosition":{"all":"center"},"height":{"all":"100%"},"width":{"all":"100%"}}} /-->
+			<!-- wp:post-featured-image {"sizeSlug":"medium_large","isLink":true,"style":{"aspectRatio":{"all":"2/3"},"objectFit":{"all":"cover"},"objectPosition":{"all":"center"},"height":{"all":"100%"},"width":{"all":"100%"}}} /-->
 
 			<!-- wp:group {"metadata":{"name":"Desktop"},"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|xxxs","left":"var:preset|spacing|xxxs"},"margin":{"top":"0","bottom":"0"},"padding":{"top":"0","bottom":"0","left":"0","right":"0"}},"display":{"mobile":"none"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"left","orientation":"horizontal"}} -->
 			<div class="wp-block-group"
