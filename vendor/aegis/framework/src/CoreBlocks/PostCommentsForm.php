@@ -40,7 +40,7 @@ class PostCommentsForm implements Renderable {
 	 * Renders the Post Comments Form block with a modified title tag.
 	 *
 	 * By default, WordPress uses an `<h3>` for the "Leave a Reply" title. This
-	 * method changes it to an `<h4>` by default, and allows developers to
+	 * method changes it to an h2 by default, and allows developers to
 	 * override this tag via the `aegis_comments_form_title_tag` filter.
 	 *
 	 * @since 1.0.0
@@ -65,7 +65,7 @@ class PostCommentsForm implements Renderable {
 
 		// Change the tag name, allowing it to be filtered.
 		DOM::change_tag_name(
-			esc_attr( apply_filters( 'aegis_comments_form_title_tag', 'h4' ) ),
+			esc_attr( apply_filters( 'aegis_comments_form_title_tag', 'h2' ) ),
 			$h3
 		);
 

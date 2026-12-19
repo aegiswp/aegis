@@ -50,7 +50,7 @@
 			</div>
 			<!-- /wp:group -->
 
-			<!-- wp:post-title {"level":3,"isLink":true,"style":{"spacing":{"margin":{"top":"0","right":"0","bottom":"var:preset|spacing|xs","left":"0"}},"typography":{"lineHeight":"1.4"}},"fontSize":"24"} /-->
+			<!-- wp:post-title {"level":2,"isLink":true,"style":{"spacing":{"margin":{"top":"0","right":"0","bottom":"var:preset|spacing|xs","left":"0"}},"typography":{"lineHeight":"1.4"}},"fontSize":"24"} /-->
 
 			<!-- wp:post-excerpt {"moreText":"Read more","excerptLength":20,"style":{"spacing":{"margin":{"top":"0","right":"0","bottom":"0","left":"0"}}},"hideReadMore":true} /-->
 			<!-- /wp:post-template -->

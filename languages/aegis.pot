@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T09:00:45+00:00\n"
+"POT-Creation-Date: 2026-12-19T09:32:22+00:00\n"
 "Project-Id-Version: Aegis 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aegis\n"
 "X-Domain: aegis\n"
@@ -8022,6 +8022,10 @@ msgstr ""
 #: patterns/template/search.php:18
 #: vendor/aegis/framework/public/js/visibility-toggles.js:114
 msgid "Search Results"
+msgstr ""
+
+#: patterns/template/search.php:27
+msgid "Results"
 msgstr ""
 
 #: patterns/template/single-full-width.php:3

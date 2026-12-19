@@ -364,6 +364,7 @@ SVG;
 
 				if ( ! empty( $attrs['footerLinkNewTab'] ) ) {
 					$anchor->setAttribute( 'target', '_blank' );
+					$anchor->appendChild( $dom->createTextNode( ' ' . __( '(opens in a new tab)', 'aegis' ) ) );
 				}
 
 				$anchor->setAttribute( 'rel', 'noopener noreferrer' );

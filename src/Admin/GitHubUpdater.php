@@ -340,7 +340,7 @@ class GitHubUpdater {
 				</p>
 				<div class="notes"><?php echo wpautop( esc_html( $release['notes'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped before wpautop. ?></div>
 				<?php if ( '' !== $release['url'] ) : ?>
-					<p><a href="<?php echo esc_url( $release['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View this release on GitHub', 'aegis' ); ?></a></p>
+					<p><a href="<?php echo esc_url( $release['url'] ); ?>"><?php esc_html_e( 'View this release on GitHub', 'aegis' ); ?></a></p>
 				<?php endif; ?>
 			<?php endif; ?>
 		</body>

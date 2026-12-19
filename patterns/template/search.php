@@ -23,6 +23,10 @@
 		<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Try another search","buttonText":"Search"} /-->
 	</div>
 	<!-- /wp:group -->
+	<!-- wp:heading {"className":"screen-reader-text"} -->
+	<h2 class="wp-block-heading screen-reader-text"><?php echo esc_html__( 'Results', 'aegis' ); ?></h2>
+	<!-- /wp:heading -->
+
 	<!-- wp:pattern {"slug":"blog-three-column","preview":true} /-->
 </main>
 <!-- /wp:group -->

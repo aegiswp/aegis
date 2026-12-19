@@ -136,7 +136,7 @@ class CompanionGitHubInstaller {
 					<?php esc_html_e( 'Aegis Dash could not be installed automatically. Download aegis-dash.zip from the latest release and upload it under Plugins → Add New Plugin → Upload Plugin.', 'aegis' ); ?>
 				</p>
 				<p>
-					<a href="<?php echo esc_url( self::RELEASES_URL ); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
+					<a href="<?php echo esc_url( self::RELEASES_URL ); ?>" class="button button-primary">
 						<?php esc_html_e( 'Download from GitHub', 'aegis' ); ?>
 					</a>
 				</p>

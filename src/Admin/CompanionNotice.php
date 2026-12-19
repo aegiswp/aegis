@@ -217,7 +217,7 @@ class CompanionNotice {
 					</a>
 				<?php endif; ?>
 				<?php if ( null !== $this->installer ) : ?>
-					<a href="<?php echo esc_url( CompanionGitHubInstaller::RELEASES_URL ); ?>" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+					<a href="<?php echo esc_url( CompanionGitHubInstaller::RELEASES_URL ); ?>" class="button button-secondary">
 						<?php esc_html_e( 'Download from GitHub', 'aegis' ); ?>
 					</a>
 				<?php endif; ?>

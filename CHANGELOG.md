@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Keyboard focus stays on the dark mode toggle after switching.
 - The stand-alone dark mode toggle buttons have accessible names.
 - Long category and tag lists wrap instead of widening the page.
+- Headings no longer skip levels on archive, blog and single post pages.
+- Links in footer paragraphs are underlined.
+- Theme links that open in a new tab say so, and the theme's admin links open in the same tab.
 - Comment lists keep their structure on pages where a Group block surrounds them.
 - Only one skip link is printed, the one from WordPress.
 - Links inside post and comment text are underlined.

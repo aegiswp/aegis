@@ -42,7 +42,7 @@
 		<!-- wp:post-comments-form /-->
 		<!-- wp:comments {"style":{"typography":{"textDecoration":"none"}},"className":"wp-block-comments-query-loop"} -->
 		<div class="wp-block-comments wp-block-comments-query-loop" style="text-decoration:none">
-			<!-- wp:comments-title {"level":4,"style":{"spacing":{"padding":{"top":"var:preset|spacing|xxs","bottom":"var:preset|spacing|xxs"}}}} /-->
+			<!-- wp:comments-title {"level":2,"fontSize":"28","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxs","bottom":"var:preset|spacing|xxs"}}}} /-->
 			<!-- wp:comment-template -->
 			<!-- wp:columns {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}}} -->
 			<div class="wp-block-columns" style="margin-bottom:var(--wp--preset--spacing--md)">
