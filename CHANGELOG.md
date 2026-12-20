@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Captions, images, tables and long embed addresses in posts no longer run off the side of the screen.
 - Author archives no longer run off the side of a small phone screen.
 - The header, footer and navigation links in the sample content no longer lead to a "Page not found" page on a new site. They link to a page once it exists.
 - With WordPress's Hover state selected, the Filter, Transform and Shadow controls now change the hover values instead of the default ones, and panels without hover values are hidden.

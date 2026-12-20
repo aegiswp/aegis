@@ -1074,7 +1074,7 @@
     }
   },
   "styles": {
-		"css": "footer p a:not([class]),main p a:not([class]),:is(.wp-block-post-content,.wp-block-comment-content,.wp-block-term-description) :is(p,li,td,dd,figcaption,cite,blockquote) a:not([class]){text-decoration:underline}footer p a:not([class]):hover,main p a:not([class]):hover,:is(.wp-block-post-content,.wp-block-comment-content,.wp-block-term-description) :is(p,li,td,dd,figcaption,cite,blockquote) a:not([class]):hover{text-decoration:none}h2.comment-reply-title{font-size:var(--wp--preset--font-size--28);line-height:var(--wp--preset--font-size--36)}",
+		"css": "footer p a:not([class]),main p a:not([class]),:is(.wp-block-post-content,.wp-block-comment-content,.wp-block-term-description) :is(p,li,td,dd,figcaption,cite,blockquote) a:not([class]){text-decoration:underline}footer p a:not([class]):hover,main p a:not([class]):hover,:is(.wp-block-post-content,.wp-block-comment-content,.wp-block-term-description) :is(p,li,td,dd,figcaption,cite,blockquote) a:not([class]):hover{text-decoration:none}h2.comment-reply-title{font-size:var(--wp--preset--font-size--28);line-height:var(--wp--preset--font-size--36)}:where(.wp-block-post-content,.wp-block-comment-content) :where(.wp-caption,img,iframe,embed,object,video){max-width:100%}:where(.wp-block-post-content,.wp-block-comment-content) :where(img){height:auto}:where(.wp-block-post-content,.wp-block-comment-content) :where(td,th){overflow-wrap:anywhere}:where(.wp-block-embed__wrapper){overflow-wrap:anywhere}@media (max-width:600px){:where(.wp-block-post-content)>:where(table){display:block;overflow-x:auto}}",
     "color": {
       "background": "var(--wp--preset--color--neutral-0)",
       "text": "var(--wp--preset--color--neutral-700)"
