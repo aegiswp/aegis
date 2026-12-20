@@ -98,6 +98,7 @@
 	gap: var(--wp--preset--spacing--xs, 8px);
 	padding-top: 0;
 	max-width: 600px;
+	margin-inline: auto;
 }
 
 .is-style-fullscreen .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {

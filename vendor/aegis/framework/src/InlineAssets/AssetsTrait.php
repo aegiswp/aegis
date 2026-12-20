@@ -196,6 +196,7 @@ trait AssetsTrait {
 
 		foreach ( $assets as $asset ) {
 			// Comments, the theme header in style.css among them, would otherwise reach every page.
+				// Quoted strings are matched first and kept, so a "/*" inside one is not read as a comment.
 			if ( 'css' === $this->type ) {
 				$asset = preg_replace( '#("[^"\\\\]*(?:\\\\.[^"\\\\]*)*"|\'[^\'\\\\]*(?:\\\\.[^\'\\\\]*)*\')|/\*.*?\*/#s', '$1', $asset ) ?? $asset;
 			}
