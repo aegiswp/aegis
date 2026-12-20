@@ -65,11 +65,14 @@ jobs:
           wp core install --path=wp --url=http://localhost:8080 --title="Aegis Performance Test" --admin_user=admin --admin_password=password --admin_email=test@example.com --skip-email
           ln -sfn "$GITHUB_WORKSPACE" wp/wp-content/themes/aegis
           wp theme activate aegis --path=wp
+          # A real site has an icon; without one the browser logs a 404 for this address.
+          cp wp/wp-includes/images/w-logo-blue-white-bg.png wp/favicon.ico
 
       - name: Start PHP development server
         run: |
           cd wp
-          php -S localhost:8080 > /tmp/server.log 2>&1 &
+          # Web servers compress pages; PHP's built-in server only does when told to.
+          php -d zlib.output_compression=1 -S localhost:8080 > /tmp/server.log 2>&1 &
           SERVER_PID=$!
           echo $SERVER_PID > /tmp/server.pid
 
