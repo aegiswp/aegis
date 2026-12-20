@@ -19,11 +19,9 @@ namespace Aegis\Framework\DesignSystem;
 
 use Aegis\Framework\InlineAssets\Styleable;
 use Aegis\Framework\InlineAssets\Styles;
-use Aegis\Utilities\Str;
 use function file_exists;
 use function file_get_contents;
 use function get_stylesheet_directory;
-use function str_replace;
 use function trim;
 
 class ChildTheme implements Styleable {
@@ -45,14 +43,6 @@ class ChildTheme implements Styleable {
 			return;
 		}
 
-		// Strip the theme header comment from style.css content.
-		$content = trim( file_get_contents( $child ) );
-		$css     = str_replace(
-			Str::between( '/**', '*/', $content ),
-			'',
-			$content
-		);
-
-		$styles->add_string( $css );
+		$styles->add_string( trim( file_get_contents( $child ) ) );
 	}
 }

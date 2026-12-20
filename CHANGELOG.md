@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Slide-in Drawer, Slide-in Left, Fullscreen Overlay and Scroll Overlay navigation styles no longer hide the whole menu.
 - Captions, images, tables and long embed addresses in posts no longer run off the side of the screen.
 - Author archives no longer run off the side of a small phone screen.
 - The header, footer and navigation links in the sample content no longer lead to a "Page not found" page on a new site. They link to a page once it exists.
@@ -76,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Smaller inline CSS: comments are no longer sent to the page, and the menu overlay variants load only when a menu uses one.
 - An `accessibility.txt` statement ships with the theme.
 - Header menus are named "Main" and footer menus "Footer", so screen readers no longer repeat "menu".
 - Embedded posts no longer print Article structured data unless the `aegis_embed_article_schema` filter turns it on.

@@ -195,6 +195,11 @@ trait AssetsTrait {
 		$assets = $this->get_assets( $template_html ?? '', $load_all );
 
 		foreach ( $assets as $asset ) {
+			// Comments, the theme header in style.css among them, would otherwise reach every page.
+			if ( 'css' === $this->type ) {
+				$asset = preg_replace( '#("[^"\\\\]*(?:\\\\.[^"\\\\]*)*"|\'[^\'\\\\]*(?:\\\\.[^\'\\\\]*)*\')|/\*.*?\*/#s', '$1', $asset ) ?? $asset;
+			}
+
 			$string .= Str::remove_line_breaks( $asset );
 		}
 
