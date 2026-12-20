@@ -26,7 +26,7 @@
 
 						<!-- wp:post-excerpt {"excerptLength":20,"style":{"spacing":{"margin":{"top":"var:preset|spacing|xxs","bottom":"0"}}},"hideReadMore":true} /-->
 
-						<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|sm","margin":{"top":"var:preset|spacing|sm"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+						<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|sm","margin":{"top":"var:preset|spacing|sm"}}},"layout":{"type":"flex"}} -->
 						<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--sm)"><!-- wp:post-author {"avatarSize":40,"showBio":false,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} /-->
 
 							<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"textColor":"neutral-200"} -->
