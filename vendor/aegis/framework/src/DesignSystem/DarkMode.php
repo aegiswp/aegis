@@ -289,6 +289,10 @@ class DarkMode implements Styleable
 			return;
 		}
 
+		// A section and the body share one rule per mode, as the palette is long and the values are the same.
+		$default_vars  = CSS::array_to_string($default_styles);
+		$opposite_vars = CSS::array_to_string($opposite_styles);
+
 		// Force the surface paint on the mode class so WP global background-color cannot stick.
 		$default_surface_bg  = $default_styles['--wp--custom--body--background'] ?? $body_bg ?? 'var(--wp--preset--color--neutral-0)';
 		$opposite_surface_bg = $opposite_styles['--wp--custom--body--background'] ?? 'var(--wp--preset--color--neutral-950)';
@@ -297,9 +301,10 @@ class DarkMode implements Styleable
 		$default_styles['color-scheme']      = $default_mode;
 		$opposite_styles['color-scheme']     = $opposite_mode;
 
-		$css = "html body.is-style-{$default_mode}{" . CSS::array_to_string($default_styles) . '}';
-		$css .= "html body.is-style-{$opposite_mode}{" . CSS::array_to_string($opposite_styles) . '}';
-		$css .= $section_css;
+		$css  = "html body.is-style-{$default_mode},.is-style-{$default_mode}{" . $default_vars . '}';
+		$css .= "html body.is-style-{$default_mode}{background-color:{$default_styles['background-color']};color-scheme:{$default_mode}}";
+		$css .= "html body.is-style-{$opposite_mode},.is-style-{$opposite_mode}{" . $opposite_vars . '}';
+		$css .= "html body.is-style-{$opposite_mode}{background-color:{$opposite_styles['background-color']};color-scheme:{$opposite_mode}}";
 		// Only auto-follow OS preference when the visitor has not chosen a mode.
 		$css .= "@media (prefers-color-scheme:$opposite_mode){html body:not(.is-style-light):not(.is-style-dark){" . CSS::array_to_string($opposite_styles) . "}}";
 
