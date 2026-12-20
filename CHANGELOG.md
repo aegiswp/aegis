@@ -78,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Smaller inline CSS: comments are no longer sent to the page, the menu overlay variants load only when a menu uses one, and the light and dark colour rules share one copy of the palette.
+- Smaller inline CSS: comments are no longer sent to the page, the menu overlay variants load only when a menu uses one, and the light and dark colour rules share one copy of the palette, and page views register only the icons a page uses, as the editor and REST API still list all of them.
 - An `accessibility.txt` statement ships with the theme.
 - Header menus are named "Main" and footer menus "Footer", so screen readers no longer repeat "menu".
 - Embedded posts no longer print Article structured data unless the `aegis_embed_article_schema` filter turns it on.

@@ -651,6 +651,60 @@ final class IconsTest extends TestCase {
 		$this->assertSame( [], $registered['collections'] );
 	}
 
+	/**
+	 * Runs Library::register() as an ordinary page view, where icons wait for the blocks that use them.
+	 */
+	private function register_deferred(): Library {
+		require_once __DIR__ . '/Fixtures/Icons/RegistryStubs.php';
+
+		Wp::$wp_version                                 = '7.1';
+		Wp::$filter_results['aegis_defer_icon_registration'] = true;
+		$this->use_theme_dirs();
+		$this->put( 'child/assets/icons/remixicon/home-line.svg' );
+		$this->put( 'child/assets/icons/remixicon/other.svg' );
+
+		$library = new Library();
+		$library->register();
+
+		return $library;
+	}
+
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState( false )]
+	public function test_library_registers_nothing_up_front_on_a_page_view(): void {
+		$this->register_deferred();
+
+		$this->assertSame( [], \IconRegistryRecorder::$collections );
+		$this->assertSame( [], \IconRegistryRecorder::$icons );
+		$this->assertSame( 'pre_render_block', end( Wp::$hooks )['tag'] );
+	}
+
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState( false )]
+	public function test_library_registers_only_the_icon_a_block_uses(): void {
+		$library = $this->register_deferred();
+
+		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'remixicon/home-line' ] ] );
+
+		$this->assertSame( [ 'remixicon' ], array_keys( \IconRegistryRecorder::$collections ) );
+		$this->assertSame( [ 'remixicon/home-line' ], array_keys( \IconRegistryRecorder::$icons ) );
+		$this->assertSame( 'Home Line', \IconRegistryRecorder::$icons['remixicon/home-line']['label'] );
+	}
+
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState( false )]
+	public function test_library_ignores_other_blocks_and_icons_that_do_not_exist(): void {
+		$library = $this->register_deferred();
+
+		$library->register_used_icon( null, [ 'blockName' => 'core/paragraph', 'attrs' => [ 'icon' => 'remixicon/home-line' ] ] );
+		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'remixicon/missing' ] ] );
+		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'no-slash' ] ] );
+		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'remixicon/../x' ] ] );
+
+		$this->assertSame( [], \IconRegistryRecorder::$icons );
+		$this->assertSame( 'kept', $library->register_used_icon( 'kept', [ 'blockName' => 'core/icon', 'attrs' => [] ] ), 'The short-circuit value passes through.' );
+	}
+
 	// The consolidated owners.
 
 	public function test_icon_support_reads_a_manifest_file(): void {
