@@ -48,3 +48,20 @@ function aegis_add_html5_support(): void {
 	add_theme_support( 'html5', array( 'navigation-widgets' ) );
 }
 add_action( 'after_setup_theme', 'aegis_add_html5_support' );
+
+/**
+ * Preload the two fonts every page uses, so text does not shift when they replace the fallback.
+ *
+ * @since 1.2.0
+ *
+ * @return void
+ */
+function aegis_preload_fonts(): void {
+	foreach ( array( 'lexend', 'lexend-deca' ) as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_theme_file_uri( "assets/fonts/{$font}.woff2" ) )
+		);
+	}
+}
+add_action( 'wp_head', 'aegis_preload_fonts', 1 );

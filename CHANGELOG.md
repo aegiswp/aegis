@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The page no longer jumps when the Lexend fonts load: the two fonts every page uses are preloaded.
 - The Slide-in Drawer, Slide-in Left, Fullscreen Overlay and Scroll Overlay navigation styles no longer hide the whole menu.
 - Captions, images, tables and long embed addresses in posts no longer run off the side of the screen.
 - Author archives no longer run off the side of a small phone screen.
