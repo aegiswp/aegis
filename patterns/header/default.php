@@ -61,7 +61,7 @@
 				<!-- wp:buttons {"style":{"spacing":{"blockGap":"var:preset|spacing|2xs"},"display":{"all":""}},"layout":{"type":"flex","justifyContent":"right","flexWrap":"nowrap","orientation":"horizontal"}} -->
 				<div class="wp-block-buttons">
 					<!-- wp:button {"className":"is-hide-mobile nowrap is-style-fill","style":{"display":{"mobile":"none"},"typography":{"lineHeight":"2"}},"onclick":"","size":"small","iconSet":"WordPress","iconName":"mail","iconSize":"20px","iconPosition":"end","iconSvgString":"\u003csvg xmlns=\u0022http://www.w3.org/2000/svg\u0022 viewBox=\u00220 0 24 24\u0022 role=\u0022img\u0022 aria-labelledby=\u0022icon-header-contact\u0022 data-icon=\u0022wordpress-mail\u0022 width=\u002224\u0022 height=\u002224\u0022 fill=\u0022currentColor\u0022\u003e\u003ctitle id=\u0022icon-header-contact\u0022\u003eMail Icon\u003c/title\u003e\u003cpath d=\u0022M19 5H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zM4.5 7c0-.3.2-.5.5-.5h14c.3 0 .5.2.5.5v1.3l-7.6 4.4-7.4-4.3V7zm15 8.6V17c0 .3-.2.5-.5.5H5c-.3 0-.5-.2-.5-.5v-6.9l5.9 3.4 1.5.9 1.5-.9 6.1-3.5v5.6z\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} -->
-					<div class="wp-block-button is-hide-mobile nowrap is-style-fill"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="line-height:2"><?php echo esc_html__( 'Contact', 'aegis' ); ?></a></div>
+					<div class="wp-block-button is-hide-mobile nowrap is-style-fill"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( aegis_page_url( 'contact' ) ); ?>" style="line-height:2"><?php echo esc_html__( 'Contact', 'aegis' ); ?></a></div>
 					<!-- /wp:button -->
 				</div>
 				<!-- /wp:buttons -->

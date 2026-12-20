@@ -71,13 +71,13 @@
 			<!-- wp:list {"style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"className":"is-style-none","fontSize":"14"} -->
 			<ul class="is-style-none has-14-font-size wp-block-list">
 				<!-- wp:list-item -->
-				<li><a href="<?php echo esc_url( aegis_url( '/contact/' ) ); ?>"><?php echo esc_html__( 'Contact Us', 'aegis' ); ?></a></li>
+				<li><a href="<?php echo esc_url( aegis_page_url( 'contact' ) ); ?>"><?php echo esc_html__( 'Contact Us', 'aegis' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li><a href="<?php echo esc_url( aegis_url( '/shipping-returns/' ) ); ?>"><?php echo esc_html__( 'Shipping & Returns', 'aegis' ); ?></a></li>
+				<li><a href="<?php echo esc_url( aegis_page_url( 'shipping-returns' ) ); ?>"><?php echo esc_html__( 'Shipping & Returns', 'aegis' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li><a href="<?php echo esc_url( aegis_url( '/faq/' ) ); ?>"><?php echo esc_html__( 'FAQ', 'aegis' ); ?></a></li>
+				<li><a href="<?php echo esc_url( aegis_page_url( 'faq' ) ); ?>"><?php echo esc_html__( 'FAQ', 'aegis' ); ?></a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
 				<li><a href="<?php echo esc_url( aegis_wc_page_url( 'myaccount' ) ); ?>"><?php echo esc_html__( 'My Account', 'aegis' ); ?></a></li>

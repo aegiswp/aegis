@@ -50,8 +50,8 @@
 					<!-- /wp:heading -->
 
 					<!-- wp:navigation {"ariaLabel":"<?php echo esc_attr__( 'Company', 'aegis' ); ?>","overlayMenu":"never","style":{"spacing":{"margin":{"top":"var:preset|spacing|xs"},"blockGap":"10px"},"typography":{"fontStyle":"normal","fontWeight":"400"}},"layout":{"type":"flex","orientation":"vertical"}} -->
-						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'About', 'aegis' ); ?>","url":"<?php echo esc_url( home_url( '/about/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
-						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Blog', 'aegis' ); ?>","url":"<?php echo esc_url( home_url( '/blog/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'About', 'aegis' ); ?>","url":"<?php echo esc_url( aegis_page_url( 'about' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Blog', 'aegis' ); ?>","url":"<?php echo esc_url( aegis_page_url( 'blog' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Careers', 'aegis' ); ?>","url":"#","kind":"custom","isTopLevelLink":true} /-->
 					<!-- /wp:navigation -->
 				</div>
@@ -101,7 +101,7 @@
 					<!-- wp:navigation {"ariaLabel":"<?php echo esc_attr__( 'Legal', 'aegis' ); ?>","overlayMenu":"never","style":{"spacing":{"margin":{"top":"var:preset|spacing|xs"},"blockGap":"10px"},"typography":{"fontStyle":"normal","fontWeight":"400"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Privacy', 'aegis' ); ?>","url":"#","kind":"custom","isTopLevelLink":true} /-->
 						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Terms', 'aegis' ); ?>","url":"#","kind":"custom","isTopLevelLink":true} /-->
-						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Contact', 'aegis' ); ?>","url":"<?php echo esc_url( home_url( '/contact/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+						<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Contact', 'aegis' ); ?>","url":"<?php echo esc_url( aegis_page_url( 'contact' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 					<!-- /wp:navigation -->
 				</div>
 				<!-- /wp:column -->

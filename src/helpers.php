@@ -19,6 +19,25 @@ if ( ! function_exists( 'aegis_url' ) ) {
 	}
 }
 
+if ( ! function_exists( 'aegis_page_url' ) ) {
+	/**
+	 * Returns the link to a page the sample content points at, so it never leads to a 404.
+	 *
+	 * `blog` means the posts page when one is set.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $slug Page slug, e.g. `contact`.
+	 * @return string Permalink of the published page, or `#` when there is none.
+	 */
+	function aegis_page_url( string $slug ): string {
+		$id   = 'blog' === $slug ? (int) get_option( 'page_for_posts' ) : 0;
+		$page = $id ? get_post( $id ) : get_page_by_path( $slug );
+
+		return $page && 'publish' === $page->post_status ? (string) get_permalink( $page ) : '#';
+	}
+}
+
 if ( ! function_exists( 'aegis_wc_page_url' ) ) {
 	/**
 	 * Returns a WooCommerce page URL, with sensible fallbacks when WooCommerce is inactive.

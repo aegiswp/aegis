@@ -4,7 +4,7 @@
  *
  * Empty `core/navigation` blocks fall back to every published page, which
  * explodes footers (and is especially visible when bbPress uses the FSE Page
- * template). Replace that unbounded page list with a compact sample menu.
+ * template). Replace that unbounded page list with a compact sample menu of the pages that exist.
  *
  * @package Aegis
  * @since   1.0.0
@@ -62,21 +62,25 @@ final class NavigationFallback {
 			),
 			array(
 				'label' => __( 'Blog', 'aegis' ),
-				'url'   => home_url( '/blog/' ),
+				'url'   => aegis_page_url( 'blog' ),
 			),
 			array(
 				'label' => __( 'About', 'aegis' ),
-				'url'   => home_url( '/about/' ),
+				'url'   => aegis_page_url( 'about' ),
 			),
 			array(
 				'label' => __( 'Contact', 'aegis' ),
-				'url'   => home_url( '/contact/' ),
+				'url'   => aegis_page_url( 'contact' ),
 			),
 		);
 
 		$blocks = array();
 
 		foreach ( $links as $link ) {
+			if ( '#' === $link['url'] ) {
+				continue;
+			}
+
 			$blocks[] = array(
 				'blockName'    => 'core/navigation-link',
 				'attrs'        => array(

@@ -27,15 +27,15 @@
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}},"layout":{"type":"flex","flexWrap":"nowrap"},"fontSize":"14"} -->
 		<div class="wp-block-group has-14-font-size">
 			<!-- wp:paragraph {"textColor":"neutral-600"} -->
-			<p class="has-neutral-600-color has-text-color"><a href="<?php echo esc_url( aegis_url( '/privacy-policy/' ) ); ?>" style="color:inherit"><?php echo esc_html__( 'Privacy Policy', 'aegis' ); ?></a></p>
+			<p class="has-neutral-600-color has-text-color"><a href="<?php echo esc_url( aegis_page_url( 'privacy-policy' ) ); ?>" style="color:inherit"><?php echo esc_html__( 'Privacy Policy', 'aegis' ); ?></a></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"textColor":"neutral-600"} -->
-			<p class="has-neutral-600-color has-text-color"><a href="<?php echo esc_url( aegis_url( '/terms-and-conditions/' ) ); ?>" style="color:inherit"><?php echo esc_html__( 'Terms & Conditions', 'aegis' ); ?></a></p>
+			<p class="has-neutral-600-color has-text-color"><a href="<?php echo esc_url( aegis_page_url( 'terms-and-conditions' ) ); ?>" style="color:inherit"><?php echo esc_html__( 'Terms & Conditions', 'aegis' ); ?></a></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"textColor":"neutral-600"} -->
-			<p class="has-neutral-600-color has-text-color"><a href="<?php echo esc_url( aegis_url( '/refund-policy/' ) ); ?>" style="color:inherit"><?php echo esc_html__( 'Refund Policy', 'aegis' ); ?></a></p>
+			<p class="has-neutral-600-color has-text-color"><a href="<?php echo esc_url( aegis_page_url( 'refund-policy' ) ); ?>" style="color:inherit"><?php echo esc_html__( 'Refund Policy', 'aegis' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
