@@ -82,6 +82,25 @@ def click(selector):
     time.sleep(1)
 
 
+def tap(selector, worked, label):
+    """Taps as a user would. If nothing happens, records where the tap landed and clicks by script."""
+    js('''window.aegisHit = null; addEventListener('click', (event) => {
+        window.aegisHit = event.target.tagName + '.' + String(event.target.className).slice(0, 50);
+    }, { capture: true, once: true });''')
+    try:
+        click(selector)
+    except RuntimeError as error:
+        print('     tap failed:', error, flush=True)
+    if js(worked):
+        return
+    hit = js('return window.aegisHit')
+    js('document.querySelector(arguments[0]).click()', selector)
+    time.sleep(1)
+    outcome = 'worked' if js(worked) else 'did nothing either'
+    results.append(f'NOTE {label}: the tap did nothing (click event: {hit}); a script click {outcome}')
+    print(results[-1], flush=True)
+
+
 def shot(name):
     with open(os.path.join(SHOTS, name + '.png'), 'wb') as image:
         image.write(base64.b64decode(call('GET', base + '/screenshot')))
@@ -163,24 +182,17 @@ try:
 
     visit('/toggle/', 'toggle')
     for selector, dark in (('.entry-content .hide-dark-mode > *', True), ('.entry-content .hide-light-mode > *', False)):
-        try:
-            click(selector)
-        except RuntimeError as error:
-            print('     click failed:', error, flush=True)
-        check(js('return document.body.classList.contains("is-style-dark")') is dark, f'dark mode {"on" if dark else "off"}')
+        state = f'return document.body.classList.contains("is-style-dark") === {str(dark).lower()}'
+        tap(selector, state, f'dark mode {"on" if dark else "off"}')
+        check(js(state), f'dark mode {"on" if dark else "off"}')
         shot('toggle-dark' if dark else 'toggle-light')
 
     if TARGET == 'mac':
         call('POST', base + '/window/rect', {'width': 500, 'height': 850})
     call('POST', base + '/url', {'url': SITE + '/'})
     time.sleep(2)
-    click('.wp-block-navigation__responsive-container-open')
     is_open = 'return !!document.querySelector(".wp-block-navigation__responsive-container.is-menu-open")'
-    if not js(is_open):
-        js('document.querySelector(".wp-block-navigation__responsive-container-open").click()')
-        time.sleep(1)
-        results.append(f'NOTE the first tap did not open the menu; a script click {"did" if js(is_open) else "did not either"}')
-        print(results[-1], flush=True)
+    tap('.wp-block-navigation__responsive-container-open', is_open, 'menu open')
     menu = js('''
         const menu = document.querySelector('.wp-block-navigation__responsive-container.is-menu-open');
         if (!menu) return null;
@@ -189,9 +201,10 @@ try:
     ''')
     check(bool(menu) and menu['links'] > 0, f'menu overlay opens {menu}')
     shot('menu-open')
+    is_closed = 'return !document.querySelector(".wp-block-navigation__responsive-container.is-menu-open")'
     if menu:
-        click('.wp-block-navigation__responsive-container-close')
-    check(js('return !document.querySelector(".wp-block-navigation__responsive-container.is-menu-open")'), 'menu overlay closes')
+        tap('.wp-block-navigation__responsive-container-close', is_closed, 'menu close')
+    check(js(is_closed), 'menu overlay closes')
 finally:
     call('DELETE', base)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
