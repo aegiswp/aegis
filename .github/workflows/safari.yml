@@ -56,14 +56,15 @@ jobs:
           wp config create --path=site --dbname=wp --dbuser=wp --dbpass=wp --dbhost=127.0.0.1
           wp core install --path=site --url=http://localhost:8080 --title="Aegis Safari Check" \
             --admin_user=admin --admin_password="$(openssl rand -hex 16)" --admin_email=test@example.com --skip-email
-          ln -sfn "$GITHUB_WORKSPACE/theme" site/wp-content/themes/aegis
-          ln -sfn "$GITHUB_WORKSPACE/dash" site/wp-content/plugins/aegis-dash
+          # Copied, not linked: WordPress cannot work out the address of assets behind a symlink.
+          rsync -a --exclude=.git theme/ site/wp-content/themes/aegis/
+          rsync -a --exclude=.git dash/ site/wp-content/plugins/aegis-dash/
           wp theme activate aegis --path=site
           wp plugin activate aegis-dash --path=site
           wp rewrite structure '/%postname%/' --path=site
           mkdir -p site/wp-content/mu-plugins
           printf '%s\n' '<?php' \
-            'add_action( "wp_head", static function () { echo "<script>window.aegisErrors=[];addEventListener(\"error\",function(e){window.aegisErrors.push(String(e.message||e.type))});</script>"; }, 0 );' \
+            'add_action( "wp_head", static function () { echo "<script>window.aegisErrors=[];addEventListener(\"error\",function(e){window.aegisErrors.push(String(e.message||(e.target&&(e.target.src||e.target.href))||e.type))},true);</script>"; }, 0 );' \
             > site/wp-content/mu-plugins/collect-errors.php
           wp eval-file theme/.github/safari/seed.php --path=site
           wp server --path=site --host=localhost --port=8080 > server.log 2>&1 &
@@ -84,7 +85,11 @@ jobs:
           device="$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F-]{36}')"
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
-          python3 theme/.github/safari/check.py ios
+          # The first launch after a boot is slow enough to time safaridriver out.
+          open -a Simulator
+          xcrun simctl openurl "$device" http://localhost:8080/
+          sleep 60
+          python3 theme/.github/safari/check.py ios "$device"
 
       - name: Upload screenshots
         if: success() || failure()

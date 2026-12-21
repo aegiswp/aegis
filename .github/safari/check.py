@@ -1,6 +1,6 @@
 """Opens the test pages in Safari through safaridriver and reports layout, script and keyboard faults.
 
-Usage: python3 check.py mac|ios
+Usage: python3 check.py mac|ios [simulator-id]
 """
 import base64
 import json
@@ -33,13 +33,31 @@ def check(ok, label):
     print(('PASS ' if ok else 'FAIL ') + label, flush=True)
     if not ok:
         failures.append(label)
+        print('     page:', js('''
+            const content = document.querySelector('.entry-content');
+            return {
+                content: content ? content.innerHTML.replace(/<svg[\\s\\S]*?<\\/svg>/g, '').replace(/\\s+/g, ' ').slice(0, 900) : null,
+                scripts: [...document.scripts].map((s) => s.src).filter((s) => /aegis|modal/.test(s)),
+                errors: window.aegisErrors,
+            };
+        '''), flush=True)
 
 
 capabilities = {'browserName': 'safari'}
 if TARGET == 'ios':
     capabilities.update({'platformName': 'iOS', 'safari:useSimulator': True, 'safari:deviceType': 'iPhone'})
 
-session = call('POST', '/session', {'capabilities': {'alwaysMatch': capabilities}})
+    capabilities['safari:deviceUDID'] = sys.argv[2]
+
+for attempt in range(3):
+    try:
+        session = call('POST', '/session', {'capabilities': {'alwaysMatch': capabilities}})
+        break
+    except RuntimeError as error:
+        print('Session attempt failed:', error, flush=True)
+        if attempt == 2:
+            raise
+        time.sleep(30)
 base = '/session/' + session['sessionId']
 print('Browser:', json.dumps(session['capabilities']), flush=True)
 os.makedirs(SHOTS, exist_ok=True)
@@ -56,6 +74,7 @@ def key(value):
 
 
 def click(selector):
+    """Clicks the first element matching the selector."""
     found = call('POST', base + '/element', {'using': 'css selector', 'value': selector})
     call('POST', base + '/element/' + found[ELEMENT] + '/click', {})
     time.sleep(1)
@@ -139,7 +158,10 @@ try:
 
     visit('/toggle/', 'toggle')
     for selector, dark in (('.entry-content .hide-dark-mode > *', True), ('.entry-content .hide-light-mode > *', False)):
-        click(selector)
+        try:
+            click(selector)
+        except RuntimeError as error:
+            print('     click failed:', error, flush=True)
         check(js('return document.body.classList.contains("is-style-dark")') is dark, f'dark mode {"on" if dark else "off"}')
         shot('toggle-dark' if dark else 'toggle-light')
 
