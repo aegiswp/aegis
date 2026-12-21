@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
 ### Added
 
 - Styles for the Accordion, Tabs, Playlist, Math, Terms Query and Time to Read blocks in light and dark mode, and a Surface style for accordion items.
