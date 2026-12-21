@@ -652,57 +652,58 @@ final class IconsTest extends TestCase {
 	}
 
 	/**
-	 * Runs Library::register() as an ordinary page view, where icons wait for the blocks that use them.
+	 * Runs Library::register() as an ordinary page view, and returns the stand-in icon block type.
 	 */
-	private function register_deferred(): Library {
+	private function register_deferred(): object {
 		require_once __DIR__ . '/Fixtures/Icons/RegistryStubs.php';
 
-		Wp::$wp_version                                 = '7.1';
+		Wp::$wp_version                                      = '7.1';
 		Wp::$filter_results['aegis_defer_icon_registration'] = true;
 		$this->use_theme_dirs();
-		$this->put( 'child/assets/icons/remixicon/home-line.svg' );
+		$this->put( 'child/assets/icons/remixicon/Home-Line.svg' );
 		$this->put( 'child/assets/icons/remixicon/other.svg' );
 
-		$library = new Library();
-		$library->register();
+		$type = (object) [ 'render_callback' => static fn( array $attributes ): string => 'rendered ' . ( $attributes['icon'] ?? '' ) ];
 
-		return $library;
+		\WP_Block_Type_Registry::$icon_block = $type;
+		( new Library() )->register();
+
+		return $type;
 	}
 
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
 	public function test_library_registers_nothing_up_front_on_a_page_view(): void {
-		$this->register_deferred();
+		$type = $this->register_deferred();
 
 		$this->assertSame( [], \IconRegistryRecorder::$collections );
 		$this->assertSame( [], \IconRegistryRecorder::$icons );
-		$this->assertSame( 'pre_render_block', end( Wp::$hooks )['tag'] );
+		$this->assertSame( 'render_icon_block', $type->render_callback[1] );
 	}
 
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
-	public function test_library_registers_only_the_icon_a_block_uses(): void {
-		$library = $this->register_deferred();
+	public function test_library_registers_only_the_icon_a_block_renders(): void {
+		$type = $this->register_deferred();
 
-		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'remixicon/home-line' ] ] );
+		$html = call_user_func( $type->render_callback, [ 'icon' => 'remixicon/home-line' ], '', null );
 
+		$this->assertSame( 'rendered remixicon/home-line', $html, 'The block still renders as before.' );
 		$this->assertSame( [ 'remixicon' ], array_keys( \IconRegistryRecorder::$collections ) );
 		$this->assertSame( [ 'remixicon/home-line' ], array_keys( \IconRegistryRecorder::$icons ) );
-		$this->assertSame( 'Home Line', \IconRegistryRecorder::$icons['remixicon/home-line']['label'] );
+		$this->assertStringEndsWith( 'Home-Line.svg', \IconRegistryRecorder::$icons['remixicon/home-line']['file_path'], 'The name on disk is used.' );
 	}
 
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
-	public function test_library_ignores_other_blocks_and_icons_that_do_not_exist(): void {
-		$library = $this->register_deferred();
+	public function test_library_ignores_icons_that_do_not_exist(): void {
+		$type = $this->register_deferred();
 
-		$library->register_used_icon( null, [ 'blockName' => 'core/paragraph', 'attrs' => [ 'icon' => 'remixicon/home-line' ] ] );
-		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'remixicon/missing' ] ] );
-		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'no-slash' ] ] );
-		$library->register_used_icon( null, [ 'blockName' => 'core/icon', 'attrs' => [ 'icon' => 'remixicon/../x' ] ] );
+		foreach ( [ 'remixicon/missing', 'no-slash', 'remixicon/../x', 'nope/home-line', '' ] as $icon ) {
+			call_user_func( $type->render_callback, [ 'icon' => $icon ], '', null );
+		}
 
 		$this->assertSame( [], \IconRegistryRecorder::$icons );
-		$this->assertSame( 'kept', $library->register_used_icon( 'kept', [ 'blockName' => 'core/icon', 'attrs' => [] ] ), 'The short-circuit value passes through.' );
 	}
 
 	// The consolidated owners.

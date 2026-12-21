@@ -15,10 +15,12 @@ use Aegis\Icons\IconSets;
 use Aegis\Icons\IconSupport;
 use Aegis\Utilities\Str;
 use WP_Icon_Collections_Registry;
+use WP_Block;
+use WP_Block_Type_Registry;
 use WP_Icons_Registry;
-use function add_filter;
 use function apply_filters;
 use function basename;
+use function call_user_func;
 use function defined;
 use function explode;
 use function filemtime;
@@ -26,7 +28,7 @@ use function function_exists;
 use function get_option;
 use function glob;
 use function is_array;
-use function is_file;
+use function is_callable;
 use function is_string;
 use function rest_get_url_prefix;
 use function str_contains;
@@ -42,6 +44,13 @@ use function __;
  * Registers custom Aegis icon collections on WP_Icons_Registry.
  */
 class Library {
+
+	/**
+	 * The icon block's own renderer, while render_icon_block() stands in front of it.
+	 *
+	 * @var callable
+	 */
+	private $icon_renderer;
 
 	/**
 	 * Registers Aegis icon collections and icons with WordPress.
@@ -64,7 +73,7 @@ class Library {
 		}
 
 		if ( $this->defer_registration() ) {
-			add_filter( 'pre_render_block', [ $this, 'register_used_icon' ], 1, 2 );
+			$this->wrap_icon_block();
 
 			return;
 		}
@@ -107,44 +116,88 @@ class Library {
 	}
 
 	/**
-	 * Registers the icon of an icon block just before the block renders.
+	 * Registers the icon an icon block asks for, then renders the block as core does.
 	 *
 	 * @since 1.2.0
 	 *
-	 * @hook pre_render_block 1
+	 * @param array         $attributes Block attributes.
+	 * @param string        $content    Block content.
+	 * @param WP_Block|null $block      Block instance.
 	 *
-	 * @param string|null $pre_render   Short-circuit value, passed through.
-	 * @param array       $parsed_block The block about to render.
-	 *
-	 * @return string|null The unchanged short-circuit value.
+	 * @return string Block markup.
 	 */
-	public function register_used_icon( $pre_render, array $parsed_block ) {
-		if ( ( $parsed_block['blockName'] ?? '' ) !== 'core/icon' ) {
-			return $pre_render;
+	public function render_icon_block( $attributes, $content = '', $block = null ): string {
+		$this->register_used_icon( (string) ( $attributes['icon'] ?? '' ) );
+
+		return (string) call_user_func( $this->icon_renderer, $attributes, $content, $block );
+	}
+
+	/**
+	 * Puts render_icon_block() in front of the icon block's own renderer.
+	 *
+	 * The pre_render_block filter is not enough: blocks such as Navigation render
+	 * their inner blocks directly, which skips it.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return void
+	 */
+	private function wrap_icon_block(): void {
+		$type = WP_Block_Type_Registry::get_instance()->get_registered( 'core/icon' );
+
+		if ( $type === null || ! is_callable( $type->render_callback ) ) {
+			return;
 		}
 
-		$qualified = $parsed_block['attrs']['icon'] ?? '';
+		$this->icon_renderer   = $type->render_callback;
+		$type->render_callback = [ $this, 'render_icon_block' ];
+	}
 
-		if ( ! is_string( $qualified ) || ! str_contains( $qualified, '/' ) ) {
-			return $pre_render;
+	/**
+	 * Registers one icon by its qualified name, if a set holds it.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $qualified Icon name as `set/name`.
+	 *
+	 * @return void
+	 */
+	private function register_used_icon( string $qualified ): void {
+		if ( ! str_contains( $qualified, '/' ) ) {
+			return;
 		}
 
 		[ $set, $name ] = explode( '/', $qualified, 2 );
 
-		$sets = $this->usable_sets();
-		$dir  = $sets[ strtolower( $set ) ] ?? null;
-		$file = $dir === null ? '' : $dir . '/' . $name . '.svg';
+		$set = strtolower( $set );
+		$dir = $this->usable_sets()[ $set ] ?? null;
 
-		if ( $dir !== null && $this->is_registrable( strtolower( $set ), $name ) && is_file( $file ) ) {
-			$this->register_collection( strtolower( $set ) );
-			$this->register_icon( strtolower( $set ), $name, $file );
+		if ( $dir === null || ! $this->is_registrable( $set, $name ) ) {
+			return;
 		}
 
-		return $pre_render;
+		$cache       = get_option( self::FILES_OPTION, [] );
+		$cache       = is_array( $cache ) ? $cache : [];
+		$cache_dirty = false;
+
+		// Matched against the listing, as file names on disk may differ in case.
+		foreach ( $this->get_svg_files( $dir, $cache, $cache_dirty ) as $file ) {
+			if ( strtolower( basename( (string) $file, '.svg' ) ) === $name ) {
+				$this->register_collection( $set );
+				$this->register_icon( $set, $name, (string) $file );
+				break;
+			}
+		}
+
+		if ( $cache_dirty ) {
+			update_option( self::FILES_OPTION, $cache, false );
+		}
 	}
 
 	/**
 	 * The icon sets that can be registered, keyed by lowercase slug, or null when icons are off.
+	 *
+	 * @since 1.2.0
 	 *
 	 * @return array<string, string>|null Icon directories by set slug.
 	 */
@@ -183,6 +236,8 @@ class Library {
 	/**
 	 * Whether icons are registered one at a time, as blocks use them.
 	 *
+	 * @since 1.2.0
+	 *
 	 * @return bool True on an ordinary page view.
 	 */
 	private function defer_registration(): bool {
@@ -208,6 +263,8 @@ class Library {
 	 *
 	 * The REST_REQUEST constant is defined after init, so the address is checked.
 	 *
+	 * @since 1.2.0
+	 *
 	 * @return bool
 	 */
 	private function is_rest_request(): bool {
@@ -218,6 +275,8 @@ class Library {
 
 	/**
 	 * Whether an icon name may be registered in a set.
+	 *
+	 * @since 1.2.0
 	 *
 	 * @param string $set  Lowercase set slug.
 	 * @param string $name Icon name.
@@ -234,6 +293,8 @@ class Library {
 
 	/**
 	 * Registers an icon set as a collection, once.
+	 *
+	 * @since 1.2.0
 	 *
 	 * @param string $set Lowercase set slug.
 	 *
@@ -259,6 +320,8 @@ class Library {
 
 	/**
 	 * Registers one icon, once.
+	 *
+	 * @since 1.2.0
 	 *
 	 * @param string $set  Lowercase set slug.
 	 * @param string $name Icon name.

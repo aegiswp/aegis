@@ -34,6 +34,18 @@ namespace {
 		}
 	}
 
+	class WP_Block_Type_Registry { // phpcs:ignore
+		public static ?object $icon_block = null;
+
+		public static function get_instance(): self {
+			return new self();
+		}
+
+		public function get_registered( string $name ): ?object {
+			return $name === 'core/icon' ? self::$icon_block : null;
+		}
+	}
+
 	class WP_Icons_Registry { // phpcs:ignore
 		public static function get_instance(): self {
 			return new self();
