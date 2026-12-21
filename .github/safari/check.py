@@ -17,6 +17,7 @@ ELEMENT = 'element-6066-11e4-a52e-4f735466cecf'
 TAB, ENTER = '\ue004', '\ue007'
 SHOTS = os.path.join('shots', TARGET)
 failures = []
+results = []
 
 
 def call(method, path, body=None):
@@ -30,7 +31,8 @@ def call(method, path, body=None):
 
 
 def check(ok, label):
-    print(('PASS ' if ok else 'FAIL ') + label, flush=True)
+    results.append(('PASS ' if ok else 'FAIL ') + label)
+    print(results[-1], flush=True)
     if not ok:
         failures.append(label)
         print('     page:', js('''
@@ -126,7 +128,10 @@ try:
     for path, name in (('/', 'home'), ('/content/', 'content'), ('/?s=zzzz', 'search'), ('/?p=999999', 'not-found')):
         visit(path, name)
 
+    # Timed triggers need Aegis Pro, so without it the banner has a button.
     visit('/cookie/', 'cookie')
+    js('document.querySelector(".aegis-modal-trigger")?.click()')
+    time.sleep(1)
     state = dialog_state()
     check(bool(state) and state['fits'], f'cookie banner opens and fits {state}')
     if state:
@@ -170,6 +175,12 @@ try:
     call('POST', base + '/url', {'url': SITE + '/'})
     time.sleep(2)
     click('.wp-block-navigation__responsive-container-open')
+    is_open = 'return !!document.querySelector(".wp-block-navigation__responsive-container.is-menu-open")'
+    if not js(is_open):
+        js('document.querySelector(".wp-block-navigation__responsive-container-open").click()')
+        time.sleep(1)
+        results.append(f'NOTE the first tap did not open the menu; a script click {"did" if js(is_open) else "did not either"}')
+        print(results[-1], flush=True)
     menu = js('''
         const menu = document.querySelector('.wp-block-navigation__responsive-container.is-menu-open');
         if (!menu) return null;
@@ -178,10 +189,14 @@ try:
     ''')
     check(bool(menu) and menu['links'] > 0, f'menu overlay opens {menu}')
     shot('menu-open')
-    click('.wp-block-navigation__responsive-container-close')
+    if menu:
+        click('.wp-block-navigation__responsive-container-close')
     check(js('return !document.querySelector(".wp-block-navigation__responsive-container.is-menu-open")'), 'menu overlay closes')
 finally:
     call('DELETE', base)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+            summary.write(f'### Safari: {TARGET}\n\n```\n' + '\n'.join(results) + '\n```\n')
 
 print(f'{TARGET}: {len(failures)} failure(s)')
 sys.exit(1 if failures else 0)

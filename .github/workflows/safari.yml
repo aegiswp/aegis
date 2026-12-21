@@ -5,6 +5,10 @@ name: Safari Check
 # Real Safari on macOS and Mobile Safari in Apple's iOS Simulator. Run by hand.
 on:
   workflow_dispatch:
+    inputs:
+      dash_ref:
+        description: Aegis Dash branch or tag to test with
+        default: main
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -29,6 +33,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: aegiswp/aegis-dash
+          ref: ${{ inputs.dash_ref }}
           path: dash
 
       - name: Setup PHP
@@ -66,7 +71,7 @@ jobs:
           printf '%s\n' '<?php' \
             'add_action( "wp_head", static function () { echo "<script>window.aegisErrors=[];addEventListener(\"error\",function(e){window.aegisErrors.push(String(e.message||(e.target&&(e.target.src||e.target.href))||e.type))},true);</script>"; }, 0 );' \
             > site/wp-content/mu-plugins/collect-errors.php
-          wp eval-file theme/.github/safari/seed.php --path=site
+          wp eval-file theme/.github/safari/seed.php --path=site --user=admin
           wp server --path=site --host=localhost --port=8080 > server.log 2>&1 &
           curl --retry 30 --retry-delay 1 --retry-connrefused --fail -s -o /dev/null http://localhost:8080/
 

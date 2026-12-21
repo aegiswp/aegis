@@ -1,6 +1,7 @@
 <?php
 /**
- * Creates the pages the Safari check opens. Run with `wp eval-file`.
+ * Creates the pages the Safari check opens. Run with `wp eval-file` as an
+ * administrator: the theme strips click actions saved by anyone else.
  *
  * @package Aegis
  */
@@ -27,11 +28,6 @@ $aegis_pages = [
 	'cookie'  => $aegis_render( $aegis_dash . 'modal-cookie-consent.php' ),
 	'toggle'  => $aegis_render( $aegis_theme . 'utility/dark-mode-toggle.php' ),
 ];
-
-// The cookie banner opens on a timer, which Dash leaves switched off.
-$aegis_options                     = (array) get_option( 'aegis_blocks', [] );
-$aegis_options['modal_time_delay'] = true;
-update_option( 'aegis_blocks', $aegis_options );
 
 foreach ( $aegis_pages as $aegis_slug => $aegis_blocks ) {
 	wp_insert_post(
