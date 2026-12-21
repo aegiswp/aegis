@@ -67,7 +67,7 @@ class Str {
 	}
 
 	/**
-	 * Removes line breaks and other invisible characters from a string.
+	 * Trims line breaks and other invisible characters from both ends of a string.
 	 *
 	 * @since 1.0.0
 	 *
@@ -79,10 +79,6 @@ class Str {
 
 		// Remove zero width spaces and other invisible characters.
 		$string = preg_replace( '/^[\pZ\pC]+|[\pZ\pC]+$/u', '', $string );
-
-		// Replace line breaks.
-		str_replace( [ "\r", "\n", PHP_EOL, ], '', $string
-		);
 
 		return trim( $string );
 	}
