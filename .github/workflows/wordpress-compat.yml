@@ -173,7 +173,7 @@ jobs:
         run: |
           composer install --no-interaction --no-progress --working-dir=tools/wpaudit
           php tools/wpaudit/vendor/bin/phpunit -c tools/wpaudit/phpunit.xml
-          php tools/wpaudit/vendor/bin/phpunit -c phpunit.framework.xml
+          php tools/wpaudit/vendor/bin/phpunit -c phpunit.framework.xml --display-deprecations
 
       - name: Render pages and fail on PHP messages from the theme
         run: |
