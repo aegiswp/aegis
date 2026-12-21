@@ -197,6 +197,9 @@ jobs:
             echo "::error::The theme produced PHP messages on PHP ${{ matrix.php }}."
             exit 1
           fi
+          if grep -E "PHP Deprecated.*themes/aegis/vendor/|PHP Deprecated.*$GITHUB_WORKSPACE/vendor/" wp-test/wp-content/debug.log server.log; then
+            echo "::warning::A third-party library in the theme is deprecated on PHP ${{ matrix.php }}."
+          fi
 
       - name: Generate compatibility report
         if: always()

@@ -14,6 +14,13 @@
          failOnDeprecation="true"
          beStrictAboutOutputDuringTests="true"
          beStrictAboutTestsThatDoNotTestAnything="true">
+    <!-- Third-party deprecations are reported by PHP but are not the theme's to fix. -->
+    <source restrictDeprecations="true">
+        <include>
+            <directory suffix=".php">src</directory>
+            <directory suffix=".php">vendor/aegis</directory>
+        </include>
+    </source>
     <testsuites>
         <testsuite name="framework">
             <directory suffix="Test.php">tests/Framework</directory>
