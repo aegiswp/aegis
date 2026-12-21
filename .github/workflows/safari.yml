@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow
+
+name: Safari Check
+
+# Real Safari on macOS and Mobile Safari in Apple's iOS Simulator. Run by hand.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  safari:
+    name: Safari and iOS Simulator
+    runs-on: macos-15
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout theme
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: theme
+
+      - name: Checkout Aegis Dash
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aegiswp/aegis-dash
+          path: dash
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, dom, curl, json, libxml, xml, xmlwriter, mysqli
+          tools: composer, wp-cli
+
+      - name: Start MariaDB
+        run: |
+          brew install mariadb
+          brew services start mariadb
+          for attempt in $(seq 1 30); do
+            sudo mariadb -e 'SELECT 1' > /dev/null 2>&1 && break
+            sleep 2
+          done
+          # A throwaway database on a throwaway runner.
+          sudo mariadb -e "CREATE DATABASE wp; CREATE USER 'wp'@'127.0.0.1' IDENTIFIED BY 'wp'; GRANT ALL ON wp.* TO 'wp'@'127.0.0.1';"
+
+      - name: Install WordPress with the theme and Dash
+        run: |
+          composer install --prefer-dist --no-progress --working-dir=theme
+          wp core download --path=site
+          wp config create --path=site --dbname=wp --dbuser=wp --dbpass=wp --dbhost=127.0.0.1
+          wp core install --path=site --url=http://localhost:8080 --title="Aegis Safari Check" \
+            --admin_user=admin --admin_password="$(openssl rand -hex 16)" --admin_email=test@example.com --skip-email
+          ln -sfn "$GITHUB_WORKSPACE/theme" site/wp-content/themes/aegis
+          ln -sfn "$GITHUB_WORKSPACE/dash" site/wp-content/plugins/aegis-dash
+          wp theme activate aegis --path=site
+          wp plugin activate aegis-dash --path=site
+          wp rewrite structure '/%postname%/' --path=site
+          mkdir -p site/wp-content/mu-plugins
+          printf '%s\n' '<?php' \
+            'add_action( "wp_head", static function () { echo "<script>window.aegisErrors=[];addEventListener(\"error\",function(e){window.aegisErrors.push(String(e.message||e.type))});</script>"; }, 0 );' \
+            > site/wp-content/mu-plugins/collect-errors.php
+          wp eval-file theme/.github/safari/seed.php --path=site
+          wp server --path=site --host=localhost --port=8080 > server.log 2>&1 &
+          curl --retry 30 --retry-delay 1 --retry-connrefused --fail -s -o /dev/null http://localhost:8080/
+
+      - name: Start safaridriver
+        run: |
+          sudo safaridriver --enable
+          safaridriver --port 4444 > driver.log 2>&1 &
+          sleep 3
+
+      - name: Safari on macOS
+        run: python3 theme/.github/safari/check.py mac
+
+      - name: Safari in the iOS Simulator
+        if: success() || failure()
+        run: |
+          device="$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F-]{36}')"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          python3 theme/.github/safari/check.py ios
+
+      - name: Upload screenshots
+        if: success() || failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: safari-screenshots
+          path: shots/
+          if-no-files-found: ignore
