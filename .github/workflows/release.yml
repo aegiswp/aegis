@@ -147,7 +147,10 @@ jobs:
 
           echo "Files in dist: $(find "$THEME_SLUG" -type f | wc -l)"
           zip -r "${THEME_SLUG}.zip" "$THEME_SLUG"
-          unzip -l "${THEME_SLUG}.zip" | head -n 40 | tee /tmp/aegis-zip-listing.txt
+          # Search the whole listing: zip stores files in file-system order, so
+          # style.css can land anywhere in it.
+          unzip -l "${THEME_SLUG}.zip" > /tmp/aegis-zip-listing.txt
+          head -n 40 /tmp/aegis-zip-listing.txt
           grep -q "aegis/style.css" /tmp/aegis-zip-listing.txt
           # Guard against accidental repo-name packaging (users report theme-1.0.2 folders).
           if grep -E '(^|/)theme/' /tmp/aegis-zip-listing.txt; then
