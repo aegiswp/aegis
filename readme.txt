@@ -59,6 +59,24 @@ The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks ar
 
 == Changelog ==
 
+= 1.2.0 - 2026-12-24 =
+* Added: Styles for the Accordion, Tabs, Playlist, Math, Terms Query and Time to Read blocks in light and dark mode, and a Surface style for accordion items.
+* Added: Reading time in the single post templates.
+* Added: Filter, Transform and Shadow values for Mobile, Tablet and phones in landscape.
+* Added: Text shadow presets on WordPress 7.2.
+* Added: Code block line numbers, server-side syntax highlighting for many languages, and a header bar with copy and download buttons.
+* Changed: Grid, Display, Image and Position settings follow the preview menu in the editor, with a new Tablet value.
+* Changed: Smaller inline CSS, and only the icons a page uses are registered on it.
+* Changed: The FAQ patterns use the Accordion block. FAQs already added to a page stay as they are.
+* Removed: The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks and their Slider and Related Posts patterns. Aegis Dash 1.1.0 or newer provides them under the same names.
+* Removed: The `wp aegis migrate-icons` command.
+* Fixed: Keyboard, screen reader and contrast problems, including focus hidden behind a sticky header.
+* Fixed: Long content and media no longer run off the side of small screens.
+* Fixed: Block order, spacing, z-index and hover filter settings apply on the live site as they do in the editor.
+* Fixed: With a child theme active, the Site Editor shows the child theme's own templates and keeps customized content.
+* Fixed: Missing icons in patterns and in the WordPress 7.2 editor.
+* Fixed: The Query Title block has its Sub Heading style, the Pullquote block shows its lines, and Breadcrumbs in post content are not underlined.
+
 = 1.1.0 - 2026-11-20 =
 * Added: Payment icon set (payment/* mono and payment/*-outline mono-outline) from svg-credit-card-payment-icons; store footers and Payment Icons use *-outline.
 * Changed: The theme framework asks Aegis Dash for integration and block settings through a companion interface and the aegis_framework_companion filter, instead of looking for Dash classes by name.
