@@ -49,7 +49,6 @@ class BlockStyles implements Scriptable {
 	private function get_data( array $global_settings ): array {
 		$register = [
 			'core/accordion-item'      => [ 'surface' ],
-			'core/archive-title'       => [ 'sub-heading' ],
 			'core/buttons'             => [ 'surface' ],
 			'core/button'              => [ 'ghost' ],
 			'core/code'                => [ 'surface' ],
@@ -77,6 +76,7 @@ class BlockStyles implements Scriptable {
 			'core/post-terms'          => [ 'list', 'sub-heading', 'badges' ],
 			'core/post-title'          => [ 'sub-heading' ],
 			'core/query-pagination'    => [ 'badges' ],
+			'core/query-title'         => [ 'sub-heading' ],
 			'core/read-more'           => [ 'button' ],
 			'core/site-title'          => [ 'heading' ],
 			'core/spacer'              => [ 'angle', 'curve', 'round', 'wave', 'fade' ],

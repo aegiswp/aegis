@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The Sub Heading style now appears on the Query Title block. It was registered under a block name that does not exist.
+- The Pullquote block shows its top and bottom lines again. They had a width but no line style.
+- Links in a Breadcrumbs block placed in post content are no longer underlined.
+
 ## [1.2.0] - 2026-12-21
 
 ### Added
