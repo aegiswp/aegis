@@ -7,13 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-
-- The Sub Heading style now appears on the Query Title block. It was registered under a block name that does not exist.
-- The Pullquote block shows its top and bottom lines again. They had a width but no line style.
-- Links in a Breadcrumbs block placed in post content are no longer underlined.
-
-## [1.2.0] - 2026-12-21
+## [1.2.0] - 2026-12-24
 
 ### Added
 
@@ -24,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Sub Heading style now appears on the Query Title block. It was registered under a block name that does not exist.
+- The Pullquote block shows its top and bottom lines again. They had a width but no line style.
+- Links in a Breadcrumbs block placed in post content are no longer underlined.
 - A sticky header no longer covers links and fields reached with the keyboard. The theme adds scroll padding when the header is sticky through the block controls. If you made it sticky with CSS on `body`, change `body` to `:root` so the scroll padding applies.
 - The page no longer jumps when the Lexend fonts load: the two fonts every page uses are preloaded.
 - The Slide-in Drawer, Slide-in Left, Fullscreen Overlay and Scroll Overlay navigation styles no longer hide the whole menu.
