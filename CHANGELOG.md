@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The Code block file name and header bar, highlighted and blurred lines, footer, height limit, "Show more", download button and copy button position now need Aegis Pro. The theme keeps the copy button, line numbers, line wrapping, language label, syntax colours, tab size and padding. Saved block settings are kept.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added

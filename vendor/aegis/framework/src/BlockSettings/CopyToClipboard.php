@@ -28,9 +28,7 @@ use WP_Block;
 use function esc_html__;
 use function esc_textarea;
 use function sanitize_text_field;
-use function esc_url;
 use function __;
-use function in_array;
 use function array_slice;
 use function is_numeric;
 use function is_string;
@@ -38,10 +36,10 @@ use function iterator_to_array;
 use function array_pop;
 use function end;
 use function apply_filters;
+use function do_action;
 use function array_filter;
 use function array_unique;
 use function count;
-use function ctype_digit;
 use function esc_attr;
 use function esc_attr__;
 use function esc_html;
@@ -94,33 +92,14 @@ class CopyToClipboard implements Renderable, Scriptable {
 
 		// Site-wide defaults come from Aegis Dash (Blocks → Code); a block's own setting always wins.
 		$attrs        = $block['attrs'] ?? [];
-		$pro          = (bool) apply_filters( 'aegis_code_block_pro_available', false );
 		$copy         = (bool) ( $attrs['copyToClipboard'] ?? $this->site_default( 'copy_button', false ) );
 		$line_numbers = (bool) ( $attrs['showLineNumbers'] ?? $this->site_default( 'line_numbers', false ) );
-		$wrap         = $this->flag( $attrs, 'wrapLines', 'wrap_lines', true );
-		$download     = $this->flag( $attrs, 'downloadButton', 'download', $pro );
-		$collapse     = $this->flag( $attrs, 'collapseLong', 'collapse', $pro );
-		$label_on     = $this->flag( $attrs, 'languageLabel', 'language_label', true );
-		$highlight_on = $this->flag( $attrs, 'syntaxHighlight', 'syntax_highlight', true );
-		$file_on      = (bool) $this->site_default( 'filename', false );
-		$lines_on     = (bool) $this->site_default( 'highlight_lines', false );
-		$position_on  = (bool) $this->site_default( 'copy_position', false );
-		$class_name   = (string) ( $attrs['className'] ?? '' );
-
-		$file_attr   = $pro ? $this->text( $attrs, 'fileName' ) : '';
-		$lines_attr  = $pro ? $this->text( $attrs, 'highlightLines' ) : '';
-		$blur_attr   = $pro ? $this->text( $attrs, 'blurLines' ) : '';
-		$footer_text = $pro ? $this->text( $attrs, 'footerText' ) : '';
-		$footer_link = $pro ? esc_url( $this->text( $attrs, 'footerLink' ), [ 'http', 'https' ] ) : '';
-		$header_type = $pro ? $this->text( $attrs, 'headerStyle' ) : '';
-		$header_text = $pro ? $this->text( $attrs, 'headerText' ) : '';
-		$max_height  = $pro ? $this->number( $attrs, 'maxHeight', 80, 2000 ) : 0;
-		$hover       = $pro && ! empty( $attrs['highlightHover'] );
-		$reveal      = $pro && ! empty( $attrs['blurReveal'] );
-		$start       = $this->number( $attrs, 'startingLine', 1, 99999 );
-		$tab_size    = $this->number( $attrs, 'tabSize', 1, 8 );
-		$no_padding  = ! empty( $attrs['disablePadding'] );
-		$position    = in_array( $attrs['copyPosition'] ?? '', [ 'left', 'bottom' ], true ) && $pro ? (string) $attrs['copyPosition'] : '';
+		$wrap         = (bool) ( $attrs['wrapLines'] ?? $this->site_default( 'wrap_lines', false ) );
+		$label_on     = (bool) ( $attrs['languageLabel'] ?? $this->site_default( 'language_label', false ) );
+		$highlight_on = (bool) ( $attrs['syntaxHighlight'] ?? $this->site_default( 'syntax_highlight', false ) );
+		$start        = $this->number( $attrs, 'startingLine', 1, 99999 );
+		$tab_size     = $this->number( $attrs, 'tabSize', 1, 8 );
+		$no_padding   = ! empty( $attrs['disablePadding'] );
 
 		$dom     = DOM::create( $block_content );
 		$element = DOM::get_element( 'pre', $dom ) ?? DOM::get_element( 'code', $dom );
@@ -140,50 +119,40 @@ class CopyToClipboard implements Renderable, Scriptable {
 			$tokens = CodeHighlighter::tokenize( (string) $code_el->textContent, $language );
 		}
 
-		$needs_lines = $line_numbers || $lines_attr !== '' || $blur_attr !== '';
-		$text_lines  = explode( "\n", str_replace( "\r\n", "\n", trim( (string) $code_el->textContent, "\n" ) ) );
-		$filename    = $file_attr;
-		$marked      = $lines_attr !== '' ? $this->line_set( $lines_attr ) : [];
-		$blurred     = $blur_attr !== '' ? $this->line_set( $blur_attr ) : [];
-		$skip        = 0;
+		$text_lines = explode( "\n", str_replace( "\r\n", "\n", trim( (string) $code_el->textContent, "\n" ) ) );
 
-		// A first-line comment can name the file ("// file: functions.php") and mark lines to highlight
-		// ("// highlight: 3,7-9"); both are removed from what is shown.
-		if ( $file_on && $filename === '' && $text_lines !== [] && preg_match( '/^(?:\/\/|#|\/\*|<!--)\s*file(?:name)?\s*:\s*(.+?)\s*(?:\*\/|-->)?\s*$/i', $text_lines[0], $matches ) ) {
-			$filename = trim( $matches[1] );
-			$skip++;
-		}
+		/**
+		 * Filters what an add-on needs from the line pass of the Code block.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, mixed> $plan       `skip` leading lines to remove, extra classes per shown line (numbered from 1), `split` to force one span per line, `render` to process a block the theme would leave untouched.
+		 * @param array<string, mixed> $attrs      Block attributes.
+		 * @param array<int, string>   $text_lines Code as plain text lines.
+		 */
+		$plan = (array) apply_filters(
+			'aegis_code_block_plan',
+			array(
+				'skip'         => 0,
+				'line_classes' => array(),
+				'split'        => false,
+				'render'       => false,
+			),
+			$attrs,
+			$text_lines
+		);
 
-		if ( $lines_on && $marked === [] && isset( $text_lines[ $skip ] ) && preg_match( '/^(?:\/\/|#|\/\*|<!--)\s*(?:highlight|lines)\s*:\s*([0-9,\s-]+?)\s*(?:\*\/|-->)?\s*$/i', $text_lines[ $skip ], $matches ) ) {
-			$marked = $this->line_set( $matches[1] );
-			$skip++;
-		}
+		$skip         = max( 0, min( count( $text_lines ), (int) ( $plan['skip'] ?? 0 ) ) );
+		$line_classes = (array) ( $plan['line_classes'] ?? array() );
+		$needs_lines  = $line_numbers || $skip > 0 || $line_classes !== array() || ! empty( $plan['split'] );
+		$content      = implode( "\n", array_slice( $text_lines, $skip ) );
+		$lang_label   = $label_on ? $language : '';
+		$lang_name    = $language !== '' ? CodeHighlighter::label( $language ) : '';
+		$copy_text    = $this->text( $attrs, 'copyLabel' );
+		$copied_text  = $this->text( $attrs, 'copiedLabel' );
 
-		$content     = implode( "\n", array_slice( $text_lines, $skip ) );
-		$line_count  = count( $text_lines ) - $skip;
-		$limit       = $this->number( $attrs, 'collapseLines', 3, 500 );
-		$limit       = $limit > 0 ? $limit : max( 3, (int) apply_filters( 'aegis_code_block_collapse_lines', 20 ) );
-		$collapsible = $collapse && $line_count > $limit;
-		$lang_label  = ( $label_on || $download ) ? $language : '';
-		$lang_name   = $language !== '' ? CodeHighlighter::label( $language ) : '';
-
-		$no_header   = $header_type === 'none';
-		$header_types = [ 'plain', 'dots', 'pill' ];
-		$header_type  = in_array( $header_type, $header_types, true ) ? $header_type : '';
-		$bar_text     = $header_text !== '' ? $header_text : $filename;
-		$has_bar      = ! $no_header && ( $bar_text !== '' || $header_type !== '' );
-
-		// A header with no text of its own shows the language, so the label is never lost to the bar.
-		if ( $has_bar && $bar_text === '' && $label_on && $lang_name !== '' ) {
-			$bar_text = $lang_name;
-		}
-
-		$copy_text   = $this->text( $attrs, 'copyLabel' );
-		$copied_text = $this->text( $attrs, 'copiedLabel' );
-
-		if ( ! $copy && ! $line_numbers && ! $wrap && ! $download && ! $collapsible && $skip === 0 && $tokens === null
-			&& $lang_label === '' && ! $has_bar && $marked === [] && $blurred === [] && $footer_text === '' && $max_height === 0
-			&& $tab_size === 0 && ! $no_padding && $start <= 1 ) {
+		if ( empty( $plan['render'] ) && ! $needs_lines && ! $copy && ! $wrap && $tokens === null
+			&& $lang_label === '' && $tab_size === 0 && ! $no_padding && $start <= 1 ) {
 			return $block_content;
 		}
 
@@ -208,7 +177,7 @@ class CopyToClipboard implements Renderable, Scriptable {
 			}
 		}
 
-		if ( $needs_lines || $skip > 0 ) {
+		if ( $needs_lines ) {
 			$lines = $this->split_lines( $code_el, $dom );
 
 			// Drop the directive lines (the first lines are plain text in their own spans).
@@ -219,11 +188,8 @@ class CopyToClipboard implements Renderable, Scriptable {
 			}
 
 			foreach ( $lines as $index => $line_el ) {
-				$number = $index + 1;
-				$class  = 'code-line';
-				$class .= isset( $marked[ $number ] ) ? ' is-highlighted' : '';
-				$class .= isset( $blurred[ $number ] ) ? ' is-blurred' : '';
-				$line_el->setAttribute( 'class', $class );
+				$extra = trim( (string) ( $line_classes[ $index + 1 ] ?? '' ) );
+				$line_el->setAttribute( 'class', trim( 'code-line ' . $extra ) );
 				$code_el->appendChild( $line_el );
 			}
 		}
@@ -246,25 +212,9 @@ class CopyToClipboard implements Renderable, Scriptable {
 			$classes[] = 'is-highlighted-code';
 		}
 
-		if ( $lang_label !== '' && $label_on ) {
+		if ( $lang_label !== '' ) {
 			$classes[] = 'has-language-label';
 			$element->setAttribute( 'data-language', $lang_name );
-		}
-
-		if ( $position !== '' || ( $position_on && preg_match( '/\bcopy-(left|bottom)\b/', $class_name ) ) ) {
-			$classes[] = 'has-copy-position';
-
-			if ( $position !== '' ) {
-				$classes[] = 'copy-' . $position;
-			}
-		}
-
-		if ( $hover ) {
-			$classes[] = 'highlight-hover';
-		}
-
-		if ( $reveal ) {
-			$classes[] = 'blur-reveal';
 		}
 
 		if ( $no_padding ) {
@@ -275,12 +225,7 @@ class CopyToClipboard implements Renderable, Scriptable {
 			$styles[] = 'tab-size:' . $tab_size;
 		}
 
-		if ( $max_height > 0 ) {
-			$classes[] = 'has-max-height';
-			$styles[]  = 'max-height:' . $max_height . 'px';
-		}
-
-		// 3. Bars and buttons, inserted at the top of the block.
+		// 3. Copy button, inserted at the top of the block.
 		$label  = $copy_text !== '' ? esc_html( $copy_text ) : esc_html__( 'Copy to clipboard', 'aegis' );
 		$copied = $copied_text !== '' ? esc_html( $copied_text ) : esc_html__( 'Copied!', 'aegis' );
 		$svg    = <<<SVG
@@ -294,53 +239,6 @@ SVG;
 		// The decoded code is text again, so escape it before it goes back into markup.
 		$escaped = esc_textarea( $content );
 
-		if ( $has_bar ) {
-			$classes[] = 'has-filename';
-			$bar       = $dom->createElement( 'div' );
-			$bar->setAttribute( 'class', 'code-filename' . ( $header_type !== '' ? ' is-' . $header_type : '' ) );
-
-			if ( $header_type === 'dots' ) {
-				$dots = $dom->createElement( 'span' );
-				$dots->setAttribute( 'class', 'code-dots' );
-				$dots->setAttribute( 'aria-hidden', 'true' );
-
-				for ( $i = 0; $i < 3; $i++ ) {
-					$dots->appendChild( $dom->createElement( 'i' ) );
-				}
-
-				$bar->appendChild( $dots );
-			}
-
-			if ( $bar_text !== '' ) {
-				$name = $dom->createElement( 'span' );
-				$name->setAttribute( 'class', 'code-filename-text' );
-				$name->appendChild( $dom->createTextNode( $bar_text ) );
-				$bar->appendChild( $name );
-
-				if ( $label_on && $lang_name !== '' && $bar_text !== $lang_name ) {
-					$tag = $dom->createElement( 'span' );
-					$tag->setAttribute( 'class', 'code-language' );
-					$tag->appendChild( $dom->createTextNode( $lang_name ) );
-					$bar->appendChild( $tag );
-				}
-			}
-
-			$element->insertBefore( $bar, $element->firstChild );
-		}
-
-		if ( $download ) {
-			$name = $filename !== '' ? $filename : 'code.' . ( $language !== '' ? $language : 'txt' );
-			$name = trim( (string) preg_replace( '/[^A-Za-z0-9._-]+/', '-', $name ), '-' );
-			$tool = DOM::create(
-				"<div class='code-download'><button type='button' class='code-download-button' data-filename='" . esc_attr( $name ) . "' title='" . esc_attr__( 'Download', 'aegis' ) . "' aria-label='" . esc_attr__( 'Download code', 'aegis' ) . "'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke='currentcolor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' width='24' height='24' fill='none' aria-hidden='true'><path d='M16 9v10M12 16l4 4 4-4M10 23h12'></path></svg></button><textarea hidden aria-label='" . esc_attr__( 'Code to copy', 'aegis' ) . "'>$escaped</textarea></div>"
-			);
-			$div  = DOM::get_element( 'div', $tool );
-
-			if ( $div ) {
-				$element->insertBefore( $element->ownerDocument->importNode( $div, true ), $element->firstChild );
-			}
-		}
-
 		// Inject the copy button HTML into the code block element.
 		if ( $copy ) {
 			$copy_dom = DOM::create( "<div class='copy-to-clipboard'><span >$copied</span><button type='button' class='click-to-copy-button' title='" . esc_attr( wp_strip_all_tags( $label ) ) . "' aria-label='" . esc_attr( wp_strip_all_tags( $label ) ) . "'>$svg</button><textarea hidden aria-label='" . esc_attr__( 'Code to copy', 'aegis' ) . "'>$escaped</textarea></div>" );
@@ -351,44 +249,6 @@ SVG;
 			}
 		}
 
-		// 4. Footer: text with an optional link, at the bottom of the block.
-		if ( $footer_text !== '' ) {
-			$classes[] = 'has-footer';
-			$footer    = $dom->createElement( 'div' );
-			$footer->setAttribute( 'class', 'code-footer' );
-
-			if ( $footer_link !== '' ) {
-				$anchor = $dom->createElement( 'a' );
-				$anchor->setAttribute( 'href', $footer_link );
-				$anchor->appendChild( $dom->createTextNode( $footer_text ) );
-
-				if ( ! empty( $attrs['footerLinkNewTab'] ) ) {
-					$anchor->setAttribute( 'target', '_blank' );
-					$anchor->appendChild( $dom->createTextNode( ' ' . __( '(opens in a new tab)', 'aegis' ) ) );
-				}
-
-				$anchor->setAttribute( 'rel', 'noopener noreferrer' );
-				$footer->appendChild( $anchor );
-			} else {
-				$footer->appendChild( $dom->createTextNode( $footer_text ) );
-			}
-
-			$element->appendChild( $footer );
-		}
-
-		$toggle = '';
-
-		if ( $collapsible ) {
-			$classes[] = 'is-collapsible';
-			$classes[] = 'is-collapsed';
-			$styles[]  = '--aegis-code-lines:' . $limit;
-			$more      = $this->text( $attrs, 'showMoreLabel' );
-			$less      = $this->text( $attrs, 'showLessLabel' );
-			$more      = $more !== '' ? $more : __( 'Show more', 'aegis' );
-			$less      = $less !== '' ? $less : __( 'Show less', 'aegis' );
-			$toggle    = '<button type="button" class="code-toggle" aria-expanded="false" data-more="' . esc_attr( $more ) . '" data-less="' . esc_attr( $less ) . '">' . esc_html( $more ) . '</button>';
-		}
-
 		if ( $styles !== [] ) {
 			$existing = trim( $element->getAttribute( 'style' ), '; ' );
 			$element->setAttribute( 'style', ( $existing !== '' ? $existing . ';' : '' ) . implode( ';', $styles ) );
@@ -396,7 +256,34 @@ SVG;
 
 		$element->setAttribute( 'class', trim( implode( ' ', array_unique( array_filter( $classes ) ) ) ) );
 
-		return $dom->saveHTML() . $toggle;
+		/**
+		 * Fires once the Code block is built, so an add-on can add classes, styles and elements.
+		 *
+		 * Nodes appended to `$dom` after `$element` are printed after the block.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param DOMElement                                                                                                $element The `<pre>` element (the `<code>` element when there is no `<pre>`).
+		 * @param DOMDocument                                                                                               $dom     Document that holds it.
+		 * @param array{content: string, language: string, language_name: string, language_label: bool, line_count: int, copy: bool} $context Shown code as unescaped text and what the theme resolved.
+		 * @param array<string, mixed>                                                                                      $attrs   Block attributes.
+		 */
+		do_action(
+			'aegis_code_block_element',
+			$element,
+			$dom,
+			array(
+				'content'        => $content,
+				'language'       => $language,
+				'language_name'  => $lang_name,
+				'language_label' => $label_on,
+				'line_count'     => count( $text_lines ) - $skip,
+				'copy'           => $copy,
+			),
+			$attrs
+		);
+
+		return $dom->saveHTML();
 	}
 
 	/**
@@ -522,51 +409,6 @@ SVG;
 	}
 
 	/**
-	 * A feature switch: the block's own setting if it has one, else the site default.
-	 * Pro features ignore a block's own setting unless Pro is available.
-	 *
-	 * @param array<string, mixed> $attrs   Block attributes.
-	 * @param string               $attr    Attribute name.
-	 * @param string               $key     Site default key.
-	 * @param bool                 $allowed Whether a block-level value may apply.
-	 */
-	private function flag( array $attrs, string $attr, string $key, bool $allowed ): bool {
-		if ( isset( $attrs[ $attr ] ) && $allowed ) {
-			return (bool) $attrs[ $attr ];
-		}
-
-		return $this->site_default( $key, false );
-	}
-
-	/**
-	 * Line numbers named by a list such as "3,7-9", as a set.
-	 *
-	 * @param string $list Comma-separated numbers and ranges.
-	 *
-	 * @return array<int, true>
-	 */
-	private function line_set( string $list ): array {
-		$set = [];
-
-		foreach ( explode( ',', $list ) as $part ) {
-			$part = trim( $part );
-
-			if ( preg_match( '/^(\d{1,4})\s*-\s*(\d{1,4})$/', $part, $m ) ) {
-				$from = min( (int) $m[1], (int) $m[2] );
-				$to   = min( max( (int) $m[1], (int) $m[2] ), $from + 500 );
-
-				for ( $n = $from; $n <= $to; $n++ ) {
-					$set[ $n ] = true;
-				}
-			} elseif ( ctype_digit( $part ) ) {
-				$set[ (int) $part ] = true;
-			}
-		}
-
-		return $set;
-	}
-
-	/**
 	 * The language named by a `language-xxx` class on the block, its `<pre>`, or its `<code>`.
 	 *
 	 * @param array<string, mixed> $block         Block.
@@ -594,6 +436,5 @@ SVG;
 	 */
 	public function scripts( Scripts $scripts ): void {
 		$scripts->add_file( 'copy-to-clipboard.js', [ 'copy-to-clipboard' ] );
-		$scripts->add_file( 'code-block-extras.js', [ 'code-download', 'code-toggle' ] );
 	}
 }
