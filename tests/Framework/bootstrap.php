@@ -34,6 +34,9 @@ namespace AegisTests\Framework {
 		/** @var array<string, mixed> Value apply_filters() returns for a tag instead of echoing its input. */
 		public static array $filter_results = [];
 
+		/** @var array<string, callable> Callback do_action() runs for a tag. */
+		public static array $action_callbacks = [];
+
 		/** @var array<string, int> Counts did_action() reports. */
 		public static array $did_actions = [];
 
@@ -72,6 +75,7 @@ namespace AegisTests\Framework {
 			self::$filters_applied   = [];
 			self::$filter_results    = [];
 			self::$did_actions       = [];
+			self::$action_callbacks  = [];
 		}
 	}
 }
@@ -135,6 +139,14 @@ namespace {
 		function apply_filters( $tag, $value, ...$args ) { // phpcs:ignore
 			Wp::$filters_applied[] = [ 'tag' => $tag, 'args' => [ $value, ...$args ] ];
 			return array_key_exists( $tag, Wp::$filter_results ) ? Wp::$filter_results[ $tag ] : $value;
+		}
+	}
+
+	if ( ! function_exists( 'did_action' ) ) {
+		function do_action( $tag, ...$args ) { // phpcs:ignore
+			if ( isset( Wp::$action_callbacks[ $tag ] ) ) {
+				( Wp::$action_callbacks[ $tag ] )( ...$args );
+			}
 		}
 	}
 
