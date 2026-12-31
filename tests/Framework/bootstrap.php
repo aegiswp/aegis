@@ -143,14 +143,6 @@ namespace {
 	}
 
 	if ( ! function_exists( 'did_action' ) ) {
-		function do_action( $tag, ...$args ) { // phpcs:ignore
-			if ( isset( Wp::$action_callbacks[ $tag ] ) ) {
-				( Wp::$action_callbacks[ $tag ] )( ...$args );
-			}
-		}
-	}
-
-	if ( ! function_exists( 'did_action' ) ) {
 		function did_action( $tag ) { // phpcs:ignore
 			return Wp::$did_actions[ $tag ] ?? 0;
 		}
