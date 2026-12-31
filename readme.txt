@@ -83,7 +83,6 @@ The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks ar
 * Changed: The theme framework asks Aegis Dash for integration and block settings through a companion interface and the aegis_framework_companion filter, instead of looking for Dash classes by name.
 * Changed: Pattern markup copied between files is shared through PHP partials. Output and registered pattern slugs are unchanged.
 * Changed: The Slider, Toggle, Countdown and Related Posts blocks are provided by Aegis Dash 1.1.0 or newer when it is active; the theme registers them only if the plugin has not, and hides its duplicate Slider and Related Posts patterns.
-* Changed: The GitHub updater holds back any release whose notes say "Requires Aegis Dash: X.Y.Z" (or "Requires Aegis plugin: X.Y.Z") until Aegis Dash is installed, active and new enough, with an admin notice.
 * Removed: Integrations icon set; no longer needed.
 * Removed: Theme payment and payment-brand folders under assets/icons/; payment packs live in the icons package.
 * Removed: Slater and Payrexx payment logo packs.
@@ -120,7 +119,6 @@ The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks ar
 * Fixed: The Icon block's icon library loads its icons, including All and search, in under a second.
 
 = 1.0.1 - 2026-10-19 =
-* Added: Theme updates from GitHub releases appear in Dashboard → Updates and on the Themes screen, with one-click updates, auto-updates, and release notes.
 * Added: A light/dark toggle in the editor top bar previews the canvas in either mode, remembered per user.
 * Added: Audio block styling: a padded card with a full-width player that fits small screens, and the caption inside the card.
 * Added: The site header stays fixed at the top of the screen while scrolling.
