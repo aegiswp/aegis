@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T12:56:15+00:00\n"
+"POT-Creation-Date: 2026-12-31T08:39:14+00:00\n"
 "Project-Id-Version: Aegis 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/aegis\n"
 "X-Domain: aegis\n"
@@ -42,6 +42,74 @@ msgstr ""
 
 #: vendor/aegis/framework/src/BlockVariations/AccordionList.php:61
 msgid "Accordion"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/BlockStyles.php:59
+msgid "Heading"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/BuilderNotice.php:135
+msgid "Unsupported Page Builder Detected"
+msgstr ""
+
+#. translators: %s: List of detected page builders
+#: vendor/aegis/framework/src/DesignSystem/BuilderNotice.php:138
+#, php-format
+msgid "The following page builder(s) are active: %s. Aegis is a native block theme and does not support third-party page builders. For the best experience, please use the WordPress Block Editor (Gutenberg)."
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/BuilderNotice.php:142
+msgid "Dismiss permanently"
+msgstr ""
+
+#: vendor/aegis/framework/src/BlockSettings/CopyToClipboard.php:229
+msgid "Copy to clipboard"
+msgstr ""
+
+#: vendor/aegis/framework/src/BlockSettings/CopyToClipboard.php:230
+#: patterns/utility/color-palette.php:50
+#: patterns/utility/gradients.php:45
+msgid "Copied!"
+msgstr ""
+
+#: vendor/aegis/framework/src/BlockSettings/CopyToClipboard.php:244
+msgid "Code to copy"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/Embed.php:78
+msgid "Embedded content"
+msgstr ""
+
+#. translators: %s: embed provider name.
+#: vendor/aegis/framework/src/DesignSystem/Embed.php:94
+#, php-format
+msgid "Play %s video"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/Embed.php:95
+msgid "embedded"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/Embed.php:98
+msgid "Play video"
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/Heading.php:116
+#: patterns/template/search.php:18
+#: vendor/aegis/framework/public/js/visibility-toggles.js:114
+msgid "Search Results"
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/Heading.php:120
+msgid "Search results for: "
+msgstr ""
+
+#: vendor/aegis/icons/src/Icon.php:141
+msgid " Icon"
+msgstr ""
+
+#: vendor/aegis/icons/src/Icon.php:263
+msgid "Image placeholder"
 msgstr ""
 
 #: vendor/aegis/icons/src/IconSets.php:227
@@ -82,9 +150,13 @@ msgid "Brand"
 msgstr ""
 
 #. translators: %s: icon set label
-#: vendor/aegis/framework/src/Icons/Library.php:109
+#: vendor/aegis/framework/src/Icons/Library.php:314
 #, php-format
 msgid "Aegis %s icons."
+msgstr ""
+
+#: vendor/aegis/framework/src/Integrations/MetaBox.php:144
+msgid "Meta Box Field"
 msgstr ""
 
 #: vendor/aegis/framework/src/CoreBlocks/Navigation.php:191
@@ -95,6 +167,22 @@ msgstr ""
 #: vendor/aegis/framework/src/CoreBlocks/Navigation.php:193
 #, php-format
 msgid "Show %s submenu"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/NavigationOverlay.php:54
+msgid "Slide-in Drawer"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/NavigationOverlay.php:62
+msgid "Slide-in Left"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/NavigationOverlay.php:70
+msgid "Fullscreen Overlay"
+msgstr ""
+
+#: vendor/aegis/framework/src/DesignSystem/NavigationOverlay.php:78
+msgid "Scroll Overlay"
 msgstr ""
 
 #: vendor/aegis/framework/src/BlockVariations/Newsletter.php:61
@@ -110,6 +198,46 @@ msgstr ""
 
 #: vendor/aegis/framework/src/BlockVariations/Newsletter.php:222
 msgid "Thanks for subscribing."
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/PostExcerpt.php:120
+msgid "this post"
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/PostExcerpt.php:121
+msgid " about "
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/PostTerms.php:154
+msgid "All"
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/PostTitle.php:59
+#: patterns/blog/featured-blog-feed.php:69
+#: patterns/blog/latest-posts.php:14
+#: patterns/blog/single-column.php:14
+#: patterns/pages/home.php:1284
+msgid "Latest Posts"
+msgstr ""
+
+#: vendor/aegis/framework/src/Integrations/WooCommerce/ProductGalleryLightbox.php:105
+msgid "Enlarge"
+msgstr ""
+
+#: vendor/aegis/framework/src/Integrations/WooCommerce/ProductGalleryLightbox.php:162
+msgid "Close"
+msgstr ""
+
+#: vendor/aegis/framework/src/Integrations/WooCommerce/ProductGalleryLightbox.php:163
+msgid "Previous"
+msgstr ""
+
+#: vendor/aegis/framework/src/Integrations/WooCommerce/ProductGalleryLightbox.php:164
+msgid "Next"
+msgstr ""
+
+#: vendor/aegis/framework/src/Integrations/WooCommerce/ProductGalleryLightbox.php:165
+msgid "Enlarged images"
 msgstr ""
 
 #: vendor/aegis/framework/src/BlockSettings/QueryEnhancements.php:618
@@ -291,8 +419,35 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+#: vendor/aegis/framework/src/CoreBlocks/QueryTitle.php:102
+msgid "Archive"
+msgstr ""
+
+#: vendor/aegis/framework/src/Integrations/WooCommerce/SaleBadge.php:64
+#: vendor/aegis/framework/src/Integrations/WooCommerce/SaleBadge.php:81
+msgid "Sale"
+msgstr ""
+
+#. translators: %d: discount percentage
+#: vendor/aegis/framework/src/Integrations/WooCommerce/SaleBadge.php:68
+#, php-format
+msgid "−%d%%"
+msgstr ""
+
 #: vendor/aegis/framework/src/BlockVariations/Svg.php:85
 msgid "SVG"
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/TableOfContents.php:68
+msgid "Table of Contents"
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/TableOfContents.php:69
+msgid "Contents"
+msgstr ""
+
+#: vendor/aegis/framework/src/CoreBlocks/TableOfContents.php:70
+msgid "Table of contents"
 msgstr ""
 
 #. translators: %s: Publish date.
@@ -601,13 +756,6 @@ msgstr ""
 
 #: patterns/blog/featured-blog-feed.php:26
 msgid "This layout is perfect for building a professional news hub or blog, keeping your readers engaged with your most recent content at a glance."
-msgstr ""
-
-#: patterns/blog/featured-blog-feed.php:69
-#: patterns/blog/latest-posts.php:14
-#: patterns/blog/single-column.php:14
-#: patterns/pages/home.php:1284
-msgid "Latest Posts"
 msgstr ""
 
 #: patterns/blog/featured-blog-feed.php:73
@@ -8019,11 +8167,6 @@ msgctxt "Pattern description"
 msgid "Template Search pattern."
 msgstr ""
 
-#: patterns/template/search.php:18
-#: vendor/aegis/framework/public/js/visibility-toggles.js:114
-msgid "Search Results"
-msgstr ""
-
 #: patterns/template/search.php:27
 msgid "Results"
 msgstr ""
@@ -8590,11 +8733,6 @@ msgstr ""
 #: patterns/utility/color-palette.php:6
 msgctxt "Pattern description"
 msgid "Color Palette pattern."
-msgstr ""
-
-#: patterns/utility/color-palette.php:50
-#: patterns/utility/gradients.php:45
-msgid "Copied!"
 msgstr ""
 
 #: patterns/utility/dark-mode-toggle.php:3

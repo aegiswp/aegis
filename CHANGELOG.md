@@ -7,10 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- The Code block file name and header bar, highlighted and blurred lines, footer, height limit, "Show more", download button and copy button position now need Aegis Pro. The theme keeps the copy button, line numbers, line wrapping, language label, syntax colours, tab size and padding. Saved block settings are kept.
-
 ## [1.2.0] - 2026-12-24
 
 ### Added
@@ -62,23 +58,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Block order set to 0 for Mobile or Desktop now applies on the live site, not only in the editor.
 - A reordered block inside another reordered block now keeps its own order.
 - Removed Landscape and Tablet buttons that did nothing. A working Tablet value replaces them.
-- A collapsed Code block now shows the number of lines you set when it has a header or footer, and the footer no longer sits over the code.
 - Icons: several icons used by patterns did not load in the WordPress 7.2 editor, because WordPress no longer offers them in its own icon library. The theme now provides them.
 - Icons: patterns no longer point at icons that are missing or only come with Aegis Pro (Funnel Sales, Funnel Thank You, Icon Boxes).
 - Icons: the fix that keeps icon names valid when a template is saved had no effect, and converting an old image icon with a custom colour lost its size and spacing.
 - Site Editor: with a child theme active, templates and template parts show the child theme's own files, and customised templates keep their saved content. The editor used to replace them with the parent theme's file whenever that file used patterns, and saving would have stored the parent's content.
 - Code block: **line numbers** now show. The block only got a `show-line-numbers` class with no rule behind it, so nothing appeared; each line is now numbered.
-- Code block: syntax highlighting for PHP, JavaScript/TypeScript, JSON, HTML/XML, CSS, shell, SQL, Python/Ruby, YAML/INI, C-family and diff, done on the server with the theme's colour tokens (no script, saved markup unchanged). Also per-block starting line number, tab size, blurred lines, hover-only highlights, header styles, footer text and link, maximum height, custom copy and show-more text, and copy button position. Pro options apply only when the `aegis_code_block_pro_available` filter returns true (Aegis Dash returns true while Aegis Pro is active).
-- Code block: the language label and file name are now a header bar across the top of the block (with a divider), and the copy and download buttons sit inside it.
+- Code block: syntax highlighting for PHP, JavaScript/TypeScript, JSON, HTML/XML, CSS, shell, SQL, Python/Ruby, YAML/INI, C-family and diff, done on the server with the theme's colour tokens (no script, saved markup unchanged). Also a per-block starting line number, tab size and custom copy text.
+- Code block: the language label is now a header bar across the top of the block (with a divider), and the copy button sits inside it.
 - Code block: 36 individual languages (PHP, JavaScript, TypeScript, JSX, TSX, JSON, HTML, XML, SVG, CSS, SCSS, Less, Bash, Shell, Zsh, Dash, Fish, Terminal, PowerShell, Batch, SQL, Python, Ruby, YAML, INI, TOML, Diff, Dockerfile, Java, C, C++, C#, Go, Rust, Kotlin and Swift) replace the grouped list, each with its own display name; Terminal, PowerShell, Batch and Dockerfile get command-line colouring.
 - Code block: CI/CD is available as a language (GitHub Actions, GitLab CI and similar pipeline files): pipeline keys such as `jobs`, `steps`, `uses` and `run`, `${{ expressions }}`, `$VARIABLES`, action references and comments.
 - Code block: syntax colouring now sees the start of every line, so line-anchored rules (YAML and INI keys, Diff lines, Markdown headings and lists, Dockerfile instructions, prompts) work on lines after the first; before, they could be skipped after a blank line or indentation.
 - Code block: Markdown and Directory tree (file listings such as `├── src/`) are available as languages. Markdown colours headings, bold, italic, inline code, links, lists, quotes and fences; Directory tree colours the tree lines, folder names, file extensions and `#` notes.
 - Code block: Git, npm, Nginx, Apache and GraphQL are available as languages. Git and npm colour commands, subcommands, flags and `$` prompts; Nginx and Apache colour directives, blocks and variables; GraphQL colours operations, types, variables and directives.
-- Code block: Mermaid and React are available as languages, the language list is alphabetical, the line-number column has a slightly darker background, and the copy and download buttons have a softer border with a hover state.
-- Code block: a header bar with no text of its own now shows the language, and a bar with text shows the language beside it, so the language label no longer disappears with the Dots, Pill or Plain styles. The Pill style now shows.
-- Code block: the copy and download buttons were covered by the header bar and could not be clicked; they now sit above it. The copy script falls back to the older copy method when the clipboard API is refused.
-- Code block: line numbers no longer drop bold, italic or links, and the highlighted line keeps its indent. Code blocks no longer show an empty horizontal scrollbar when nothing overflows (`pre` used `overflow-x: scroll`).
+- Code block: Mermaid and React are available as languages, the language list is alphabetical, the line-number column has a slightly darker background, and the copy button has a softer border with a hover state.
+- Code block: the copy button was covered by the header bar and could not be clicked; it now sits above it. The copy script falls back to the older copy method when the clipboard API is refused.
+- Code block: line numbers no longer drop bold, italic or links. Code blocks no longer show an empty horizontal scrollbar when nothing overflows (`pre` used `overflow-x: scroll`).
 
 ### Removed
 
@@ -88,6 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The Code block download button and "Show more" collapsing moved to Aegis Pro, with the file name bar, highlighted and blurred lines, footer, height limit and copy button position. The theme keeps the copy button, line numbers, line wrapping, language label, syntax colours, tab size and padding. Saved block settings are kept.
 - Smaller inline CSS: comments are no longer sent to the page, the menu overlay variants load only when a menu uses one, and the light and dark colour rules share one copy of the palette, and page views register only the icons a page uses, as the editor and REST API still list all of them.
 - An `accessibility.txt` statement ships with the theme.
 - Header menus are named "Main" and footer menus "Footer", so screen readers no longer repeat "menu".
