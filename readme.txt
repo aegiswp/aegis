@@ -59,7 +59,7 @@ The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks ar
 
 == Changelog ==
 
-= 1.2.0 - 2026-12-24 =
+= 1.2.0 - 2027-01-01 =
 * Added: Styles for the Accordion, Tabs, Playlist, Math, Terms Query and Time to Read blocks in light and dark mode, and a Surface style for accordion items.
 * Added: Reading time in the single post templates.
 * Added: Filter, Transform and Shadow values for Mobile, Tablet and phones in landscape.
