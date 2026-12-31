@@ -64,7 +64,8 @@ The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks ar
 * Added: Reading time in the single post templates.
 * Added: Filter, Transform and Shadow values for Mobile, Tablet and phones in landscape.
 * Added: Text shadow presets on WordPress 7.2.
-* Added: Code block line numbers, server-side syntax highlighting for many languages, and a header bar with copy and download buttons.
+* Added: Code block line numbers, server-side syntax highlighting for many languages, and a language label bar with the copy button.
+* Changed: The Code block download button and "Show more" collapsing moved to Aegis Pro. Saved block settings are kept.
 * Changed: Grid, Display, Image and Position settings follow the preview menu in the editor, with a new Tablet value.
 * Changed: Smaller inline CSS, and only the icons a page uses are registered on it.
 * Changed: The FAQ patterns use the Accordion block. FAQs already added to a page stay as they are.
