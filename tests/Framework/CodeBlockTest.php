@@ -12,6 +12,8 @@ namespace AegisTests\Framework {
 	use DOMElement;
 	use PHPUnit\Framework\TestCase;
 
+	require_once __DIR__ . '/action-stub.php';
+
 	final class CodeBlockTest extends TestCase {
 
 		private const BLOCK = '<pre class="wp-block-code"><code>one' . "\n" . 'two</code></pre>';
