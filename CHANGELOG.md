@@ -5,8 +5,6 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
 ## [1.2.0] - 2027-01-01
 
 ### Added
@@ -15,21 +13,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reading time next to the date in the single post templates.
 - Filter, Transform and Shadow can have their own values on Mobile, Tablet and phones in landscape. Choose the device in the preview menu in the top bar.
 - Text shadow presets (Small, Medium, Large) on WordPress 7.2, in place of the two WordPress defaults, and fixed mobile (480px) and tablet (782px) widths for per-device styles.
+- Code block: server-side syntax highlighting for PHP, JavaScript, TypeScript, JSX, TSX, JSON, HTML, XML, SVG, CSS, SCSS, Less, Bash, Shell, Zsh, Dash, Fish, Terminal, PowerShell, Batch, SQL, Python, Ruby, YAML, INI, TOML, Diff, Dockerfile, Java, C, C++, C#, Go, Rust, Kotlin, Swift, Markdown, Directory tree, Git, npm, Nginx, Apache, GraphQL, Mermaid, React and CI/CD files, in the theme's colours.
+- Code block: a language label bar with the copy button, a starting line number, tab size and custom copy text. The editor controls for line numbers, highlighting and the language label come from Aegis Dash.
 
 ### Fixed
 
 - The Sub Heading style now appears on the Query Title block. It was registered under a block name that does not exist.
 - The Pullquote block shows its top and bottom lines again. They had a width but no line style.
 - Links in a Breadcrumbs block placed in post content are no longer underlined.
-- Saved icons, including the header and hero logo, no longer disappear when the Icon block feature is switched off in Aegis Dash. The setting still controls the extra Icon block options.
+- Saved icons, including the header and hero logo, always display, even when the Icon block options are switched off.
 - A sticky header no longer covers links and fields reached with the keyboard. The theme adds scroll padding when the header is sticky through the block controls. If you made it sticky with CSS on `body`, change `body` to `:root` so the scroll padding applies.
 - The page no longer jumps when the Lexend fonts load: the two fonts every page uses are preloaded.
 - The Slide-in Drawer, Slide-in Left, Fullscreen Overlay and Scroll Overlay navigation styles no longer hide the whole menu.
-- Captions, images, tables and long embed addresses in posts no longer run off the side of the screen.
-- Author archives no longer run off the side of a small phone screen.
+- Captions, images, tables and long embed addresses in posts no longer run off-canvas.
+- Author archives no longer run off-canvas on small phones.
 - The header, footer and navigation links in the sample content no longer lead to a "Page not found" page on a new site. They link to a page once it exists.
 - With WordPress's Hover state selected, the Filter, Transform and Shadow controls now change the hover values instead of the default ones, and panels without hover values are hidden.
-- The arrow after the Aegis Pro links in the Button settings no longer shows as garbled characters.
 - Underlined text links lose the underline on hover, so hovering is visible without colour.
 - Demo links in two contact patterns and one hero pattern no longer point to missing page sections.
 - Navigation widgets print as navigation landmarks.
@@ -40,7 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Links in footer paragraphs are underlined.
 - Theme links that open in a new tab say so, and the theme's admin links open in the same tab.
 - Escape closes a header submenu that is open because of hover or keyboard focus.
-- The WordPress.org package offers to install Aegis Dash from the WordPress.org plugin directory.
 - Visitors who ask for reduced motion see a still picture in place of an animated GIF uploaded through the browser.
 - Blog, home and archive grids request an image sized for the card, not the full file.
 - Image placeholders show only a centred icon, also in the editor, and an empty linked image no longer causes a fatal error.
@@ -51,29 +49,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Higher contrast for the quote mark in the large quote pattern, and a label on the hidden field of the copy button.
 - Saved icons that WordPress 7.2 renamed, such as the close icon, show in the editor again instead of a placeholder box.
 - Eleven payment icons keep all their parts when printed with `wp_get_icon()`.
-- The editor no longer logs a warning about the deprecated `ButtonGroup` component on WordPress 7.2, and selecting a Button block no longer logs one about toolbar controls.
 - A block's hover filter now applies when the block also has a normal filter.
 - The Grid, Display, Image and Position panels no longer disappear when WordPress's Responsive styles editing is on.
-- Zero padding, margin and z-index set on blocks now apply on the live site, as they do in the editor.
+- Zero padding, margin and z-index set on blocks now apply on the frontend, as they do in the editor.
 - The label in the two featured blog patterns no longer has a zero line height.
-- Block order set to 0 for Mobile or Desktop now applies on the live site, not only in the editor.
+- Block order set to 0 for Mobile or Desktop now applies on the frontend, not only in the editor.
 - A reordered block inside another reordered block now keeps its own order.
-- Removed Landscape and Tablet buttons that did nothing. A working Tablet value replaces them.
-- Icons: several icons used by patterns did not load in the WordPress 7.2 editor, because WordPress no longer offers them in its own icon library. The theme now provides them.
-- Icons: patterns no longer point at icons that are missing or only come with Aegis Pro (Funnel Sales, Funnel Thank You, Icon Boxes).
-- Icons: the fix that keeps icon names valid when a template is saved had no effect, and converting an old image icon with a custom colour lost its size and spacing.
+- Removed Landscape and Tablet buttons that did nothing.
+- Icons used by patterns load in the WordPress 7.2 editor.
+- Patterns no longer point at missing icons (Funnel Sales, Funnel Thank You, Icon Boxes).
+- Converting an old image icon with a custom colour keeps its size and spacing.
 - Site Editor: with a child theme active, templates and template parts show the child theme's own files, and customised templates keep their saved content. The editor used to replace them with the parent theme's file whenever that file used patterns, and saving would have stored the parent's content.
-- Code block: **line numbers** now show. The block only got a `show-line-numbers` class with no rule behind it, so nothing appeared; each line is now numbered.
-- Code block: syntax highlighting for PHP, JavaScript/TypeScript, JSON, HTML/XML, CSS, shell, SQL, Python/Ruby, YAML/INI, C-family and diff, done on the server with the theme's colour tokens (no script, saved markup unchanged). Also a per-block starting line number, tab size and custom copy text.
-- Code block: the language label is now a header bar across the top of the block (with a divider), and the copy button sits inside it.
-- Code block: 36 individual languages (PHP, JavaScript, TypeScript, JSX, TSX, JSON, HTML, XML, SVG, CSS, SCSS, Less, Bash, Shell, Zsh, Dash, Fish, Terminal, PowerShell, Batch, SQL, Python, Ruby, YAML, INI, TOML, Diff, Dockerfile, Java, C, C++, C#, Go, Rust, Kotlin and Swift) replace the grouped list, each with its own display name; Terminal, PowerShell, Batch and Dockerfile get command-line colouring.
-- Code block: CI/CD is available as a language (GitHub Actions, GitLab CI and similar pipeline files): pipeline keys such as `jobs`, `steps`, `uses` and `run`, `${{ expressions }}`, `$VARIABLES`, action references and comments.
-- Code block: syntax colouring now sees the start of every line, so line-anchored rules (YAML and INI keys, Diff lines, Markdown headings and lists, Dockerfile instructions, prompts) work on lines after the first; before, they could be skipped after a blank line or indentation.
-- Code block: Markdown and Directory tree (file listings such as `├── src/`) are available as languages. Markdown colours headings, bold, italic, inline code, links, lists, quotes and fences; Directory tree colours the tree lines, folder names, file extensions and `#` notes.
-- Code block: Git, npm, Nginx, Apache and GraphQL are available as languages. Git and npm colour commands, subcommands, flags and `$` prompts; Nginx and Apache colour directives, blocks and variables; GraphQL colours operations, types, variables and directives.
-- Code block: Mermaid and React are available as languages, the language list is alphabetical, the line-number column has a slightly darker background, and the copy button has a softer border with a hover state.
-- Code block: the copy button was covered by the header bar and could not be clicked; it now sits above it. The copy script falls back to the older copy method when the clipboard API is refused.
-- Code block: line numbers no longer drop bold, italic or links. Code blocks no longer show an empty horizontal scrollbar when nothing overflows (`pre` used `overflow-x: scroll`).
+- Code block line numbers now show.
+- The Code block copy button works when the browser refuses clipboard access.
+- Code blocks keep bold, italic and links with line numbers on, and no longer show an empty horizontal scrollbar.
 
 ### Removed
 
@@ -83,8 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The Code block download button and "Show more" collapsing moved to Aegis Pro, with the file name bar, highlighted and blurred lines, footer, height limit and copy button position. The theme keeps the copy button, line numbers, line wrapping, language label, syntax colours, tab size and padding. The editor controls for these, other than copy to clipboard, come from Aegis Dash; on its own the theme shows saved settings. Saved block settings are kept.
-- Smaller inline CSS: comments are no longer sent to the page, the menu overlay variants load only when a menu uses one, and the light and dark colour rules share one copy of the palette, and page views register only the icons a page uses, as the editor and REST API still list all of them.
+- The theme's Code block no longer has a download button or "Show more" collapsing. Saved block settings are kept.
+- Smaller inline CSS, and pages load only the icons they use.
 - An `accessibility.txt` statement ships with the theme.
 - Header menus are named "Main" and footer menus "Footer", so screen readers no longer repeat "menu".
 - Embedded posts no longer print Article structured data unless the `aegis_embed_article_schema` filter turns it on.
@@ -93,9 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Grid, Display, Image and Position settings now follow the preview menu in the editor's top bar, with a new Tablet value (481px to 781px). Tablets without one use the Mobile value, so existing pages look the same. A **Phone in landscape** switch in the Mobile preview sets values for phones held sideways.
 - The **Text** shadow tab and the Hide on Mobile, Tablet and Desktop switches now show only on blocks that already use them, where WordPress has its own control for new ones. Saved settings keep working.
 - The six Slider patterns (`slider-books`, `slider-features`, `slider-hero`, `slider-portfolio`, `slider-team`, `slider-testimonials`) are no longer shipped by the theme. The Aegis Dash plugin provides them under the same slugs, so nothing changes on sites where Dash is active.
-- The theme no longer has a build step: `npm run build`, `npm run dev` and the JavaScript, CSS and type linters are gone with the block sources.
-- The Separator block's border colour in `theme.json` no longer uses `!important`.
-- 57 patterns now declare `Viewport Width: 1280`, and those without a description have one, so the inserter previews render at the intended width.
+- Pattern previews in the inserter render at the intended width.
 
 ## [1.1.0] - 2026-11-20
 
