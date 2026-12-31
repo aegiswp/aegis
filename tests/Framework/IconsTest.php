@@ -644,11 +644,11 @@ final class IconsTest extends TestCase {
 
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
-	public function test_library_does_nothing_when_the_icon_block_is_off(): void {
+	public function test_library_registers_icons_when_the_icon_block_is_off(): void {
 		Wp::$filter_results['aegis_framework_companion'] = new FakeCompanion( [], false );
 		$registered                                       = $this->register_library( '7.1' );
 
-		$this->assertSame( [], $registered['collections'] );
+		$this->assertArrayHasKey( 'wordpress/kept', $registered['icons'] );
 	}
 
 	/**

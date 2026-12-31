@@ -195,7 +195,9 @@ class Library {
 	}
 
 	/**
-	 * The icon sets that can be registered, keyed by lowercase slug, or null when icons are off.
+	 * The icon sets that can be registered, keyed by lowercase slug, or null without core's icon registry.
+	 *
+	 * The Icon block setting is not checked here: saved content needs its icons either way.
 	 *
 	 * @since 1.2.0
 	 *
@@ -207,10 +209,6 @@ class Library {
 		}
 
 		if ( ! function_exists( 'wp_register_icon_collection' ) || ! function_exists( 'wp_register_icon' ) ) {
-			return null;
-		}
-
-		if ( ! IconFeatures::block_enabled() ) {
 			return null;
 		}
 
