@@ -94,8 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The image lightbox is off by default (`settings.lightbox.enabled` is `false` in `theme.json`). Turn it on per image in the editor.
 - **Blocks move to the Aegis plugin**: Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts are now provided by the Aegis plugin 1.1.0 or newer when it is active. The theme still contains the blocks and registers each one only if the plugin has not; with the plugin providing them, the theme's duplicate Slider and Related Posts patterns are hidden. Existing content is unchanged. The next theme release removes the blocks from the theme.
-- **Repository and companion plugin renamed.** The theme repository is now `aegiswp/aegis` and the companion plugin is Aegis Dash (`aegiswp/aegis-dash`, folder `aegis-dash/`). The onboarding notice installs Aegis Dash from `aegis-dash.zip`. The update hold reads the running plugin's version when the plugin is loaded, so it no longer depends on the plugin's folder name, and release notes may say `Requires Aegis Dash: X.Y.Z` as well as `Requires Aegis plugin: X.Y.Z`.
-- **Update hold**: the GitHub updater does not offer a release whose notes contain `Requires Aegis plugin: X.Y.Z` until the Aegis plugin is installed, active and at least that version, and shows an admin notice explaining the wait.
+- **Repository and companion plugin renamed.** The theme repository is now `aegiswp/aegis` and the companion plugin is Aegis Dash (`aegiswp/aegis-dash`, folder `aegis-dash/`). The onboarding notice installs Aegis Dash from `aegis-dash.zip`.
 - Companion plugin notice mentions that the Aegis blocks need plugin 1.1.0 or newer, and warns when the active plugin is older.
 - **Store Footer Default**: the © and · in the copyright line display correctly (the file was saved in the wrong text encoding).
 - Event page patterns use category `event` (with `pages`) instead of `events`, so sections and full pages share one Event inserter category.
@@ -111,7 +110,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- The `aegis_theme_update_repository` and `aegis_companion_package_url` filters, which nothing used. The updater and the companion install use the Aegis GitHub repositories directly.
+- The `aegis_companion_package_url` filter, which nothing used.
 - The one-off `migrate:video` script and the empty root PHPUnit suite; the Makefile (every target only forwarded to npm or Composer).
 - The theme's own Video block player (script, stylesheet and settings). The Aegis Video add-on provides the player; the standard WordPress player is used without it.
 - Latest Posts Carousel pattern (`slider-latest-posts`). It uses the Pro Query Loop carousel, so it now ships with Aegis Pro (`patterns/aegis/slider/latest-posts.php`).
@@ -205,7 +204,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Theme updates from GitHub releases through WordPress's native update screens. `style.css` declares `Update URI: https://github.com/aegiswp/aegis`, and `GitHubUpdater` answers core's `update_themes_github.com` check with the latest release's `aegis.zip`, so new versions appear in Dashboard → Updates and on the Themes screen with "update now", auto-updates, and release notes. The repository is filterable via `aegis_theme_update_repository`.
 - Editor light/dark preview toggle: a top-bar button beside Settings and Styles (and "Preview in dark/light mode" in the View menu) switches the editor canvas between light and dark using the same tokens as the front end. The choice is saved per user; the WordPress interface itself is unchanged. Available in the post and Site Editor, and skipped when dark mode is disabled.
 - Audio block styling in `theme.json`: a card with the Neutral 100 background, the theme border radius, and inner padding. The player fills the card and can shrink below core's 300px minimum on narrow screens, and the caption sits inside the card. Supporting CSS loads only on pages with an Audio block.
 - Sticky site header: the header template part stays fixed at the top while scrolling, below the admin bar on desktop and at the very top on phones, with an opaque Neutral 0 background. Controlled by `settings.custom.header` in `theme.json` (`position`, `top`, `zIndex`, `background`).
