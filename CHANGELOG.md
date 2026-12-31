@@ -82,7 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The Code block download button and "Show more" collapsing moved to Aegis Pro, with the file name bar, highlighted and blurred lines, footer, height limit and copy button position. The theme keeps the copy button, line numbers, line wrapping, language label, syntax colours, tab size and padding. Saved block settings are kept.
+- The Code block download button and "Show more" collapsing moved to Aegis Pro, with the file name bar, highlighted and blurred lines, footer, height limit and copy button position. The theme keeps the copy button, line numbers, line wrapping, language label, syntax colours, tab size and padding. The editor controls for these, other than copy to clipboard, come from Aegis Dash; on its own the theme shows saved settings. Saved block settings are kept.
 - Smaller inline CSS: comments are no longer sent to the page, the menu overlay variants load only when a menu uses one, and the light and dark colour rules share one copy of the palette, and page views register only the icons a page uses, as the editor and REST API still list all of them.
 - An `accessibility.txt` statement ships with the theme.
 - Header menus are named "Main" and footer menus "Footer", so screen readers no longer repeat "menu".
