@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Site Editor preview is no longer blank. Templates and template parts that use patterns now arrive with the patterns filled in.
 - The Sub Heading style now appears on the Query Title block. It was registered under a block name that does not exist.
 - The Pullquote block shows its top and bottom lines again. They had a width but no line style.
 - Links in a Breadcrumbs block placed in post content are no longer underlined.

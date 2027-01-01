@@ -1,11 +1,9 @@
 <?php
 /**
- * Pattern-only templates for Site Editor REST and front-end expansion.
+ * Expands wp:pattern references in file templates for the front end and view requests.
  *
- * WordPress 7.0 resolves wp:pattern blocks server-side in template REST responses.
- * Large patterns (pages-home) expand to hundreds of blocks and prevent the Site
- * Editor from loading. This class preserves lean on-disk markup for editor REST
- * routes and expands patterns for view context (front-end / previews).
+ * Editor requests are left to WordPress, which resolves the patterns itself. The
+ * Site Editor previews need that resolved markup to draw anything.
  *
  * @package Aegis\Framework\DesignSystem
  * @since   1.0.0
@@ -22,8 +20,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 use function did_action;
 use function preg_match;
-use function realpath;
-use function str_starts_with;
 
 /**
  * Resolves wp:pattern placeholders in template content to registered pattern markup.
@@ -106,7 +102,7 @@ final class TemplatePatternExpander {
 	}
 
 	/**
-	 * Route template REST responses to the preserve or expand handlers.
+	 * Expand patterns in view-context template REST responses.
 	 *
 	 * @param WP_REST_Response|\WP_Error $response Response.
 	 * @param array                      $handler  Route handler.
@@ -125,98 +121,11 @@ final class TemplatePatternExpander {
 			return $response;
 		}
 
-		$context = $request->get_param( 'context' );
-		$route   = $request->get_route();
-
-		if ( $context === 'edit' || $route === '/wp/v2/templates/lookup' ) {
-			return $this->preserve_pattern_templates_for_edit( $response, $request, $route );
-		}
-
-		if ( $context === 'view' ) {
+		if ( $request->get_param( 'context' ) === 'view' ) {
 			return $this->expand_pattern_templates_in_response( $response );
 		}
 
 		return $response;
-	}
-
-	/**
-	 * Keep on-disk wp:pattern placeholders in editor-bound template responses.
-	 *
-	 * @param WP_REST_Response $response Response.
-	 * @param WP_REST_Request  $request  Current request.
-	 * @param string           $route    Request route.
-	 */
-	private function preserve_pattern_templates_for_edit( WP_REST_Response $response, WP_REST_Request $request, string $route ): WP_REST_Response {
-		$data = $response->get_data();
-
-		if ( ! is_array( $data ) ) {
-			return $response;
-		}
-
-		if ( $this->is_indexed_template_list( $data ) ) {
-			foreach ( $data as $index => $item ) {
-				if ( ! is_array( $item ) ) {
-					continue;
-				}
-				$type           = str_contains( $route, 'template-parts' ) ? 'wp_template_part' : 'wp_template';
-				$data[ $index ] = $this->maybe_preserve_template_item( $item, $type, $route );
-			}
-			$response->set_data( $data );
-
-			return $response;
-		}
-
-		$slug = $this->resolve_template_slug_from_route( $route, $request, $data );
-		if ( $slug === '' ) {
-			return $response;
-		}
-
-		$type = str_contains( $route, 'template-parts' ) ? 'wp_template_part' : 'wp_template';
-		$response->set_data( $this->maybe_preserve_template_item( $data, $type, $route, $slug ) );
-
-		return $response;
-	}
-
-	/**
-	 * Restore lean on-disk markup for a template row when patterns are involved.
-	 *
-	 * @param array<string, mixed> $item  Template row.
-	 * @param string               $type  Template type.
-	 * @param string               $route Request route.
-	 * @param string               $slug  Template slug override.
-	 *
-	 * @return array<string, mixed>
-	 */
-	private function maybe_preserve_template_item( array $item, string $type, string $route, string $slug = '' ): array {
-		$slug = $slug !== '' ? $slug : (string) ( $item['slug'] ?? '' );
-		if ( $slug === '' ) {
-			return $item;
-		}
-
-		// Customised (database) and plugin-provided templates keep their own content.
-		if ( in_array( (string) ( $item['source'] ?? 'theme' ), array( 'custom', 'plugin' ), true ) ) {
-			return $item;
-		}
-
-		$file = $this->read_theme_template_file( $slug, $type );
-		if ( $file === '' || ! str_contains( $file, 'wp:pattern' ) ) {
-			return $item;
-		}
-
-		$before = (string) ( $item['content']['raw'] ?? '' );
-		if ( $before === $file ) {
-			return $item;
-		}
-
-		if ( ! isset( $item['content'] ) || ! is_array( $item['content'] ) ) {
-			$item['content'] = array();
-		}
-
-		$item['content']['raw']      = $file;
-		$item['content']['block']    = $file;
-		$item['content']['rendered'] = '';
-
-		return $item;
 	}
 
 	/**
@@ -243,75 +152,6 @@ final class TemplatePatternExpander {
 		$response->set_data( $data );
 
 		return $response;
-	}
-
-	/**
-	 * Whether the response data is an indexed list of template rows.
-	 *
-	 * @param array<int|string, mixed> $data Response data.
-	 */
-	private function is_indexed_template_list( array $data ): bool {
-		return isset( $data[0] ) && is_array( $data[0] ) && isset( $data[0]['slug'] );
-	}
-
-	/**
-	 * Resolve the template slug from response data, request or route.
-	 *
-	 * @param string               $route   Request route.
-	 * @param WP_REST_Request      $request Current request.
-	 * @param array<string, mixed> $data    Response data.
-	 */
-	private function resolve_template_slug_from_route( string $route, WP_REST_Request $request, array $data ): string {
-		if ( ! empty( $data['slug'] ) ) {
-			return (string) $data['slug'];
-		}
-
-		if ( $route === '/wp/v2/templates/lookup' ) {
-			return (string) $request->get_param( 'slug' );
-		}
-
-		if ( preg_match( '#^/wp/v2/(?:template-parts|templates)/[^/]+//([^/]+)$#', $route, $matches ) ) {
-			return $matches[1];
-		}
-
-		return '';
-	}
-
-	/**
-	 * Read the on-disk template or template-part file for a slug.
-	 *
-	 * The child theme's file wins over the parent's, as it does in WordPress.
-	 *
-	 * @param string $slug Template slug.
-	 * @param string $type Template type.
-	 */
-	private function read_theme_template_file( string $slug, string $type ): string {
-		$folder     = $type === 'wp_template_part' ? '/parts/' : '/templates/';
-		$themes     = array_unique( array( get_stylesheet_directory(), get_template_directory() ) );
-		$candidates = array( $slug );
-
-		// The slug can come from a request, so only plain template names may reach the file system.
-		if ( ! preg_match( '/^[A-Za-z0-9_-]+$/', $slug ) ) {
-			return '';
-		}
-
-		if ( $slug === 'home' ) {
-			$candidates[] = 'front-page';
-		}
-
-		foreach ( $candidates as $candidate_slug ) {
-			foreach ( $themes as $theme ) {
-				$root = realpath( $theme . $folder );
-				$path = realpath( $theme . $folder . $candidate_slug . '.html' );
-
-				// Stay inside the theme's templates or parts folder.
-				if ( $path && $root && str_starts_with( $path, $root . DIRECTORY_SEPARATOR ) && is_readable( $path ) ) {
-					return (string) file_get_contents( $path );
-				}
-			}
-		}
-
-		return '';
 	}
 
 	/**

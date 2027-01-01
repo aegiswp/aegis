@@ -71,6 +71,7 @@ The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks ar
 * Changed: The FAQ patterns use the Accordion block. FAQs already added to a page stay as they are.
 * Removed: The Slider, Slide, Toggle, Toggle Content, Countdown and Related Posts blocks and their Slider and Related Posts patterns. Aegis Dash 1.1.0 or newer provides them under the same names.
 * Removed: The `wp aegis migrate-icons` command.
+* Fixed: The Site Editor preview is no longer blank on the home page template and other templates built from patterns.
 * Fixed: Keyboard, screen reader and contrast problems, including focus hidden behind a sticky header.
 * Fixed: Long content and media no longer run off-canvas on small screens.
 * Fixed: Block order, spacing, z-index and hover filter settings apply on the frontend as they do in the editor.

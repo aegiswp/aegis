@@ -31,6 +31,7 @@ use function array_keys;
 use function array_unique;
 use function get_stylesheet_directory;
 use function get_template_directory;
+use function preg_match;
 use function preg_match_all;
 use function preg_quote;
 use function preg_replace;
@@ -47,14 +48,16 @@ use function wp_normalize_path;
 final class PatternDependencies {
 
 	/**
-	 * Hooks the patterns endpoint filter.
+	 * Hooks the filter for the requests that serve patterns to the editor.
 	 */
 	public static function init(): void {
 		add_filter( 'rest_pre_dispatch', array( self::class, 'before_patterns_request' ), 10, 3 );
 	}
 
 	/**
-	 * Filters the registry right before the editor reads the patterns endpoint.
+	 * Filters the registry right before the editor reads patterns or templates.
+	 *
+	 * Template requests count because WordPress resolves their patterns server-side.
 	 *
 	 * @param mixed            $result  Response to replace the requested version with.
 	 * @param \WP_REST_Server  $server  Server instance.
@@ -62,7 +65,7 @@ final class PatternDependencies {
 	 * @return mixed Unchanged result.
 	 */
 	public static function before_patterns_request( $result, $server, $request ) {
-		if ( $request instanceof \WP_REST_Request && str_starts_with( $request->get_route(), '/wp/v2/block-patterns/patterns' ) ) {
+		if ( $request instanceof \WP_REST_Request && preg_match( '#^/wp/v2/(?:block-patterns/patterns|templates|template-parts)#', $request->get_route() ) ) {
 			self::filter_patterns();
 		}
 
