@@ -9,7 +9,8 @@
  * Supports install/activate actions, dismiss persistence (user meta + AJAX),
  * and passes a welcome flag through install/activate URLs for dashboard redirect.
  * The GitHub package installs from GitHub with CompanionGitHubInstaller. The
- * WordPress.org package omits it and installs from the plugin directory.
+ * WordPress.org package omits it and offers no install, only activation of an
+ * installed copy, because Aegis Dash is not in the plugin directory.
  *
  * @package Aegis
  * @since   1.0.0
@@ -116,6 +117,11 @@ class CompanionNotice {
 		}
 
 		if ( Companion::is_active() ) {
+			return false;
+		}
+
+		// Without the installer there is nowhere to install from, so only an installed copy is offered.
+		if ( null === $this->installer && ! Companion::is_installed() ) {
 			return false;
 		}
 
@@ -334,31 +340,7 @@ class CompanionNotice {
 			return wp_nonce_url( $url, 'activate-plugin_' . Companion::PLUGIN_FILE );
 		}
 
-		return null === $this->installer ? $this->get_directory_install_url() : $this->installer->get_install_url();
-	}
-
-	/**
-	 * Nonce-protected URL of WordPress's own installer, which downloads from WordPress.org.
-	 *
-	 * @since 1.2.0
-	 *
-	 * @return string Empty string when the current user cannot install plugins.
-	 */
-	private function get_directory_install_url(): string {
-		if ( ! current_user_can( 'install_plugins' ) ) {
-			return '';
-		}
-
-		$url = add_query_arg(
-			array(
-				'action'          => 'install-plugin',
-				'plugin'          => Companion::PLUGIN_SLUG,
-				self::WELCOME_ARG => '1',
-			),
-			self_admin_url( 'update.php' )
-		);
-
-		return wp_nonce_url( $url, 'install-plugin_' . Companion::PLUGIN_SLUG );
+		return null === $this->installer ? '' : $this->installer->get_install_url();
 	}
 
 	/**
